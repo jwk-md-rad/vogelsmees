@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn vogels – Vogelspot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html">Vogels</a>
+    <a href="mijn-vogels.html" aria-current="page">Mijn vogels</a>
+  </nav>
+  <main>
+    <h1>Mijn vogels</h1>
+    <div class="blok">
+      <div class="voortgang"><span id="teller"></span><div class="eitjes" id="eitjes" aria-hidden="true"></div></div>
+    </div>
+
+    <div class="blok">
+      <h2 style="margin-top:0">Ik zag een vogel!</h2>
+      <form class="formulier" id="form">
+        <label>Welke vogel?<select id="vogel" required></select></label>
+        <label>Waar ongeveer?<input id="plek" placeholder="Bijvoorbeeld: achtertuin" required></label>
+        <label>Wanneer?<input id="datum" type="date" required></label>
+        <button class="knop" type="submit">Opslaan</button>
+      </form>
+    </div>
+
+    <div class="blok">
+      <h2 style="margin-top:0">Wat ik gezien heb</h2>
+      <ul class="lijst" id="lijst"></ul>
+    </div>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard.</span></footer>
+<script src="js/vogels.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const vandaag = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  $('vogel').innerHTML = VOGELS.map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
+  const gekozen = new URLSearchParams(location.search).get('vogel');
+  if (VOGELS.some(v => v.id === gekozen)) $('vogel').value = gekozen;
+  $('datum').value = vandaag();
+
+  function ei(vol){ return `<svg viewBox="0 0 16 21"><path d="M8 1C3 1 1 9 1 13a7 7 0 0014 0C15 9 13 1 8 1z" fill="${vol ? 'var(--geel)' : '#fff'}" stroke="var(--inkt)" stroke-width="1.5"/></svg>`; }
+
+  function teken(){
+    const lijst = leesWaarnemingen();
+    const soorten = new Set(lijst.map(w => w.vogel));
+    $('teller').textContent = `${soorten.size} van ${VOGELS.length} vogels gezien`;
+    $('eitjes').innerHTML = VOGELS.map((_, i) => ei(i < soorten.size)).join('');
+    $('lijst').innerHTML = lijst.length ? lijst.slice().sort((a,b) => b.datum.localeCompare(a.datum)).map(w => {
+      const v = VOGELS.find(x => x.id === w.vogel); if (!v) return '';
+      const d = new Date(w.datum + 'T12:00');
+      return `<li>${vogelSVG(v)}<div><b>${v.naam}</b><span class="stempel">GEZIEN</span><span class="plek">${esc(w.plek)} · ${d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}</span></div><button class="weg" data-id="${esc(w.id)}" aria-label="Verwijder ${v.naam}">Weg</button></li>`;
+    }).join('') : '<li style="display:block">Nog niks gezien. Ga naar buiten en kijk omhoog!</li>';
+  }
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const lijst = leesWaarnemingen();
+    lijst.push({ id: Date.now().toString(36), vogel: $('vogel').value, plek: $('plek').value.trim(), datum: $('datum').value });
+    bewaarWaarnemingen(lijst); $('plek').value = ''; teken();
+  });
+  $('lijst').addEventListener('click', e => {
+    const id = e.target.closest('.weg')?.dataset.id; if (!id) return;
+    bewaarWaarnemingen(leesWaarnemingen().filter(w => w.id !== id)); teken();
+  });
+  teken();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vogelspot – ontdek de vogels om je heen</title>
+<meta name="description" content="Vogelsite voor kinderen van 8 tot 15 jaar: lees over vogels en hou bij welke vogels jij al gezien hebt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html" aria-current="page">Vogels</a>
+    <a href="mijn-vogels.html">Mijn vogels</a>
+  </nav>
+  <main>
+    <section class="welkom">
+      <div>
+        <h1>Ontdek de vogels om je heen</h1>
+        <p>Zoek een vogel op, lees wat hij doet en hou bij welke vogels jij al gezien hebt.</p>
+        <form class="zoek" id="zoekform" role="search">
+          <input id="zoek" type="search" placeholder="Zoek een vogel…" aria-label="Zoek een vogel">
+          <button class="knop blauw" type="submit">Zoek</button>
+        </form>
+      </div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje">Welke vogel zag jij vandaag?</div></div>
+    </section>
+
+    <h2 id="vogels">Vogels in de tuin</h2>
+    <div class="tegels" id="tegels"></div>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="mijn-vogels.html">Mijn vogels</a></span></footer>
+<script src="js/vogels.js"></script>
+<script>
+{
+  const tegels = document.getElementById('tegels');
+  const zoek = document.getElementById('zoek');
+  function teken(){
+    const q = zoek.value.trim().toLowerCase();
+    const gezien = gezieneSoorten();
+    const lijst = VOGELS.filter(v => v.naam.toLowerCase().includes(q));
+    tegels.innerHTML = lijst.length ? lijst.map(v => `
+      <article class="sticker">
+        ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
+        ${plaatje(v)}
+        <h3>${v.naam}</h3>
+        <p>${v.weetje}</p>
+        <span class="waar">${v.waar}</span>
+        <a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>
+      </article>`).join('') : '<p class="leeg">Die vogel staat er nog niet in.</p>';
+  }
+  zoek.addEventListener('input', teken);
+  document.getElementById('zoekform').addEventListener('submit', e => { e.preventDefault(); teken(); });
+  teken();
+}
+</script>
+</body>
+</html>
