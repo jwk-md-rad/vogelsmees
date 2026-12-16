@@ -39,11 +39,12 @@
 </div>
 <footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard.</span></footer>
 <script src="js/vogels.js"></script>
+<script src="js/soorten.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
   const vandaag = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-  $('vogel').innerHTML = VOGELS.map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
+  $('vogel').innerHTML = VOGELS.slice().sort((a,b) => a.naam.localeCompare(b.naam,'nl')).map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
   const gekozen = new URLSearchParams(location.search).get('vogel');
   if (VOGELS.some(v => v.id === gekozen)) $('vogel').value = gekozen;
   $('datum').value = vandaag();
@@ -58,7 +59,7 @@
     $('lijst').innerHTML = lijst.length ? lijst.slice().sort((a,b) => b.datum.localeCompare(a.datum)).map(w => {
       const v = VOGELS.find(x => x.id === w.vogel); if (!v) return '';
       const d = new Date(w.datum + 'T12:00');
-      return `<li>${vogelSVG(v)}<div><b>${v.naam}</b><span class="stempel">GEZIEN</span><span class="plek">${esc(w.plek)} · ${d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}</span></div><button class="weg" data-id="${esc(w.id)}" aria-label="Verwijder ${v.naam}">Weg</button></li>`;
+      return `<li>${v.foto ? `<img class="mini" src="${v.foto.src}" alt="">` : vogelSVG(v)}<div><b>${v.naam}</b><span class="stempel">GEZIEN</span><span class="plek">${esc(w.plek)} · ${d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}</span></div><button class="weg" data-id="${esc(w.id)}" aria-label="Verwijder ${v.naam}">Weg</button></li>`;
     }).join('') : '<li style="display:block">Nog niks gezien. Ga naar buiten en kijk omhoog!</li>';
   }
   $('form').addEventListener('submit', e => {

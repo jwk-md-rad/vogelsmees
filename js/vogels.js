@@ -31,6 +31,6 @@ document.querySelectorAll('[data-vogel]').forEach(el => {
 
 // Foto als die er is, anders de getekende vogel.
 function plaatje(v){
-  if (v.foto) return `<figure class="plaatje foto"><img src="${v.foto.src}" alt="${v.naam}" loading="lazy"><figcaption>Foto: ${esc(v.foto.door)}, ${esc(v.foto.licentie)}</figcaption></figure>`;
+  if (v.foto) return `<figure class="plaatje foto"><img src="${v.foto.src}" alt="${v.naam}" loading="lazy"><figcaption>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</figcaption></figure>`;
   return `<div class="plaatje">${vogelSVG(v)}</div>`;
 }

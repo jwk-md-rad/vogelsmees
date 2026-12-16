@@ -29,20 +29,32 @@
       <div class="mees" data-vogel="koolmees"><div class="wolkje">Welke vogel zag jij vandaag?</div></div>
     </section>
 
-    <h2 id="vogels">Vogels in de tuin</h2>
+    <h2 id="vogels">Top 100 vogels van Nederland</h2>
+    <div class="groepen" id="groepen" role="group" aria-label="Kies een groep"></div>
     <div class="tegels" id="tegels"></div>
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="mijn-vogels.html">Mijn vogels</a></span></footer>
 <script src="js/vogels.js"></script>
+<script src="js/soorten.js"></script>
 <script>
 {
   const tegels = document.getElementById('tegels');
   const zoek = document.getElementById('zoek');
+  const groepenEl = document.getElementById('groepen');
+  let groep = 'alle';
+  groepenEl.innerHTML = [['alle','Alle vogels'], ...Object.entries(GROEPEN)].map(([id, naam]) =>
+    `<button type="button" class="chip" data-groep="${id}" aria-pressed="${id === groep}">${naam}</button>`).join('');
+  groepenEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    groep = b.dataset.groep;
+    groepenEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    teken();
+  });
   function teken(){
     const q = zoek.value.trim().toLowerCase();
     const gezien = gezieneSoorten();
-    const lijst = VOGELS.filter(v => v.naam.toLowerCase().includes(q));
+    const lijst = VOGELS.filter(v => v.naam.toLowerCase().includes(q) && (groep === 'alle' || v.groep === groep));
     tegels.innerHTML = lijst.length ? lijst.map(v => `
       <article class="sticker">
         ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
