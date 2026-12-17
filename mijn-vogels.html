@@ -14,12 +14,13 @@
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
     <a href="index.html">Vogels</a>
+    <a href="zeldzaam.html">Zeldzame vogels</a>
     <a href="mijn-vogels.html" aria-current="page">Mijn vogels</a>
   </nav>
   <main>
     <h1>Mijn vogels</h1>
     <div class="blok">
-      <div class="voortgang"><span id="teller"></span><div class="eitjes" id="eitjes" aria-hidden="true"></div></div>
+      <div class="voortgang"><span id="teller"></span><div class="eitjes" id="eitjes" aria-hidden="true"></div><span class="zeldzaam-regel" id="zeldzaam-teller"></span></div>
     </div>
 
     <div class="blok">
@@ -41,13 +42,15 @@
 <footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard.</span></footer>
 <script src="js/vogels.js"></script>
 <script src="js/soorten.js"></script>
+<script src="js/zeldzaam.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
   const vandaag = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-  $('vogel').innerHTML = VOGELS.slice().sort((a,b) => a.naam.localeCompare(b.naam,'nl')).map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
+  const opties = l => l.slice().sort((a,b) => a.naam.localeCompare(b.naam,'nl')).map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
+  $('vogel').innerHTML = `<optgroup label="Top 100">${opties(VOGELS)}</optgroup><optgroup label="Zeldzame vogels">${opties(ZELDZAAM)}</optgroup>`;
   const gekozen = new URLSearchParams(location.search).get('vogel');
-  if (VOGELS.some(v => v.id === gekozen)) $('vogel').value = gekozen;
+  if (ALLE_VOGELS.some(v => v.id === gekozen)) $('vogel').value = gekozen;
   $('datum').value = vandaag();
 
   function ei(vol){ return `<svg viewBox="0 0 16 21"><path d="M8 1C3 1 1 9 1 13a7 7 0 0014 0C15 9 13 1 8 1z" fill="${vol ? 'var(--geel)' : '#fff'}" stroke="var(--inkt)" stroke-width="1.5"/></svg>`; }
@@ -55,10 +58,13 @@
   function teken(){
     const lijst = leesWaarnemingen();
     const soorten = new Set(lijst.map(w => w.vogel));
-    $('teller').textContent = `${soorten.size} van ${VOGELS.length} vogels gezien`;
-    $('eitjes').innerHTML = VOGELS.map((_, i) => ei(i < soorten.size)).join('');
+    const top = VOGELS.filter(v => soorten.has(v.id)).length;
+    const zeldzaam = ZELDZAAM.filter(v => soorten.has(v.id)).length;
+    $('teller').textContent = `${top} van ${VOGELS.length} vogels gezien`;
+    $('eitjes').innerHTML = VOGELS.map((_, i) => ei(i < top)).join('');
+    $('zeldzaam-teller').textContent = zeldzaam ? `◆ En ${zeldzaam} van de ${ZELDZAAM.length} zeldzame vogels!` : '';
     $('lijst').innerHTML = lijst.length ? lijst.slice().sort((a,b) => b.datum.localeCompare(a.datum)).map(w => {
-      const v = VOGELS.find(x => x.id === w.vogel); if (!v) return '';
+      const v = ALLE_VOGELS.find(x => x.id === w.vogel); if (!v) return '';
       const d = new Date(w.datum + 'T12:00');
       return `<li>${v.foto ? `<img class="mini" src="${v.foto.src}" alt="">` : vogelSVG(v)}<div><b>${v.naam}</b><span class="stempel">GEZIEN</span><span class="plek">${esc(w.plek)} · ${d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}</span></div><button class="weg" data-id="${esc(w.id)}" aria-label="Verwijder ${v.naam}">Weg</button></li>`;
     }).join('') : '<li style="display:block">Nog niks gezien. Ga naar buiten en kijk omhoog!</li>';

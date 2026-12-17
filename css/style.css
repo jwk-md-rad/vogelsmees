@@ -99,3 +99,15 @@ footer a{color:#fff}
 .chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--inkt)}
 img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--inkt);flex:none}
 .sticker .foto figcaption a{color:#fff}
+
+/* zeldzame vogels */
+.teller-zeldzaam{font-weight:800}
+.tip h2{margin:0 0 8px;font-size:22px}
+.tip ul{margin:0;padding-left:20px}
+.tip li{margin:4px 0}
+.label-zeldzaam{align-self:flex-start;font-weight:800;font-size:13px;padding:3px 10px;border:2px solid var(--inkt);border-radius:999px;background:var(--geel)}
+.ruitjes{letter-spacing:1px}
+.niveau-2 .label-zeldzaam{background:#ff9a3c}
+.niveau-3 .label-zeldzaam{background:var(--rood);color:#fff}
+.sticker.niveau-3{box-shadow:6px 6px 0 var(--rood)}
+.zeldzaam-regel{font-weight:800;font-size:16px;width:100%}
