@@ -42,7 +42,7 @@ main{padding:28px clamp(16px,4vw,44px) 40px;max-width:1100px;width:100%}
 .mees svg{width:100%;height:auto}
 .wolkje{position:absolute;right:62%;top:-10px;width:150px;background:var(--kaart);border:3px solid var(--inkt);border-radius:16px;padding:8px 10px;font-weight:800;font-size:14px;line-height:1.25}
 @keyframes wiebel{50%{transform:translateY(-8px)}}
-@media(max-width:600px){.welkom{flex-direction:column-reverse;align-items:flex-start}.wolkje{right:auto;left:70%}}
+@media(max-width:600px){.welkom{flex-direction:column-reverse;align-items:flex-start}.wolkje{right:auto;left:88%;top:-18px}}
 
 /* zoeken en knoppen (3D) */
 .zoek{display:flex;gap:10px;flex-wrap:wrap}
