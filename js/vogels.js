@@ -36,6 +36,12 @@ document.querySelectorAll('[data-vogel]:not(.mees)').forEach(el => {
   if (v) el.insertAdjacentHTML('afterbegin', vogelSVG(v, ''));
 });
 
+// Luisterknop naast de "Ik zag hem!"-knop (alleen als js/geluiden.js geladen is).
+function metGeluid(v, knop){
+  const g = typeof geluidKnop === 'function' ? geluidKnop(v) : '';
+  return g ? `<div class="knoppen">${knop}${g}</div>` : knop;
+}
+
 // Foto als die er is, anders de getekende vogel.
 function plaatje(v){
   if (v.foto) return `<figure class="plaatje foto"><img src="${v.foto.src}" alt="${v.naam}" loading="lazy"></figure>`;

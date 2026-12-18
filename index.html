@@ -43,6 +43,7 @@
 <footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
 <script src="js/vogels.js"></script>
 <script src="js/soorten.js"></script>
+<script src="js/geluiden.js"></script>
 <script src="js/zeldzaam.js"></script>
 <script src="js/seizoenen.js"></script>
 <script>
@@ -70,7 +71,7 @@
         <h3>${v.naam}</h3>
         <p>${v.weetje}</p>
         <span class="waar">${v.waar}</span>
-        <a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>
+        ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
       </article>`).join('') : '<p class="leeg">Die vogel staat er nog niet in.</p>';
   }
   zoek.addEventListener('input', teken);

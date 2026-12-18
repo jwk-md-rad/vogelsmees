@@ -48,6 +48,7 @@
 <script src="js/vogels.js"></script>
 <script src="js/soorten.js"></script>
 <script src="js/zeldzaam.js"></script>
+<script src="js/geluiden.js"></script>
 <script>
 {
   const tegels = document.getElementById('tegels');
@@ -78,7 +79,7 @@
         <p>${v.weetje}</p>
         <span class="waar"><b>Waar:</b> ${v.waar}</span>
         <span class="waar"><b>Wanneer:</b> ${v.wanneer}</span>
-        <a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>
+        ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
       </article>`).join('');
   }
   teken();
