@@ -66,7 +66,8 @@ const SEIZOENEN = [
       ['gele-kwikstaart','terug','Felgeel vogeltje dat tussen koeien naar vliegjes zoekt.'],
       ['lepelaar','terug','Zwaait met zijn lepelsnavel heen en weer door het ondiepe water.'],
       ['merel','nest','Is al met het eerste nestje bezig. Merels kunnen wel drie keer per jaar jongen krijgen.'],
-      ['hop','trek','Heel zeldzaam! Soms verdwaalt er een op weg naar het noorden. Hij kan zijn oranje kuif openzetten als een waaier.']
+      ['hop','trek','Heel zeldzaam! Soms verdwaalt er een op weg naar het noorden. Hij kan zijn oranje kuif openzetten als een waaier.'],
+      ['cettis-zanger','extra','Zeldzaam en hij verstopt zich goed. Maar in april knalt zijn liedje ineens uit de struiken langs de sloot.']
     ]
   },
   { // mei
