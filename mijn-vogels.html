@@ -24,6 +24,7 @@
   </nav>
   <main>
     <h1>Mijn vogels</h1>
+    <div class="blok erbij" id="erbij" hidden></div>
     <div class="blok">
       <div class="voortgang"><span id="teller"></span><div class="eitjes" id="eitjes" aria-hidden="true"></div><span class="zeldzaam-regel" id="zeldzaam-teller"></span></div>
     </div>
@@ -112,6 +113,42 @@
     waarBenIk((lat, lng) => { kiesKaart.setView([lat, lng], 15); zetPlek({ lat, lng }); },
               tekst => { $('kies-uitleg').textContent = tekst; });
   });
+  // Een lijstje vogels in één keer toevoegen via een link, bijvoorbeeld:
+  // mijn-vogels.html#erbij=merel,vink&plek=Park&datum=2026-12-18&lat=52.1&lng=5.1
+  // Staat achter het #, dus het gaat niet naar de server; alles blijft in deze browser.
+  function erbijUitLink(){
+    const p = new URLSearchParams(location.hash.slice(1));
+    const ids = (p.get('erbij') || '').split(',').map(t => t.trim()).filter(t => /^[a-z-]+$/.test(t));
+    const plek = (p.get('plek') || '').trim().slice(0, 80);
+    const datum = /^\d{4}-\d{2}-\d{2}$/.test(p.get('datum') || '') ? p.get('datum') : vandaag();
+    const lat = parseFloat(p.get('lat')), lng = parseFloat(p.get('lng'));
+    const metPlek = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+    if (!ids.length || !plek) return;
+    const naam = id => ALLE_VOGELS.find(v => v.id === id)?.naam || id.replace(/-/g, ' ');
+    const al = new Set(leesWaarnemingen().filter(w => w.plek === plek && w.datum === datum).map(w => w.vogel));
+    const nieuw = [...new Set(ids)].filter(id => !al.has(id));
+    const d = new Date(datum + 'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+    const blok = $('erbij'); blok.hidden = false;
+    const klaar = tekst => { blok.innerHTML = `<p style="margin:0">${tekst}</p>`; history.replaceState(null, '', location.pathname + location.search); };
+    if (!nieuw.length){ klaar(`Deze vogels van ${esc(plek)} staan al in je lijst.`); return; }
+    blok.innerHTML = `<h2 style="margin-top:0">${nieuw.length} vogels erbij zetten?</h2>
+      <p>Gezien in <b>${esc(plek)}</b> op ${d}:</p>
+      <p>${nieuw.map(id => esc(naam(id))).join(', ')}</p>
+      <div class="knoppen"><button class="knop" type="button" id="erbij-ja">Ja, zet ze erbij</button> <button class="knop klein blauw" type="button" id="erbij-nee">Nee</button></div>`;
+    $('erbij-ja').addEventListener('click', () => {
+      const lijst = leesWaarnemingen(), basis = Date.now().toString(36);
+      nieuw.forEach((vogel, i) => {
+        const w = { id: basis + '-' + i, vogel, plek, datum };
+        if (metPlek){ w.lat = rondAf(lat); w.lng = rondAf(lng); }
+        lijst.push(w);
+      });
+      bewaarWaarnemingen(lijst); teken();
+      klaar(`Gelukt! ${nieuw.length} vogels staan erbij${metPlek ? ' en op <a href="kaart.html">Mijn kaart</a>' : ''}.`);
+    });
+    $('erbij-nee').addEventListener('click', () => klaar('Oké, er is niks veranderd.'));
+  }
+  erbijUitLink();
+  addEventListener('hashchange', erbijUitLink);
   teken();
 }
 </script>
