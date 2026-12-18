@@ -15,6 +15,7 @@
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
     <a href="index.html">Vogels</a>
+    <a href="seizoenen.html">Seizoenstips</a>
     <a href="zeldzaam.html" aria-current="page">Zeldzame vogels</a>
     <a href="mijn-vogels.html">Mijn vogels</a>
     <a href="over-mij.html">Over mij</a>
@@ -78,7 +79,7 @@
         <p>${v.weetje}</p>
         <span class="waar"><b>Waar:</b> ${v.waar}</span>
         <span class="waar"><b>Wanneer:</b> ${v.wanneer}</span>
-        <a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>
+        ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
       </article>`).join('');
   }
   teken();

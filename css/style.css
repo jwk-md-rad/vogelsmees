@@ -123,23 +123,42 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .over-foto figcaption{font-weight:800;padding:4px 4px 0}
 @media(max-width:760px){.over-mij{grid-template-columns:minmax(0,1fr)}}
 
-/* luisterknop op de foto (3D, net als de andere knoppen) */
-.sticker .plaatje{position:relative}
-.luister{position:absolute;right:8px;bottom:10px;z-index:2;width:46px;height:46px;border-radius:50%;border:3px solid var(--inkt);
-  background:var(--geel);color:var(--inkt);box-shadow:0 4px 0 var(--inkt);display:grid;place-items:center;padding:0;cursor:pointer;
+/* luisterknop naast "Ik zag hem!" (3D, blauw) */
+.knoppen{display:flex;align-items:center;gap:10px;margin-top:auto}
+.sticker .knoppen .knop{margin-top:0}
+.luister{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--blauw);color:#fff;box-shadow:0 5px 0 var(--blauw-donker);display:grid;place-items:center;
   transition:transform .1s,box-shadow .1s}
 .luister:hover{transform:translateY(-1px)}
-.luister:active{transform:translateY(3px);box-shadow:0 1px 0 var(--inkt)}
-.luister svg,.sticker .plaatje .luister svg{width:26px;height:26px;display:block}
+.luister:active{transform:translateY(4px);box-shadow:0 1px 0 var(--blauw-donker)}
+.luister svg,.sticker .luister svg{width:24px;height:24px;display:block}
 .luister .speaker{fill:currentColor}
 .luister .golf{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.luister[aria-pressed="true"]{background:var(--blauw);color:#fff}
-.luister[aria-pressed="true"] .speaker{transform:translateX(-2px)}
+.luister[aria-pressed="true"]{background:var(--rood);box-shadow:0 5px 0 #a81a2a}
 .luister[aria-pressed="true"] .golf{animation:golf 1s ease-in-out infinite}
 .luister[aria-pressed="true"] .g2{animation-delay:.25s}
-.luister[aria-pressed="true"]::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--blauw);animation:ring 1.2s ease-out infinite}
+.luister[aria-pressed="true"]::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--rood);animation:ring 1.2s ease-out infinite;pointer-events:none}
 .luister.kapot{opacity:.5}
 @keyframes golf{50%{opacity:.2}}
-@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.25);opacity:0}}
-.geluid-mini{position:relative;flex:none;width:64px;height:64px;display:grid;place-items:center}
-.geluid-mini .luister{position:static}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.3);opacity:0}}
+.geluid-mini{flex:none;width:64px;display:grid;place-items:center}
+/* seizoenstips */
+.maanden .chip{min-width:62px;text-align:center}
+.maanden .seizoen-winter[aria-pressed="false"]{background:#dff0ff}
+.maanden .seizoen-lente[aria-pressed="false"]{background:#e4f7d6}
+.maanden .seizoen-zomer[aria-pressed="false"]{background:#fff3c4}
+.maanden .seizoen-herfst[aria-pressed="false"]{background:#ffe2cc}
+.nu-stip{color:var(--rood);font-size:11px;vertical-align:middle}
+.tip p{margin:0}
+.label-seizoen{align-self:flex-start;font-weight:800;font-size:13px;padding:3px 10px;border:2px solid var(--inkt);border-radius:999px;background:var(--zacht)}
+.soort-terug{background:#c9f0b0}
+.soort-trek{background:#ffd3a8}
+.soort-nest{background:#ffe680}
+.soort-extra{background:#f3d2ff}
+.nu-te-zien h2{margin:0 0 12px;font-size:22px}
+.nu-rij{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.nu-vogel{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:3px solid var(--inkt);border-radius:999px;background:var(--bg);color:var(--inkt);font-weight:800;text-decoration:none}
+.nu-vogel:hover{background:var(--zacht)}
+.nu-vogel img.mini{width:40px;height:40px;border-radius:50%}
+.nu-vogel svg{width:40px;height:40px}
+.welkom #titel{max-width:9.5em}

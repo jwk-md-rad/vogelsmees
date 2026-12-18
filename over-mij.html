@@ -15,6 +15,7 @@
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
     <a href="index.html">Vogels</a>
+    <a href="seizoenen.html">Seizoenstips</a>
     <a href="zeldzaam.html">Zeldzame vogels</a>
     <a href="mijn-vogels.html">Mijn vogels</a>
     <a href="over-mij.html" aria-current="page">Over mij</a>
@@ -50,7 +51,7 @@
 {
   const v = VOGELS.find(x => x.id === 'koolmees');
   document.getElementById('lievelingsvogel').innerHTML =
-    `<article class="sticker">${plaatje(v)}<span class="stempel">FAVORIET</span><h3>${v.naam}</h3><p>${esc(v.weetje)}</p><p class="waar">${esc(v.waar)}</p><a class="knop" href="mijn-vogels.html?vogel=koolmees">Ik zag een koolmees!</a></article>`;
+    `<article class="sticker">${plaatje(v)}<span class="stempel">FAVORIET</span><h3>${v.naam}</h3><p>${esc(v.weetje)}</p><p class="waar">${esc(v.waar)}</p>${metGeluid(v, `<a class="knop" href="mijn-vogels.html?vogel=koolmees">Ik zag een koolmees!</a>`)}</article>`;
 }
 </script>
 </body>
