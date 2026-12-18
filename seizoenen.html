@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seizoenstips – Vogelspot</title>
+<meta name="description" content="Welke vogels kun je deze maand in Nederland zien? Wintergasten, terugkeerders, trekvogels en tips per maand.">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html">Vogels</a>
+    <a href="seizoenen.html" aria-current="page">Seizoenstips</a>
+    <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="mijn-vogels.html">Mijn vogels</a>
+    <a href="over-mij.html">Over mij</a>
+  </nav>
+  <main>
+    <section class="welkom">
+      <div>
+        <h1 id="titel">Seizoenstips</h1>
+        <p id="intro"></p>
+        <p class="teller-zeldzaam" id="teller"></p>
+      </div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje" id="wolkje"></div></div>
+    </section>
+
+    <h2>Kies een maand</h2>
+    <div class="groepen maanden" id="maanden" role="group" aria-label="Kies een maand"></div>
+
+    <div class="blok tip" id="tip"></div>
+
+    <div id="lijsten"></div>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<script src="js/vogels.js"></script>
+<script src="js/soorten.js"></script>
+<script src="js/zeldzaam.js"></script>
+<script src="js/seizoenen.js"></script>
+<script>
+{
+  const nu = new Date().getMonth();
+  const uitUrl = parseInt(new URLSearchParams(location.search).get('maand'), 10);
+  let maand = uitUrl >= 1 && uitUrl <= 12 ? uitUrl - 1 : nu;
+  const maandenEl = document.getElementById('maanden');
+  const kort = n => MAANDNAMEN[n].slice(0, 3);
+  const PRAAT = {
+    winter: 'Brr! Zet je schoon water voor me neer?',
+    lente: 'Hoor je ons zingen? Wij zijn terug!',
+    zomer: 'Mijn jongen zijn uitgevlogen!',
+    herfst: 'Kijk omhoog, daar gaan de trekvogels!'
+  };
+
+  maandenEl.innerHTML = MAANDNAMEN.map((naam, i) =>
+    `<button type="button" class="chip seizoen-${SEIZOENEN[i].seizoen}" data-maand="${i}" aria-pressed="${i === maand}" aria-label="${naam}${i === nu ? ' (nu)' : ''}">${kort(i)}${i === nu ? ' <span class="nu-stip" aria-hidden="true">●</span>' : ''}</button>`).join('');
+  maandenEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    maand = +b.dataset.maand;
+    maandenEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    history.replaceState(null, '', `?maand=${maand + 1}`);
+    teken();
+  });
+
+  function teken(){
+    const s = SEIZOENEN[maand];
+    const naam = MAANDNAMEN[maand];
+    document.getElementById('titel').textContent = maand === nu ? `Nu te zien in ${naam}` : `Vogels in ${naam}`;
+    document.getElementById('intro').textContent = s.intro;
+    document.getElementById('wolkje').textContent = PRAAT[s.seizoen];
+    document.getElementById('tip').innerHTML = `<h2>Tip voor ${naam}</h2><p>${s.tip}</p>`;
+
+    const gezien = gezieneSoorten();
+    const vogels = s.vogels.map(([id, soort, tekst]) => ({ v: ALLE_VOGELS.find(x => x.id === id), soort, tekst })).filter(x => x.v);
+    const aantal = vogels.filter(x => gezien.has(x.v.id)).length;
+    document.getElementById('teller').textContent = aantal
+      ? `Van de vogels van ${naam} zag jij er al ${aantal} van de ${vogels.length}.`
+      : `Hier staan ${vogels.length} vogels om naar uit te kijken in ${naam}.`;
+
+    document.getElementById('lijsten').innerHTML = Object.entries(SEIZOEN_SOORTEN).map(([soort, titel]) => {
+      const groep = vogels.filter(x => x.soort === soort);
+      if (!groep.length) return '';
+      return `<h2>${titel}</h2><div class="tegels">${groep.map(({ v, tekst }) => `
+        <article class="sticker${v.zeldzaam ? ' zeldzaam' : ''}" id="v-${v.id}">
+          ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
+          ${plaatje(v)}
+          <span class="label-seizoen soort-${soort}">${titel}</span>
+          <h3>${v.naam}</h3>
+          <p>${tekst}</p>
+          ${v.zeldzaam ? '<span class="waar"><b>Zeldzaam!</b> Zie je hem, dan heb je geluk.</span>' : `<span class="waar">${v.waar}</span>`}
+          <a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>
+        </article>`).join('')}</div>`;
+    }).join('');
+
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  }
+  teken();
+}
+</script>
+</body>
+</html>

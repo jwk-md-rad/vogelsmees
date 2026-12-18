@@ -122,3 +122,24 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .over-foto img{display:block;width:100%;height:auto;border-radius:10px}
 .over-foto figcaption{font-weight:800;padding:4px 4px 0}
 @media(max-width:760px){.over-mij{grid-template-columns:minmax(0,1fr)}}
+
+/* seizoenstips */
+.maanden .chip{min-width:62px;text-align:center}
+.maanden .seizoen-winter[aria-pressed="false"]{background:#dff0ff}
+.maanden .seizoen-lente[aria-pressed="false"]{background:#e4f7d6}
+.maanden .seizoen-zomer[aria-pressed="false"]{background:#fff3c4}
+.maanden .seizoen-herfst[aria-pressed="false"]{background:#ffe2cc}
+.nu-stip{color:var(--rood);font-size:11px;vertical-align:middle}
+.tip p{margin:0}
+.label-seizoen{align-self:flex-start;font-weight:800;font-size:13px;padding:3px 10px;border:2px solid var(--inkt);border-radius:999px;background:var(--zacht)}
+.soort-terug{background:#c9f0b0}
+.soort-trek{background:#ffd3a8}
+.soort-nest{background:#ffe680}
+.soort-extra{background:#f3d2ff}
+.nu-te-zien h2{margin:0 0 12px;font-size:22px}
+.nu-rij{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.nu-vogel{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:3px solid var(--inkt);border-radius:999px;background:var(--bg);color:var(--inkt);font-weight:800;text-decoration:none}
+.nu-vogel:hover{background:var(--zacht)}
+.nu-vogel img.mini{width:40px;height:40px;border-radius:50%}
+.nu-vogel svg{width:40px;height:40px}
+.welkom #titel{max-width:9.5em}
