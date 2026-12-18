@@ -16,7 +16,7 @@ a{color:var(--blauw-donker)}
 :focus-visible{outline:3px solid var(--geel);outline-offset:3px}
 
 /* bovenbalk met zigzag-rand */
-.balk{background:var(--blauw);color:#fff;padding:14px 24px;position:relative;z-index:2}
+.balk{background:var(--blauw);color:#fff;padding:14px 24px;position:relative;z-index:11}
 .balk::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:var(--blauw);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M0 0h24v2L12 14 0 2z'/%3E%3C/svg%3E") 0 0/24px 16px repeat-x;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M0 0h24v2L12 14 0 2z'/%3E%3C/svg%3E") 0 0/24px 16px repeat-x}
@@ -25,16 +25,23 @@ a{color:var(--blauw-donker)}
 .logo .logo-svg{width:auto;height:clamp(70px,10vw,108px);display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
 .balk{padding-block:8px}
 
-/* menu aan de zijkant */
-.opzet{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 80px)}
-.menu{background:var(--kaart);border-right:4px solid var(--blauw);padding:36px 14px;display:flex;flex-direction:column;gap:8px}
+/* menu aan de zijkant — blijft in beeld tijdens het scrollen */
+.opzet{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 80px);
+  background:linear-gradient(to right,var(--kaart) 196px,var(--blauw) 196px 200px,transparent 200px) no-repeat}
+.menu{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+  background:var(--kaart);border-right:4px solid var(--blauw);padding:36px 14px;display:flex;flex-direction:column;gap:8px}
 .menu a{display:block;padding:10px 14px;border-radius:var(--rond);font-weight:800;color:var(--inkt);text-decoration:none}
 .menu a:hover{background:var(--zacht)}
 .menu a[aria-current]{background:var(--geel)}
 main{padding:28px clamp(16px,4vw,44px) 40px;max-width:1100px;width:100%}
 @media(max-width:760px){
-  .opzet{grid-template-columns:minmax(0,1fr)}
-  .menu{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:4px solid var(--blauw);padding:26px 12px 10px}
+  html{scroll-padding-top:130px}
+  .opzet{grid-template-columns:minmax(0,1fr);background:none}
+  /* op de telefoon: alle knoppen bovenaan, die blijven vast staan */
+  .menu{z-index:10;max-height:none;flex-direction:row;flex-wrap:wrap;justify-content:center;
+    border-right:0;border-bottom:4px solid var(--blauw);padding:22px 8px 8px;gap:4px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  .menu a{white-space:nowrap;padding:6px 10px;font-size:15px}
 }
 
 /* groot welkomstblok met pratende vogel */
