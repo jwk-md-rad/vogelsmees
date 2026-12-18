@@ -1,4 +1,5 @@
 // Vogelgeluiden van Wikimedia Commons (veel opnames komen van xeno-canto).
+// Zeearend en lammergier komen rechtstreeks van xeno-canto en staan in de map geluiden/.
 // Wie elke opname maakte en de licentie staan op fotos.html ("Wie maakte de foto's?").
 const GELUIDEN = {
   "koolmees": {"src": "https://upload.wikimedia.org/wikipedia/commons/1/14/Parus_major_-_Great_Tit_XC172577.mp3", "door": "Sander Pieterse", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Parus_major_-_Great_Tit_XC172577.mp3"},
@@ -101,6 +102,8 @@ const GELUIDEN = {
   "kerkuil": {"src": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Tyto_alba_-_Western_Barn_Owl_XC436948.mp3", "door": "Joost van Bruggen", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Tyto_alba_-_Western_Barn_Owl_XC436948.mp3"},
   "bosuil": {"src": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Strix_aluco_-_Tawny_Owl_XC86915.mp3", "door": "Alexander Kurthy", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC86915.mp3"},
   "steenuil": {"src": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Athene_noctua_-_Little_Owl_XC432927.mp3", "door": "Joost van Bruggen", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Athene_noctua_-_Little_Owl_XC432927.mp3"},
+  "zeearend": {"src": "geluiden/zeearend.mp3", "door": "Stein Ø. Nilsen (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/784475"},
+  "lammergier": {"src": "geluiden/lammergier.mp3", "door": "Thomas Signeau (xeno-canto)", "licentie": "CC BY-SA 4.0", "bron": "https://xeno-canto.org/937971"},
   "visarend": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a1/Pandion_haliaetus.ogg/Pandion_haliaetus.ogg.mp3", "door": "National Park Service (VS)", "licentie": "Public domain", "bron": "https://commons.wikimedia.org/wiki/File:Pandion_haliaetus.ogg"},
   "rode-wouw": {"src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Milvus_milvus_-_Red_Kite_XC518958.mp3", "door": "Pascal Christe", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Milvus_milvus_-_Red_Kite_XC518958.mp3"},
   "oehoe": {"src": "https://upload.wikimedia.org/wikipedia/commons/3/32/Bubo_bubo_-_Eurasian_Eagle-Owl_XC604112.mp3", "door": "Robert Petersen", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_-_Eurasian_Eagle-Owl_XC604112.mp3"},
