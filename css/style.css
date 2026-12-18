@@ -169,3 +169,28 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .nu-vogel img.mini{width:40px;height:40px;border-radius:50%}
 .nu-vogel svg{width:40px;height:40px}
 .welkom #titel{max-width:9.5em}
+
+/* Mijn kaart (Leaflet) */
+.kaart{border:3px solid var(--inkt);border-radius:12px;background:var(--zacht);z-index:0}
+.kaart.groot{height:min(70vh,560px)}
+.kaart.klein{height:240px}
+.kaart.kies{cursor:crosshair}
+.kaart-blok{padding:10px}
+.kies-plek{grid-column:1/-1;display:grid;gap:8px}
+.kies-kop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.kies-kop .knop{margin-left:auto}
+.zet-melding{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--geel);border:3px solid var(--inkt);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:800}
+.zet-melding[hidden]{display:none}
+.pin{background:none;border:0}
+.pin-rondje{position:relative;width:52px;height:52px;border-radius:50%;border:4px solid var(--inkt);background:#fff;box-shadow:3px 3px 0 var(--inkt);overflow:visible}
+.pin-rondje img,.pin-rondje svg{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:var(--zacht)}
+.pin-rondje::after{content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);border:9px solid transparent;border-top:12px solid var(--inkt);border-bottom:0}
+.pin-leeg{display:grid;place-items:center;font:400 24px var(--titel)}
+.leaflet-container{font:inherit}
+.leaflet-popup-content-wrapper{border:3px solid var(--inkt);border-radius:14px;box-shadow:4px 4px 0 var(--inkt)}
+.leaflet-popup-content{margin:12px 14px}
+.pop{display:grid;gap:2px;justify-items:start}
+.pop b{font-size:17px}
+.pop .stempel{position:static;transform:rotate(-8deg);font-size:11px;padding:2px 6px;margin:2px 0 4px}
+.pop .weg{color:var(--blauw-donker);padding:4px 0}
+.intro{font-size:18px;margin:10px 0 0}
