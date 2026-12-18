@@ -195,9 +195,14 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .pin-leeg{display:grid;place-items:center;font:400 24px var(--titel)}
 .leaflet-container{font:inherit}
 .leaflet-popup-content-wrapper{border:3px solid var(--inkt);border-radius:14px;box-shadow:4px 4px 0 var(--inkt)}
-.leaflet-popup-content{margin:12px 14px}
-.pop{display:grid;gap:2px;justify-items:start}
-.pop b{font-size:17px}
-.pop .stempel{position:static;transform:rotate(-8deg);font-size:11px;padding:2px 6px;margin:2px 0 4px}
-.pop .weg{color:var(--blauw-donker);padding:4px 0}
+.leaflet-popup-content{margin:14px 16px;font-size:16px;line-height:1.4}
+.leaflet-container a.leaflet-popup-close-button{width:34px;height:34px;font:700 26px/30px var(--tekst);color:var(--inkt)}
+.pop{display:grid;gap:4px;justify-items:start}
+.pop-kop{display:flex;align-items:center;gap:10px;padding-right:22px}
+.pop-kop img,.pop-kop svg{width:52px;height:52px;flex:none;border:2px solid var(--inkt);border-radius:10px;object-fit:cover;background:#fff}
+.pop-kop b{font-size:19px;line-height:1.2}
+.pop .stempel{position:static;transform:rotate(-8deg);font-size:12px;padding:2px 6px;margin:4px 0}
+.pop-regel{font-size:16px}
+.pop-ook{font-size:14px;margin-top:4px;padding-top:6px;border-top:2px dashed #ccd}
+.pop .weg{color:var(--blauw-donker);padding:6px 0 0;font-size:15px}
 .intro{font-size:18px;margin:10px 0 0}

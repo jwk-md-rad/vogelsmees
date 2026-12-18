@@ -62,7 +62,8 @@
     met.forEach(w => {
       const v = ALLE_VOGELS.find(x => x.id === w.vogel);
       const m = L.marker([w.lat, w.lng], { icon: vogelPin(v), title: v.naam, riseOnHover: true }).addTo(laag);
-      m.bindPopup(`<div class="pop"><b>${v.naam}</b><span class="stempel">GEZIEN</span><span>${esc(w.plek)}</span><span>${datumTekst(w.datum)}</span><button class="weg" type="button" data-zet="${esc(w.id)}">Verplaats</button></div>`);
+      const ook = met.filter(x => x !== w && x.lat === w.lat && x.lng === w.lng).map(x => ALLE_VOGELS.find(y => y.id === x.vogel).naam);
+      m.bindPopup(`<div class="pop"><div class="pop-kop">${v.foto ? `<img src="${v.foto.src}" alt="">` : vogelSVG(v)}<b>${v.naam}</b></div><span class="stempel">GEZIEN</span><span class="pop-regel">📍 ${esc(w.plek)}</span><span class="pop-regel">📅 ${datumTekst(w.datum)}</span>${ook.length ? `<span class="pop-ook"><b>Hier zag je ook:</b> ${ook.map(esc).join(', ')}</span>` : ''}<button class="weg" type="button" data-zet="${esc(w.id)}">Verplaats</button></div>`, { minWidth: 230, maxWidth: 290 });
       markers[w.id] = m;
     });
 
