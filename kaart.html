@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn kaart – Vogelspot</title>
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html">Vogels</a>
+    <a href="seizoenen.html">Seizoenstips</a>
+    <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="mijn-vogels.html">Mijn vogels</a>
+    <a href="kaart.html" aria-current="page">Mijn kaart</a>
+    <a href="over-mij.html">Over mij</a>
+    <a href="fotos.html">Wie maakte de foto's?</a>
+  </nav>
+  <main>
+    <h1>Mijn kaart</h1>
+    <p class="intro" id="intro"></p>
+
+    <div class="blok kaart-blok">
+      <div class="zet-melding" id="melding" hidden><span id="melding-tekst"></span><button class="knop klein" id="stop" type="button">Stop</button></div>
+      <div class="kaart groot" id="kaart" aria-label="Kaart met de plekken waar ik vogels zag"></div>
+    </div>
+
+    <div class="blok" id="zonder-blok" hidden>
+      <h2 style="margin-top:0">Nog niet op de kaart</h2>
+      <p style="margin-top:6px">Druk op <b>Zet op kaart</b> en tik dan op de kaart waar je hem ongeveer zag.</p>
+      <ul class="lijst" id="zonder"></ul>
+    </div>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span>Je plekken worden alleen op dit apparaat bewaard. · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/vogels.js"></script>
+<script src="js/soorten.js"></script>
+<script src="js/zeldzaam.js"></script>
+<script src="js/kaart.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const kaart = maakKaart($('kaart'));
+  const laag = L.layerGroup().addTo(kaart);
+  const markers = {};
+  let bezigMet = null; // id van de waarneming die we op de kaart zetten
+  const datumTekst = d => new Date(d + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function teken(eerste){
+    const lijst = leesWaarnemingen();
+    const met = lijst.filter(w => typeof w.lat === 'number' && ALLE_VOGELS.some(v => v.id === w.vogel));
+    const zonder = lijst.filter(w => typeof w.lat !== 'number' && ALLE_VOGELS.some(v => v.id === w.vogel));
+
+    laag.clearLayers();
+    met.forEach(w => {
+      const v = ALLE_VOGELS.find(x => x.id === w.vogel);
+      const m = L.marker([w.lat, w.lng], { icon: vogelPin(v), title: v.naam, riseOnHover: true }).addTo(laag);
+      m.bindPopup(`<div class="pop"><b>${v.naam}</b><span class="stempel">GEZIEN</span><span>${esc(w.plek)}</span><span>${datumTekst(w.datum)}</span><button class="weg" type="button" data-zet="${esc(w.id)}">Verplaats</button></div>`);
+      markers[w.id] = m;
+    });
+
+    const soorten = new Set(met.map(w => w.vogel)).size;
+    $('intro').textContent = met.length
+      ? `${met.length} ${met.length === 1 ? 'plek' : 'plekken'} op de kaart, met ${soorten} ${soorten === 1 ? 'soort' : 'verschillende soorten'}. Tik op een vogel om te zien wanneer je hem zag.`
+      : lijst.length ? 'Er staat nog niks op de kaart. Zet je vogels hieronder op de kaart!' : 'Nog niks gezien. Ga naar Mijn vogels en vul in welke vogel je zag!';
+
+    $('zonder-blok').hidden = !zonder.length;
+    $('zonder').innerHTML = zonder.slice().sort((a, b) => b.datum.localeCompare(a.datum)).map(w => {
+      const v = ALLE_VOGELS.find(x => x.id === w.vogel);
+      return `<li>${v.foto ? `<img class="mini" src="${v.foto.src}" alt="">` : vogelSVG(v)}<div><b>${v.naam}</b><span class="plek">${esc(w.plek)} · ${datumTekst(w.datum)}</span></div><button class="knop klein" type="button" data-zet="${esc(w.id)}">Zet op kaart</button></li>`;
+    }).join('');
+
+    if (eerste){
+      const doel = markers[location.hash.slice(1)];
+      if (doel){ kaart.setView(doel.getLatLng(), 14); doel.openPopup(); }
+      else if (met.length === 1) kaart.setView([met[0].lat, met[0].lng], 13);
+      else if (met.length > 1) kaart.fitBounds(L.latLngBounds(met.map(w => [w.lat, w.lng])), { padding: [40, 40], maxZoom: 14 });
+    }
+  }
+
+  function begin(id){
+    const w = leesWaarnemingen().find(x => x.id === id); if (!w) return;
+    const v = ALLE_VOGELS.find(x => x.id === w.vogel);
+    bezigMet = id;
+    kaart.closePopup();
+    $('melding-tekst').textContent = `Tik op de kaart waar je de ${v.naam.toLowerCase()} zag.`;
+    $('melding').hidden = false;
+    $('kaart').classList.add('kies');
+    $('kaart').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function stop(){ bezigMet = null; $('melding').hidden = true; $('kaart').classList.remove('kies'); }
+
+  kaart.on('click', e => {
+    if (!bezigMet) return;
+    const lijst = leesWaarnemingen();
+    const w = lijst.find(x => x.id === bezigMet);
+    if (w){ w.lat = rondAf(e.latlng.lat); w.lng = rondAf(e.latlng.lng); bewaarWaarnemingen(lijst); }
+    const id = bezigMet; stop(); teken(false);
+    markers[id]?.openPopup();
+  });
+  document.addEventListener('click', e => { const id = e.target.closest('[data-zet]')?.dataset.zet; if (id) begin(id); });
+  $('stop').addEventListener('click', stop);
+  teken(true);
+}
+</script>
+</body>
+</html>
