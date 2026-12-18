@@ -93,7 +93,13 @@ footer a{color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sticker .foto{margin:0;height:auto;display:block;overflow:hidden;position:relative}
 .sticker .foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.sticker .foto figcaption{position:absolute;left:0;right:0;bottom:0;font-size:10px;line-height:1.3;padding:3px 6px;background:rgba(0,0,0,.5);color:#fff}
+/* foto-maker: klein ©-rondje rechtsonder, tik erop om de naam te zien */
+.sticker .foto figcaption{position:absolute;right:6px;bottom:6px;left:6px;display:flex;justify-content:flex-end;pointer-events:none}
+.credit{position:relative;pointer-events:auto;font-size:11px;line-height:1.3}
+.credit summary{list-style:none;cursor:pointer;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);color:var(--inkt);font-weight:800;font-size:13px}
+.credit summary::-webkit-details-marker{display:none}
+.credit[open] summary{background:#fff}
+.credit span{position:absolute;right:0;bottom:28px;width:max-content;max-width:220px;padding:4px 8px;border-radius:8px;background:#fff;color:var(--inkt);border:2px solid var(--inkt)}
 
 /* groepen-filter */
 .groepen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -101,7 +107,7 @@ footer a{color:#fff}
 .chip[aria-pressed="true"]{background:var(--geel)}
 .chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--inkt)}
 img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--inkt);flex:none}
-.sticker .foto figcaption a{color:#fff}
+.sticker .foto figcaption a{color:var(--inkt)}
 
 /* zeldzame vogels */
 .teller-zeldzaam{font-weight:800}
