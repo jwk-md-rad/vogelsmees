@@ -226,3 +226,16 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .gek-wolk::after{bottom:calc(100% - 4px);left:25px;border-width:0 7px 8px;border-bottom-color:#fff6cc}
 .gek-wolk b{display:block;font-family:var(--titel);font-weight:400;font-size:14px;color:var(--blauw-donker)}
 @keyframes plop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+
+/* Bewaren en terugzetten (Mijn vogels) */
+.bewaar-stappen{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.bewaar-stap{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:3px solid var(--inkt);border-radius:12px;padding:14px}
+.bewaar-stap b{font-size:17px}
+.bewaar-stap .knop{align-self:flex-start;margin-top:auto;cursor:pointer}
+.bestand-knop{position:relative;overflow:hidden}
+.bestand-knop input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.bestand-knop:focus-within{outline:3px solid var(--inkt);outline-offset:3px}
+.bewaar-melding{font-weight:800;margin:12px 0 0}
+.bewaar-melding:empty{display:none}
+.link-vak{width:100%;font:14px monospace;border:3px solid var(--inkt);border-radius:12px;padding:8px;margin-top:6px}
+#bewaren{scroll-margin-top:120px}
