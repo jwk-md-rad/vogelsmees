@@ -62,11 +62,11 @@ main{padding:28px clamp(16px,4vw,44px) 40px;max-width:1100px;width:100%}
 .knop:hover{transform:translateY(-1px)}
 .knop:active{transform:translateY(4px);box-shadow:0 1px 0 var(--geel-donker)}
 .knop.blauw{background:var(--blauw);color:#fff;box-shadow:0 5px 0 var(--blauw-donker)}
-.knop.klein{padding:7px 14px;font-size:14px;min-height:36px}
+.knop.klein{padding:7px 14px;font-size:14px;min-height:36px;white-space:nowrap}
 
 /* sticker-kaartjes in tegels */
 h2{font-size:26px;margin:34px 0 16px}
-.tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
 .sticker{background:var(--kaart);border:3px solid var(--inkt);border-radius:var(--rond);box-shadow:6px 6px 0 var(--inkt);padding:12px;position:relative;display:flex;flex-direction:column;gap:8px}
 .sticker .plaatje{background:var(--zacht);border-radius:10px;display:grid;place-items:center;height:130px}
 .sticker .plaatje svg{height:110px;width:auto}
@@ -131,7 +131,14 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 @media(max-width:760px){.over-mij{grid-template-columns:minmax(0,1fr)}}
 
 /* luisterknop naast "Ik zag hem!" (3D, blauw) */
-.knoppen{display:flex;align-items:center;gap:10px;margin-top:auto}
+.knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto}
+.knoppen .knop.klein{padding:7px 12px;letter-spacing:-.2px}
+/* smalle kaartjes: "Nog een keer gezien" + luisterknop blijven samen op één regel */
+.sticker{container-type:inline-size}
+@container (max-width:225px){
+  .knoppen{gap:6px}
+  .knoppen .knop.klein{font-size:13px;padding:7px 9px;letter-spacing:-.3px}
+}
 .sticker .knoppen .knop{margin-top:0}
 .luister{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;
   background:var(--blauw);color:#fff;box-shadow:0 5px 0 var(--blauw-donker);display:grid;place-items:center;
