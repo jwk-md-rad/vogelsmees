@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over mij – Vogelspot</title>
+<meta name="description" content="Vogelsite voor kinderen van 8 tot 15 jaar: lees over vogels en hou bij welke vogels jij al gezien hebt.">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html">Vogels</a>
+    <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="mijn-vogels.html">Mijn vogels</a>
+    <a href="over-mij.html" aria-current="page">Over mij</a>
+  </nav>
+  <main>
+    <section class="welkom">
+      <div>
+        <h1>Over mij</h1>
+        <p>Hoi! Ik ben Mees en ik hou ontzettend van vogels. Ik ben 10 jaar.</p>
+        <p>Mijn lievelingsvogel is een… <b>Koolmees!</b></p>
+      </div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje">Ik ben zijn lievelingsvogel!</div></div>
+    </section>
+
+    <div class="over-mij">
+      <figure class="sticker over-foto">
+        <img src="img/mees.jpg" alt="Mees kijkt door een telescoop op een statief" width="675" height="900">
+        <figcaption>Ik kijk door een telescoop. Zo zie je vogels heel ver weg!</figcaption>
+      </figure>
+
+      <div>
+        <h2 style="margin-top:0">Mijn lievelingsvogel</h2>
+        <div id="lievelingsvogel"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="mijn-vogels.html">Mijn vogels</a> · <a href="over-mij.html">Over mij</a></span></footer>
+<script src="js/vogels.js"></script>
+<script src="js/soorten.js"></script>
+<script>
+{
+  const v = VOGELS.find(x => x.id === 'koolmees');
+  document.getElementById('lievelingsvogel').innerHTML =
+    `<article class="sticker">${plaatje(v)}<span class="stempel">FAVORIET</span><h3>${v.naam}</h3><p>${esc(v.weetje)}</p><p class="waar">${esc(v.waar)}</p><a class="knop" href="mijn-vogels.html?vogel=koolmees">Ik zag een koolmees!</a></article>`;
+}
+</script>
+</body>
+</html>

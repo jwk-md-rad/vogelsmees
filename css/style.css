@@ -114,3 +114,10 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .niveau-3 .label-zeldzaam{background:var(--rood);color:#fff}
 .sticker.niveau-3{box-shadow:6px 6px 0 var(--rood)}
 .zeldzaam-regel{font-weight:800;font-size:16px;width:100%}
+
+/* over mij */
+.over-mij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+.over-foto{margin:0;transform:rotate(-2deg)}
+.over-foto img{display:block;width:100%;height:auto;border-radius:10px}
+.over-foto figcaption{font-weight:800;padding:4px 4px 0}
+@media(max-width:760px){.over-mij{grid-template-columns:minmax(0,1fr)}}
