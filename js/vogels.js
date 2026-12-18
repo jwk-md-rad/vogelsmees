@@ -37,9 +37,11 @@ document.querySelectorAll('[data-vogel]:not(.mees)').forEach(el => {
 });
 
 // Luisterknop naast de "Ik zag hem!"-knop (alleen als js/geluiden.js geladen is).
+// Plus de knop "Gek weetje!" erboven (alleen als js/weetjes.js geladen is).
 function metGeluid(v, knop){
   const g = typeof geluidKnop === 'function' ? geluidKnop(v) : '';
-  return g ? `<div class="knoppen">${knop}${g}</div>` : knop;
+  const w = typeof weetjeKnop === 'function' ? weetjeKnop(v) : '';
+  return w + (g ? `<div class="knoppen">${knop}${g}</div>` : knop);
 }
 
 // Foto als die er is, anders de getekende vogel.
