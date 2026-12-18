@@ -125,25 +125,36 @@
     const metPlek = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
     if (!ids.length || !plek) return;
     const naam = id => ALLE_VOGELS.find(v => v.id === id)?.naam || id.replace(/-/g, ' ');
-    const al = new Set(leesWaarnemingen().filter(w => w.plek === plek && w.datum === datum).map(w => w.vogel));
+    // Met &was=JJJJ-MM-DD worden waarnemingen van die dag naar de nieuwe datum verzet (in plaats van dubbel).
+    const was = /^\d{4}-\d{2}-\d{2}$/.test(p.get('was') || '') && p.get('was') !== datum ? p.get('was') : null;
+    const lijst0 = leesWaarnemingen();
+    const verzet = was ? lijst0.filter(w => w.plek === plek && w.datum === was && ids.includes(w.vogel)) : [];
+    const al = new Set(lijst0.filter(w => w.plek === plek && w.datum === datum).map(w => w.vogel).concat(verzet.map(w => w.vogel)));
     const nieuw = [...new Set(ids)].filter(id => !al.has(id));
-    const d = new Date(datum + 'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+    const d = t => new Date(t + 'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
     const blok = $('erbij'); blok.hidden = false;
     const klaar = tekst => { blok.innerHTML = `<p style="margin:0">${tekst}</p>`; history.replaceState(null, '', location.pathname + location.search); };
-    if (!nieuw.length){ klaar(`Deze vogels van ${esc(plek)} staan al in je lijst.`); return; }
-    blok.innerHTML = `<h2 style="margin-top:0">${nieuw.length} vogels erbij zetten?</h2>
-      <p>Gezien in <b>${esc(plek)}</b> op ${d}:</p>
-      <p>${nieuw.map(id => esc(naam(id))).join(', ')}</p>
-      <div class="knoppen"><button class="knop" type="button" id="erbij-ja">Ja, zet ze erbij</button> <button class="knop klein blauw" type="button" id="erbij-nee">Nee</button></div>`;
+    if (!nieuw.length && !verzet.length){ klaar(`Deze vogels van ${esc(plek)} staan al goed in je lijst.`); return; }
+    const vraag = [];
+    if (verzet.length) vraag.push(`<h2 style="margin-top:0">${verzet.length} vogels naar ${d(datum)} verzetten?</h2>
+      <p>Ze staan nu bij <b>${esc(plek)}</b> op ${d(was)}:</p>
+      <p>${verzet.map(w => esc(naam(w.vogel))).join(', ')}</p>`);
+    if (nieuw.length) vraag.push(`<h2 style="margin-top:0">${nieuw.length} vogels erbij zetten?</h2>
+      <p>Gezien in <b>${esc(plek)}</b> op ${d(datum)}:</p>
+      <p>${nieuw.map(id => esc(naam(id))).join(', ')}</p>`);
+    blok.innerHTML = vraag.join('') + `<div class="knoppen"><button class="knop" type="button" id="erbij-ja">Ja, doe maar</button> <button class="knop klein blauw" type="button" id="erbij-nee">Nee</button></div>`;
     $('erbij-ja').addEventListener('click', () => {
       const lijst = leesWaarnemingen(), basis = Date.now().toString(36);
+      const teVerzetten = new Set(verzet.map(w => w.id));
+      lijst.forEach(w => { if (teVerzetten.has(w.id)) w.datum = datum; });
       nieuw.forEach((vogel, i) => {
         const w = { id: basis + '-' + i, vogel, plek, datum };
         if (metPlek){ w.lat = rondAf(lat); w.lng = rondAf(lng); }
         lijst.push(w);
       });
       bewaarWaarnemingen(lijst); teken();
-      klaar(`Gelukt! ${nieuw.length} vogels staan erbij${metPlek ? ' en op <a href="kaart.html">Mijn kaart</a>' : ''}.`);
+      const wat = [verzet.length ? `${verzet.length} vogels staan nu op ${d(datum)}` : '', nieuw.length ? `${nieuw.length} vogels staan erbij` : ''].filter(Boolean).join(' en ');
+      klaar(`Gelukt! ${wat}${metPlek && nieuw.length ? ', ook op <a href="kaart.html">Mijn kaart</a>' : ''}.`);
     });
     $('erbij-nee').addEventListener('click', () => klaar('Oké, er is niks veranderd.'));
   }
