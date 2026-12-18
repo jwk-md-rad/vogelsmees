@@ -48,14 +48,17 @@
       <h2 style="margin-top:0">Wat ik gezien heb</h2>
       <ul class="lijst" id="lijst"></ul>
     </div>
+
+    <div class="blok bewaren" id="bewaren"></div>
   </main>
 </div>
-<footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard. · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard. <a href="mijn-vogels.html#bewaren">Zelf bewaren</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
 <script src="js/vogels.js"></script>
 <script src="js/soorten.js"></script>
 <script src="js/zeldzaam.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/kaart.js"></script>
+<script src="js/bewaren.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -160,6 +163,8 @@
   }
   erbijUitLink();
   addEventListener('hashchange', erbijUitLink);
+  bewaarBlok($('bewaren'), $('erbij'));
+  document.addEventListener('vogels-veranderd', teken);
   teken();
 }
 </script>
