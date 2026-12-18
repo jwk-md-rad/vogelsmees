@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie maakte de foto's? – Vogelspot</title>
+<meta name="description" content="De fotografen van alle vogelfoto's op Vogelspot, met hun licentie.">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html">Vogels</a>
+    <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="mijn-vogels.html">Mijn vogels</a>
+    <a href="over-mij.html">Over mij</a>
+  </nav>
+  <main>
+    <h1>Wie maakte de foto's?</h1>
+    <p>Alle vogelfoto's komen van <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>. Fotografen delen ze daar zodat iedereen ze mag gebruiken, als je maar zegt wie de foto maakte. Dank je wel, fotografen! Tik op een naam om de foto op Wikimedia te zien.</p>
+    <ul class="fotolijst" id="lijst"></ul>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="index.html">Vogels</a> · <a href="zeldzaam.html">Zeldzame vogels</a></span></footer>
+<script src="js/vogels.js"></script>
+<script src="js/soorten.js"></script>
+<script src="js/zeldzaam.js"></script>
+<script>
+document.getElementById('lijst').innerHTML = ALLE_VOGELS.filter(v => v.foto)
+  .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
+  .map(v => `<li><img class="mini" src="${v.foto.src}" alt="" loading="lazy"><span><b>${esc(v.naam)}</b><br>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</span></li>`).join('');
+</script>
+</body>
+</html>
