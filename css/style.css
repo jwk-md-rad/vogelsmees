@@ -9,6 +9,9 @@ html{scroll-padding-top:20px}
 body{margin:0;color:var(--inkt);font:16px/1.55 var(--tekst);
   background:var(--bg) radial-gradient(color-mix(in srgb,var(--blauw) 18%,transparent) 2px,transparent 2.5px) 0 0/24px 24px}
 h1,h2,h3,.logo{font-family:var(--titel);font-weight:400;line-height:1.1;margin:0}
+/* geen los woord op een nieuwe regel: titels netjes verdelen, tekst zonder weeswoord */
+h1,h2,h3{text-wrap:balance}
+p,li,dd,figcaption,blockquote{text-wrap:pretty}
 a{color:var(--blauw-donker)}
 :focus-visible{outline:3px solid var(--geel);outline-offset:3px}
 
