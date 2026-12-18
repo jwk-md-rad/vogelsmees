@@ -38,6 +38,7 @@ document.querySelectorAll('[data-vogel]:not(.mees)').forEach(el => {
 
 // Foto als die er is, anders de getekende vogel.
 function plaatje(v){
-  if (v.foto) return `<figure class="plaatje foto"><img src="${v.foto.src}" alt="${v.naam}" loading="lazy"></figure>`;
-  return `<div class="plaatje">${vogelSVG(v)}</div>`;
+  const knop = typeof geluidKnop === 'function' ? geluidKnop(v) : '';
+  if (v.foto) return `<figure class="plaatje foto"><img src="${v.foto.src}" alt="${v.naam}" loading="lazy">${knop}</figure>`;
+  return `<div class="plaatje">${vogelSVG(v)}${knop}</div>`;
 }

@@ -23,16 +23,24 @@
     <h1>Wie maakte de foto's?</h1>
     <p>Alle vogelfoto's komen van <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>. Fotografen delen ze daar zodat iedereen ze mag gebruiken, als je maar zegt wie de foto maakte. Dank je wel, fotografen! Tik op een naam om de foto op Wikimedia te zien.</p>
     <ul class="fotolijst" id="lijst"></ul>
+
+    <h2 id="geluiden">Wie nam de geluiden op?</h2>
+    <p>De vogelgeluiden komen ook van Wikimedia Commons. Veel ervan zijn opgenomen door vogelaars die ze eerst op <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto</a> zetten. Tik op het luisterknopje om het geluid te horen, of op een naam om de opname op Wikimedia te zien.</p>
+    <ul class="fotolijst" id="geluidlijst"></ul>
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="index.html">Vogels</a> · <a href="zeldzaam.html">Zeldzame vogels</a></span></footer>
 <script src="js/vogels.js"></script>
 <script src="js/soorten.js"></script>
 <script src="js/zeldzaam.js"></script>
+<script src="js/geluiden.js"></script>
 <script>
 document.getElementById('lijst').innerHTML = ALLE_VOGELS.filter(v => v.foto)
   .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
   .map(v => `<li><img class="mini" src="${v.foto.src}" alt="" loading="lazy"><span><b>${esc(v.naam)}</b><br>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</span></li>`).join('');
+document.getElementById('geluidlijst').innerHTML = ALLE_VOGELS.filter(v => GELUIDEN[v.id])
+  .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
+  .map(v => { const g = GELUIDEN[v.id]; return `<li><span class="plaatje geluid-mini">${geluidKnop(v)}</span><span><b>${esc(v.naam)}</b><br>Geluid: <a href="${g.bron}" target="_blank" rel="noopener">${esc(g.door)}</a>, ${esc(g.licentie)}</span></li>`; }).join('');
 </script>
 </body>
 </html>
