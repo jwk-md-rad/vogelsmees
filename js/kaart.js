@@ -14,8 +14,8 @@ function maakKaart(el, opties = {}){
   return kaart;
 }
 
-// "Ongeveer" is genoeg: 3 decimalen is zo'n 100 meter.
-function rondAf(getal){ return Math.round(getal * 1000) / 1000; }
+// 5 decimalen is zo'n 1 meter: het speldje staat dan precies waar je tikt.
+function rondAf(getal){ return Math.round(getal * 100000) / 100000; }
 
 // Sticker-speldje met de foto (of getekende vogel) erin.
 function vogelPin(v){
