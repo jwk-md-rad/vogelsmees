@@ -207,3 +207,22 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .pop-ook{font-size:14px;margin-top:4px;padding-top:6px;border-top:2px dashed #ccd}
 .pop .weg{color:var(--blauw-donker);padding:6px 0 0;font-size:15px}
 .intro{font-size:18px;margin:10px 0 0}
+/* gek weetje: gele knop die een tekstwolkje openklapt */
+.gek{margin-top:2px}
+.gek-knop{display:inline-flex;align-items:center;gap:5px;font:800 14px var(--tekst);color:var(--inkt);background:var(--geel);
+  border:3px solid var(--inkt);border-radius:999px;padding:4px 12px 4px 7px;min-height:36px;cursor:pointer;box-shadow:3px 3px 0 var(--inkt)}
+.gek-knop svg{width:20px;height:20px;flex:none}
+.gek-knop .lamp{fill:#fff;stroke:var(--inkt);stroke-width:2;stroke-linejoin:round}
+.gek-knop .voet{fill:none;stroke:var(--inkt);stroke-width:2.2;stroke-linecap:round}
+.gek-knop:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--inkt)}
+.gek-knop:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--inkt)}
+.gek-knop[aria-expanded="true"]{background:var(--kaart)}
+.gek-knop[aria-expanded="true"] .lamp{fill:var(--geel)}
+.gek-wolk{position:relative;margin-top:12px;background:#fff6cc;border:3px solid var(--inkt);border-radius:14px;padding:8px 11px;
+  font-size:15px;line-height:1.4;animation:plop .18s ease-out}
+.gek-wolk[hidden]{display:none}
+.gek-wolk::before,.gek-wolk::after{content:"";position:absolute;left:22px;border:solid transparent}
+.gek-wolk::before{bottom:100%;border-width:0 10px 11px;border-bottom-color:var(--inkt)}
+.gek-wolk::after{bottom:calc(100% - 4px);left:25px;border-width:0 7px 8px;border-bottom-color:#fff6cc}
+.gek-wolk b{display:block;font-family:var(--titel);font-weight:400;font-size:14px;color:var(--blauw-donker)}
+@keyframes plop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
