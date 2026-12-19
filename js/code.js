@@ -222,6 +222,11 @@ function codeBlok(el){
   }
 
   teken();
+  // Via de knop op de voorpagina (#code-blok): het blok was eerst verborgen, dus zelf erheen scrollen.
+  if (location.hash === '#code-blok'){
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    el.classList.add('opgelicht'); setTimeout(() => el.classList.remove('opgelicht'), 2500);
+  }
   if (mijnCode()) bijwerken().then(r => { if (r && r.erbij > 0) teken('Bijgewerkt van je andere computer! ' + erbijTekst(r.erbij)); }, () => {});
 }
 
