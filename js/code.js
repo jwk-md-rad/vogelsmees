@@ -35,6 +35,16 @@ function kies(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); retur
 function nieuweCode(){ return CODE_WOORDEN.map(l => l[kies(l.length)]).join('-') + '-' + (100 + kies(900)); }
 function netteCode(t){ return String(t || '').toLowerCase().trim().replace(/[\s_.]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
 
+// Een zelf gekozen code moet lang genoeg en niet te makkelijk zijn. Geeft een foutmelding of ''.
+function goedeEigenCode(code){
+  const delen = code.split('-').filter(Boolean);
+  if (delen.length < 4 || !delen.some(d => /^\d+$/.test(d)) || delen.filter(d => /^[a-z]+$/.test(d)).length < 3)
+    return 'Gebruik minstens 3 woorden en een getal, met streepjes ertussen. Bijvoorbeeld <b>groene-kievit-danst-731</b>.';
+  if (code.length < 16) return 'Die is nog te kort. Maak de woorden wat langer of neem er een woord bij.';
+  if (new Set(delen).size < delen.length) return 'Gebruik niet steeds hetzelfde woord.';
+  return '';
+}
+
 // ---- Slot ----
 const naarHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const naar64 = b => { let s = ''; new Uint8Array(b).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
@@ -156,6 +166,13 @@ function codeBlok(el){
           <b>Ik heb nog geen code</b>
           <span>Je krijgt een code van een paar woorden. Schrijf hem goed op!</span>
           <button class="knop" type="button" id="code-maak">Maak mijn code</button>
+          <details class="code-zelf"><summary>Of kies zelf een code</summary>
+            <form id="code-zelf-form">
+              <span>Minstens 3 woorden met streepjes en een getal, zoals <b>groene-kievit-danst-731</b>. Geen naam of verjaardag: dan is hij te makkelijk te raden.</span>
+              <label class="code-vak"><span class="verborgen">Jouw eigen code</span><input id="code-zelf-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <button class="knop klein blauw" type="submit">Neem deze code</button>
+            </form>
+          </details>
         </div>
         <form class="bewaar-stap" id="code-form">
           <b>Ik heb al een code</b>
@@ -173,6 +190,12 @@ function codeBlok(el){
       });
     } else {
       el.querySelector('#code-maak').addEventListener('click', () => start(nieuweCode(), true));
+      el.querySelector('#code-zelf-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const code = netteCode(el.querySelector('#code-zelf-in').value), fout = goedeEigenCode(code);
+        if (fout){ m(fout); return; }
+        start(code, true, true);
+      });
       el.querySelector('#code-form').addEventListener('submit', e => {
         e.preventDefault();
         const code = netteCode(el.querySelector('#code-in').value);
@@ -185,10 +208,11 @@ function codeBlok(el){
   const fout = () => { const m = el.querySelector('#code-melding'); if (m) m.innerHTML = 'Oei, het lukte even niet. Is er internet? Je vogels zijn niet kwijt, probeer het straks nog eens.'; };
   const klaarTekst = r => !r ? '' : r.erbij > 0 ? 'Gelukt! ' + erbijTekst(r.erbij) : 'Alles is bijgewerkt.';
 
-  function start(code, nieuw){
+  function start(code, nieuw, zelf){
     const m = teken('Even bezig…');
     haalOp(code).then(online => {
       if (!nieuw && !online){ m(`Die code ken ik niet. Kijk nog eens goed of hij precies klopt: <b>${esc(code)}</b>`); return; }
+      if (nieuw && online && zelf){ m('Die code is al bezet. Verzin een andere!'); return; }
       if (nieuw && online){ start(nieuweCode(), true); return; } // heel toevallig al bezet: andere code
       localStorage.setItem(CODE_OPSLAG, code);
       return bijwerken(code).then(r => {
