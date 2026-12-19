@@ -8,9 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
+<script>
+// Laat fouten zien op de pagina, zodat we kunnen zien wat er in een browser misgaat.
+window.addEventListener('error', function (e) {
+  var vak = document.getElementById('fouten'); if (!vak) return;
+  vak.hidden = false;
+  var regel = document.createElement('div');
+  regel.style.marginTop = '6px'; regel.textContent = (e.message || 'Fout') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '');
+  vak.appendChild(regel);
+});
+</script>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
@@ -24,6 +34,7 @@
   </nav>
   <main>
     <h1>Mijn vogels</h1>
+    <div class="blok fouten" id="fouten" hidden><b>Oei, er ging iets mis. Maak hier een foto van:</b> <span id="browser-versie"></span></div>
     <div class="blok erbij" id="erbij" hidden></div>
     <div class="blok">
       <div class="voortgang"><span id="teller"></span><div class="eitjes" id="eitjes" aria-hidden="true"></div><span class="zeldzaam-regel" id="zeldzaam-teller"></span></div>
@@ -54,13 +65,14 @@
   </main>
 </div>
 <footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard. <a href="mijn-vogels.html#bewaren">Zelf bewaren</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
-<script src="js/vogels.js?v=5"></script>
-<script src="js/soorten.js?v=5"></script>
-<script src="js/zeldzaam.js?v=5"></script>
+<script>document.getElementById('browser-versie').textContent = navigator.userAgent;</script>
+<script src="js/vogels.js?v=6"></script>
+<script src="js/soorten.js?v=6"></script>
+<script src="js/zeldzaam.js?v=6"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/kaart.js?v=5"></script>
-<script src="js/bewaren.js?v=5"></script>
-<script src="js/code.js?v=5"></script>
+<script src="js/kaart.js?v=6"></script>
+<script src="js/bewaren.js?v=6"></script>
+<script src="js/code.js?v=6"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -170,7 +182,7 @@
   teken();
   // Het codeblok als laatste, zodat een fout daarin de rest van de pagina niet stopt.
   try { codeBlok($('code-blok')); }
-  catch (fout) { const b = $('code-blok'); b.hidden = false; b.innerHTML = `<h2 style="margin-top:0">Mijn geheime code</h2><p>Oei, dit werkt nog niet in deze browser. Stuur deze melding naar je vader: <b>${esc(String(fout && fout.message || fout))}</b></p>`; }
+  catch (fout) { const b = $('code-blok'); b.hidden = false; b.innerHTML = `<h2 style="margin-top:0">Mijn geheime code</h2><p>Oei, dit werkt nog niet in deze browser. Maak een foto van deze melding: <b>${esc(String(fout && fout.message || fout))}</b></p>`; }
 }
 </script>
 </body>

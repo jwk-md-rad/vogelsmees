@@ -257,3 +257,4 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .code-blok.opgelicht{box-shadow:0 0 0 6px var(--geel),6px 6px 0 var(--inkt)}
 .knop.wit-knop{background:#fff;box-shadow:0 5px 0 var(--inkt)}
 .reclame-code .knoppen{margin-top:4px}
+.fouten{background:#ffe3e3;font-size:14px;word-break:break-word}
