@@ -144,23 +144,17 @@ bewaarWaarnemingen = function(lijst){
 };
 
 // ---- Het blok op de pagina (alleen op Mijn vogels) ----
-function codeBlok(el, kort){
+function codeBlok(el){
   if (!codeAan()){ el.hidden = true; return; }
   el.hidden = false;
   const erbijTekst = n => n === 1 ? 'Er kwam 1 waarneming bij.' : `Er kwamen ${n} waarnemingen bij.`;
 
-  let toonVol = false;
   function teken(melding = ''){
     const code = mijnCode();
-    if (code && kort && !toonVol){
-      el.innerHTML = `<h2 style="margin-top:0">Mijn geheime code</h2>
-        <p style="margin:0">Je vogels staan veilig online met je geheime code. ${melding || ''} <a href="mijn-vogels.html#code-blok">Bekijk mijn code</a></p>`;
-      return () => {};
-    }
     el.innerHTML = code ? `
       <h2 style="margin-top:0">Mijn geheime code</h2>
       <p class="code-groot" aria-label="Je code">${esc(code)}</p>
-      <p>Schrijf hem op! Typ hem op een andere computer in op de voorpagina of bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels.
+      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels.
          Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
       <div class="knoppen"><button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
         <button class="knop klein blauw" type="button" id="code-uit">Code van deze computer halen</button></div>
@@ -220,7 +214,7 @@ function codeBlok(el, kort){
       if (!nieuw && !online){ m(`Die code ken ik niet. Kijk nog eens goed of hij precies klopt: <b>${esc(code)}</b>`); return; }
       if (nieuw && online && zelf){ m('Die code is al bezet. Verzin een andere!'); return; }
       if (nieuw && online){ start(nieuweCode(), true); return; } // heel toevallig al bezet: andere code
-      localStorage.setItem(CODE_OPSLAG, code); toonVol = true;
+      localStorage.setItem(CODE_OPSLAG, code);
       return bijwerken(code).then(r => {
         teken(nieuw ? 'Je code is klaar! Schrijf hem nu meteen op.' : 'Gelukt! ' + (r.erbij > 0 ? erbijTekst(r.erbij) : 'Je lijst was al compleet.'));
       });

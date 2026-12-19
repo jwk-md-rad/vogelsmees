@@ -248,3 +248,8 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .code-zelf summary{cursor:pointer;font-weight:700;text-decoration:underline}
 .code-zelf form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .code-zelf .knop{align-self:flex-start}
+.reclame-code{display:flex;align-items:center;gap:18px;background:var(--geel)}
+.reclame-code h2{margin-top:0}
+.reclame-tekst{flex:1}
+.reclame-sleutel{font-size:72px;line-height:1;transform:rotate(-15deg)}
+@media (max-width:600px){.reclame-sleutel{display:none}}
