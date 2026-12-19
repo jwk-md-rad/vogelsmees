@@ -145,7 +145,11 @@ bewaarWaarnemingen = function(lijst){
 
 // ---- Het blok op de pagina (alleen op Mijn vogels) ----
 function codeBlok(el){
-  if (!codeAan()){ el.hidden = true; return; }
+  if (!codeAan()){
+    el.hidden = !(CODE_INSTELLING.project || window.VOGELSPOT_PROJECT);
+    el.innerHTML = '<h2 style="margin-top:0">Mijn geheime code</h2><p>Deze browser kan helaas geen geheime code gebruiken. Probeer een nieuwere browser, of open de site via <b>https://</b>.</p>';
+    return;
+  }
   el.hidden = false;
   const erbijTekst = n => n === 1 ? 'Er kwam 1 waarneming bij.' : `Er kwamen ${n} waarnemingen bij.`;
 
@@ -213,7 +217,7 @@ function codeBlok(el){
     });
     return m;
   }
-  const fout = () => { const m = el.querySelector('#code-melding'); if (m) m.innerHTML = 'Oei, het lukte even niet. Is er internet? Je vogels zijn niet kwijt, probeer het straks nog eens.'; };
+  const fout = e => { const m = el.querySelector('#code-melding'); if (m) m.innerHTML = 'Oei, het lukte even niet. Is er internet? Je vogels zijn niet kwijt, probeer het straks nog eens.' + (e ? `<br><small style="font-weight:400">(${esc(String(e.message || e))})</small>` : ''); };
   const klaarTekst = r => !r ? '' : r.erbij > 0 ? 'Gelukt! ' + erbijTekst(r.erbij) : 'Alles is bijgewerkt.';
 
   function start(code, nieuw, zelf){
@@ -226,7 +230,7 @@ function codeBlok(el){
       return bijwerken(code).then(r => {
         teken(nieuw ? 'Je code is klaar! Schrijf hem nu meteen op.' : 'Gelukt! ' + (r.erbij > 0 ? erbijTekst(r.erbij) : 'Je lijst was al compleet.'));
       });
-    }).catch(() => { localStorage.removeItem(CODE_OPSLAG); teken(); fout(); });
+    }).catch(e => { localStorage.removeItem(CODE_OPSLAG); teken(); fout(e); });
   }
 
   teken();
