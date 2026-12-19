@@ -145,6 +145,11 @@ function weetjeKnop(v){
 document.addEventListener('click', e => {
   const b = e.target.closest('.gek-knop'); if (!b) return;
   const open = b.getAttribute('aria-expanded') !== 'true';
+  // Er is steeds maar één weetje open: de andere gaan eerst dicht.
+  document.querySelectorAll('.gek-knop[aria-expanded="true"]').forEach(k => {
+    k.setAttribute('aria-expanded', 'false');
+    document.getElementById(k.getAttribute('aria-controls')).hidden = true;
+  });
   b.setAttribute('aria-expanded', open);
   document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
 });
