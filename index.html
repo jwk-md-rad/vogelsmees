@@ -36,6 +36,14 @@
     </section>
 
     <section class="blok nu-te-zien" id="nu-te-zien"></section>
+    <section class="blok reclame-code">
+      <div class="reclame-tekst">
+        <h2>Je vogels op elke computer!</h2>
+        <p>Maak een geheime code van een paar woorden, zoals <b>groene-kievit-danst-731</b>. Typ hem op een andere computer in en je ziet meteen al je vogels en plekken. Geen account nodig!</p>
+        <a class="knop blauw" href="mijn-vogels.html#code-blok" id="reclame-code-knop">Maak mijn code</a>
+      </div>
+      <div class="reclame-sleutel" aria-hidden="true">🔑</div>
+    </section>
 
     <h2 id="vogels">Top 100 vogels van Nederland</h2>
     <div class="groepen" id="groepen" role="group" aria-label="Kies een groep"></div>
@@ -49,6 +57,7 @@
 <script src="js/weetjes.js"></script>
 <script src="js/zeldzaam.js"></script>
 <script src="js/seizoenen.js"></script>
+<script>if (localStorage.getItem('vogelspot-code')) document.getElementById('reclame-code-knop').textContent = 'Bekijk mijn code';</script>
 <script>
 {
   const tegels = document.getElementById('tegels');
