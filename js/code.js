@@ -1,0 +1,229 @@
+// Mijn geheime code: dezelfde Mijn vogels op elke computer.
+// De lijst gaat versleuteld naar een gratis Firebase-database (Firestore).
+// Uit de code worden twee dingen gemaakt (PBKDF2): het nummer van het vakje in de
+// database en de sleutel waarmee de lijst op slot gaat (AES-GCM). Zonder de code
+// kan niemand, ook Firebase niet, zien wat erin staat of welk vakje van wie is.
+// Werkt op elke pagina die dit script laadt: haalt bij openen de online lijst op,
+// voegt die samen met deze browser, en stuurt na elke verandering de lijst terug.
+
+const CODE_INSTELLING = {
+  project: 'vogelspotmees',                                  // Firebase Project-ID, bv. 'vogelspot-1a2b3'
+  server: window.VOGELSPOT_SERVER || 'https://firestore.googleapis.com',
+  plekAfronden: 3                                 // cijfers achter de komma: 3 is ongeveer 100 meter
+};
+const CODE_OPSLAG = 'vogelspot-code';
+const WEG_OPSLAG = 'vogelspot-weg';   // ids die op deze computer weggehaald zijn
+const TIJD_OPSLAG = 'vogelspot-code-tijd';
+
+const codeAan = () => !!(CODE_INSTELLING.project || window.VOGELSPOT_PROJECT) && !!(window.crypto && crypto.subtle);
+const codeProject = () => window.VOGELSPOT_PROJECT || CODE_INSTELLING.project;
+const mijnCode = () => localStorage.getItem(CODE_OPSLAG) || '';
+const leesWeg = () => { try { return JSON.parse(localStorage.getItem(WEG_OPSLAG)) || []; } catch { return []; } };
+function onthoudWeg(id){ const weg = leesWeg(); if (!weg.includes(id)){ weg.push(id); localStorage.setItem(WEG_OPSLAG, JSON.stringify(weg.slice(-2000))); } }
+
+// ---- Code maken en netjes maken ----
+const CODE_WOORDEN = [
+  'rode blauwe gele groene paarse roze oranje zwarte witte grijze bruine gouden zilveren bonte vrolijke snelle'.split(' '),
+  ('mees merel vink uil specht reiger meeuw mus kraai ekster gans eend zwaan valk buizerd kievit spreeuw lijster gaai kauw ' +
+   'fuut ooievaar roek havik zwaluw kwikstaart roodborst ijsvogel sijs putter koekoek tureluur grutto scholekster wulp ' +
+   'boomklever goudhaan kneu gors pieper leeuwerik patrijs fazant duif tortel kerkuil wielewaal lepelaar').split(' '),
+  ('zingt fluit vliegt springt slaapt eet zwemt duikt rent lacht danst piept roept tikt zoekt wacht kijkt landt bouwt ' +
+   'broedt poetst klimt glijdt zweeft waggelt krast hupt schommelt droomt snoept speelt zit fietst leest tekent bakt ' +
+   'zwaait knikt huppelt rolt telt wiebelt neuriet giechelt gaapt plonst').split(' ')
+];
+function kies(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+function nieuweCode(){ return CODE_WOORDEN.map(l => l[kies(l.length)]).join('-') + '-' + (100 + kies(900)); }
+function netteCode(t){ return String(t || '').toLowerCase().trim().replace(/[\s_.]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
+
+// Een zelf gekozen code moet lang genoeg en niet te makkelijk zijn. Geeft een foutmelding of ''.
+function goedeEigenCode(code){
+  const delen = code.split('-').filter(Boolean);
+  if (delen.length < 4 || !delen.some(d => /^\d+$/.test(d)) || delen.filter(d => /^[a-z]+$/.test(d)).length < 3)
+    return 'Gebruik minstens 3 woorden en een getal, met streepjes ertussen. Bijvoorbeeld <b>groene-kievit-danst-731</b>.';
+  if (code.length < 16) return 'Die is nog te kort. Maak de woorden wat langer of neem er een woord bij.';
+  if (new Set(delen).size < delen.length) return 'Gebruik niet steeds hetzelfde woord.';
+  return '';
+}
+
+// ---- Slot ----
+const naarHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const naar64 = b => { let s = ''; new Uint8Array(b).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const uit64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const sleutelBewaar = new Map();
+async function sleutels(code){
+  if (sleutelBewaar.has(code)) return sleutelBewaar.get(code);
+  const basis = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('vogelspot-code-1'), iterations: 200000 }, basis, 512);
+  const uit = { vakje: naarHex(bits.slice(0, 32)), slot: await crypto.subtle.importKey('raw', bits.slice(32), 'AES-GCM', false, ['encrypt', 'decrypt']) };
+  sleutelBewaar.set(code, uit);
+  return uit;
+}
+async function opSlot(slot, data){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const dicht = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, slot, new TextEncoder().encode(JSON.stringify(data)));
+  const alles = new Uint8Array(12 + dicht.byteLength); alles.set(iv); alles.set(new Uint8Array(dicht), 12);
+  return naar64(alles);
+}
+async function vanSlot(slot, tekst){
+  const alles = uit64(tekst);
+  const open = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: alles.slice(0, 12) }, slot, alles.slice(12));
+  return JSON.parse(new TextDecoder().decode(open));
+}
+
+// ---- Database (Firestore REST, zonder inloggen; de regels staan in firestore.rules) ----
+const vakjeUrl = vakje => `${CODE_INSTELLING.server}/v1/projects/${codeProject()}/databases/(default)/documents/lijsten/${vakje}`;
+async function haalOp(code){
+  const { vakje, slot } = await sleutels(code);
+  const r = await fetch(vakjeUrl(vakje));
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('ophalen ' + r.status);
+  const doc = await r.json();
+  return vanSlot(slot, doc.fields.geheim.stringValue);
+}
+async function stuurOp(code, data){
+  const { vakje, slot } = await sleutels(code);
+  const r = await fetch(vakjeUrl(vakje), { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { geheim: { stringValue: await opSlot(slot, data) }, tijd: { timestampValue: new Date().toISOString() } } }) });
+  if (!r.ok) throw new Error('opsturen ' + r.status);
+}
+
+// ---- Samenvoegen ----
+// Alles van beide kanten bij elkaar, zonder dubbele en zonder wat ergens weggehaald is.
+function samen(hier, daar, weg){
+  const uit = [], ids = new Set(), sleutel = w => w.vogel + '|' + (w.plek || '').toLowerCase() + '|' + w.datum;
+  const opSleutel = new Map();
+  for (const ruw of hier.concat(daar)){
+    const w = typeof netteWaarneming === 'function' ? netteWaarneming(ruw) : ruw;
+    if (!w || weg.has(w.id)) continue;
+    const oud = ids.has(w.id) ? uit.find(x => x.id === w.id) : opSleutel.get(sleutel(w));
+    if (oud){ if (typeof oud.lat !== 'number' && typeof w.lat === 'number'){ oud.lat = w.lat; oud.lng = w.lng; } continue; }
+    ids.add(w.id); opSleutel.set(sleutel(w), w); uit.push(w);
+  }
+  return uit;
+}
+const zelfde = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function voorOnline(lijst){
+  const f = 10 ** CODE_INSTELLING.plekAfronden, rond = g => Math.round(g * f) / f;
+  return lijst.map(w => [w.vogel, w.plek, w.datum, typeof w.lat === 'number' ? rond(w.lat) : null, typeof w.lng === 'number' ? rond(w.lng) : null, w.id]);
+}
+const uitOnline = rijen => (rijen || []).map(r => Array.isArray(r) ? { vogel: r[0], plek: r[1], datum: r[2], lat: r[3], lng: r[4], id: r[5] } : null);
+
+// Ophalen, samenvoegen, terugsturen. Geeft terug wat er gebeurd is.
+let bezig = null;
+function bijwerken(code = mijnCode()){
+  if (!code || !codeAan()) return Promise.resolve(null);
+  const vorige = bezig || Promise.resolve();
+  bezig = vorige.catch(() => {}).then(async () => {
+    const online = await haalOp(code);
+    const weg = new Set(leesWeg().concat(online?.weg || []));
+    const hier = leesWaarnemingen();
+    const nieuw = samen(hier, uitOnline(online?.w), weg);
+    const erbij = nieuw.length - hier.filter(w => !weg.has(w.id)).length;
+    if (!zelfde(nieuw, hier)){ vogelsOpslaan(nieuw); document.dispatchEvent(new Event('vogels-veranderd')); }
+    const data = { v: 1, w: voorOnline(nieuw), weg: [...weg].slice(-2000) };
+    if (!online || !zelfde(data.w, online.w) || !zelfde(data.weg, online.weg || [])) await stuurOp(code, data);
+    localStorage.setItem(TIJD_OPSLAG, new Date().toISOString());
+    return { erbij, totaal: nieuw.length, nieuweCode: !online };
+  });
+  const dezeKeer = bezig;
+  dezeKeer.finally(() => { if (bezig === dezeKeer) bezig = null; }).catch(() => {});
+  document.dispatchEvent(new CustomEvent('code-bezig', { detail: dezeKeer }));
+  return dezeKeer;
+}
+
+// Elke keer dat de lijst verandert: even wachten en dan opsturen.
+const vogelsOpslaan = bewaarWaarnemingen;
+let wachtOp = null;
+bewaarWaarnemingen = function(lijst){
+  const weg = new Set(lijst.map(w => w.id));
+  leesWaarnemingen().forEach(w => { if (!weg.has(w.id)) onthoudWeg(w.id); });
+  vogelsOpslaan(lijst);
+  if (!mijnCode() || !codeAan()) return;
+  clearTimeout(wachtOp);
+  wachtOp = setTimeout(() => bijwerken().catch(() => {}), 1200);
+};
+
+// ---- Het blok op de pagina (alleen op Mijn vogels) ----
+function codeBlok(el){
+  if (!codeAan()){ el.hidden = true; return; }
+  el.hidden = false;
+  const erbijTekst = n => n === 1 ? 'Er kwam 1 waarneming bij.' : `Er kwamen ${n} waarnemingen bij.`;
+
+  function teken(melding = ''){
+    const code = mijnCode();
+    el.innerHTML = code ? `
+      <h2 style="margin-top:0">Mijn geheime code</h2>
+      <p class="code-groot" aria-label="Je code">${esc(code)}</p>
+      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels.
+         Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
+      <div class="knoppen"><button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
+        <button class="knop klein blauw" type="button" id="code-uit">Code van deze computer halen</button></div>
+      <p class="bewaar-melding" id="code-melding" role="status">${melding}</p>` : `
+      <h2 style="margin-top:0">Mijn geheime code</h2>
+      <p>Met een geheime code zie je je vogels op elke computer. Je hoeft geen account te maken.</p>
+      <div class="bewaar-stappen">
+        <div class="bewaar-stap">
+          <b>Ik heb nog geen code</b>
+          <span>Je krijgt een code van een paar woorden. Schrijf hem goed op!</span>
+          <button class="knop" type="button" id="code-maak">Maak mijn code</button>
+          <details class="code-zelf"><summary>Of kies zelf een code</summary>
+            <form id="code-zelf-form">
+              <span>Minstens 3 woorden met streepjes en een getal, zoals <b>groene-kievit-danst-731</b>. Geen naam of verjaardag: dan is hij te makkelijk te raden.</span>
+              <label class="code-vak"><span class="verborgen">Jouw eigen code</span><input id="code-zelf-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <button class="knop klein blauw" type="submit">Neem deze code</button>
+            </form>
+          </details>
+        </div>
+        <form class="bewaar-stap" id="code-form">
+          <b>Ik heb al een code</b>
+          <label class="code-vak"><span class="verborgen">Je code</span><input id="code-in" placeholder="bijvoorbeeld blauwe-mees-zingt-417" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button class="knop blauw" type="submit">Gebruik mijn code</button>
+        </form>
+      </div>
+      <p class="bewaar-melding" id="code-melding" role="status">${melding}</p>`;
+    const m = t => { el.querySelector('#code-melding').innerHTML = t; };
+    if (code){
+      el.querySelector('#code-nu').addEventListener('click', () => { m('Even bijwerken…'); bijwerken().then(r => m(klaarTekst(r)), fout); });
+      el.querySelector('#code-uit').addEventListener('click', () => {
+        localStorage.removeItem(CODE_OPSLAG); localStorage.removeItem(TIJD_OPSLAG);
+        teken('De code is van deze computer gehaald. Je vogels staan er nog wel, en online ook.');
+      });
+    } else {
+      el.querySelector('#code-maak').addEventListener('click', () => start(nieuweCode(), true));
+      el.querySelector('#code-zelf-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const code = netteCode(el.querySelector('#code-zelf-in').value), fout = goedeEigenCode(code);
+        if (fout){ m(fout); return; }
+        start(code, true, true);
+      });
+      el.querySelector('#code-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const code = netteCode(el.querySelector('#code-in').value);
+        if (code.split('-').length < 3 || code.length < 10){ m('Dat lijkt geen code. Een code is een paar woorden met streepjes en een getal, zoals <b>blauwe-mees-zingt-417</b>.'); return; }
+        start(code, false);
+      });
+    }
+    return m;
+  }
+  const fout = () => { const m = el.querySelector('#code-melding'); if (m) m.innerHTML = 'Oei, het lukte even niet. Is er internet? Je vogels zijn niet kwijt, probeer het straks nog eens.'; };
+  const klaarTekst = r => !r ? '' : r.erbij > 0 ? 'Gelukt! ' + erbijTekst(r.erbij) : 'Alles is bijgewerkt.';
+
+  function start(code, nieuw, zelf){
+    const m = teken('Even bezig…');
+    haalOp(code).then(online => {
+      if (!nieuw && !online){ m(`Die code ken ik niet. Kijk nog eens goed of hij precies klopt: <b>${esc(code)}</b>`); return; }
+      if (nieuw && online && zelf){ m('Die code is al bezet. Verzin een andere!'); return; }
+      if (nieuw && online){ start(nieuweCode(), true); return; } // heel toevallig al bezet: andere code
+      localStorage.setItem(CODE_OPSLAG, code);
+      return bijwerken(code).then(r => {
+        teken(nieuw ? 'Je code is klaar! Schrijf hem nu meteen op.' : 'Gelukt! ' + (r.erbij > 0 ? erbijTekst(r.erbij) : 'Je lijst was al compleet.'));
+      });
+    }).catch(() => { localStorage.removeItem(CODE_OPSLAG); teken(); fout(); });
+  }
+
+  teken();
+  if (mijnCode()) bijwerken().then(r => { if (r && r.erbij > 0) teken('Bijgewerkt van je andere computer! ' + erbijTekst(r.erbij)); }, () => {});
+}
+
+// Op pagina's zonder het blok (zoals Mijn kaart) toch even bijwerken.
+if (!document.getElementById('code-blok') && mijnCode()) bijwerken().catch(() => {});

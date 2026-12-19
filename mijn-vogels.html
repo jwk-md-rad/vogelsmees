@@ -49,6 +49,7 @@
       <ul class="lijst" id="lijst"></ul>
     </div>
 
+    <div class="blok code-blok" id="code-blok" hidden></div>
     <div class="blok bewaren" id="bewaren"></div>
   </main>
 </div>
@@ -59,6 +60,7 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/kaart.js"></script>
 <script src="js/bewaren.js"></script>
+<script src="js/code.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -164,6 +166,7 @@
   erbijUitLink();
   addEventListener('hashchange', erbijUitLink);
   bewaarBlok($('bewaren'), $('erbij'));
+  codeBlok($('code-blok'));
   document.addEventListener('vogels-veranderd', teken);
   teken();
 }

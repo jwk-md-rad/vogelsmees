@@ -44,6 +44,8 @@
 <script src="js/soorten.js"></script>
 <script src="js/zeldzaam.js"></script>
 <script src="js/kaart.js"></script>
+<script src="js/bewaren.js"></script>
+<script src="js/code.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -108,6 +110,7 @@
   });
   document.addEventListener('click', e => { const id = e.target.closest('[data-zet]')?.dataset.zet; if (id) begin(id); });
   $('stop').addEventListener('click', stop);
+  document.addEventListener('vogels-veranderd', () => teken(false));
   teken(true);
 }
 </script>
