@@ -131,6 +131,7 @@ const GEKKE_WEETJES = {
   'steltkluut': 'Zijn Latijnse naam "Himantopus" komt uit het Grieks en betekent "riempoot". In 2022 kregen steltkluten zelfs in het noorden van Engeland jongen.',
   'kolgans': 'Bij kolganzen uit Groenland blijven de jongen soms jaren bij hun ouders. Er zijn zelfs opa\'s en oma\'s gezien die meehelpen!',
   'witoogeend': 'Wereldwijd staat de witoogeend op de lijst als "bijna bedreigd". Soms bouwt hij een drijvend nest tussen de waterplanten.',
+  'waterral': 'De waterral eet niet alleen slakken en insecten. Soms vangt hij een kikker of zelfs een klein vogeltje, dat hij met zijn lange snavel doodprikt!',
   'velduil': 'De velduil leeft op alle werelddelen, behalve Antarctica en Australië. In een jaar met veel muizen legt hij wel 12 eieren.',
 };
 

@@ -175,7 +175,8 @@ const SEIZOENEN = [
       ['roodborst','extra','Zingt zelfs in de kou, en komt dichtbij als je in de tuin aan het werk bent.'],
       ['winterkoning','extra','Piepklein, maar zingt superhard. Kruipt als een muisje door de struiken.'],
       ['velduil','winter','Zeldzaam. Jaagt soms overdag laag boven ruige graslanden bij de kust.'],
-      ['pestvogel','winter','Zeldzaam! Sommige winters komen er groepen uit het noorden om bessen te eten.']
+      ['pestvogel','winter','Zeldzaam! Sommige winters komen er groepen uit het noorden om bessen te eten.'],
+      ['waterral','extra','Zeldzaam en hij verstopt zich in het riet. Maar als de sloten bevriezen, loopt hij soms ineens over het ijs.']
     ]
   }
 ];
