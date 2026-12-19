@@ -158,6 +158,13 @@ function codeBlok(el){
          Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
       <div class="knoppen"><button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
         <button class="knop klein blauw" type="button" id="code-uit">Code van deze computer halen</button></div>
+      <details class="code-zelf" id="code-ander"><summary>Een andere code intypen</summary>
+        <form id="code-form">
+          <span>Heb je op een andere computer al een code gemaakt? Typ hem hier in. De vogels van deze computer gaan dan mee naar die code.</span>
+          <label class="code-vak"><span class="verborgen">Je code</span><input id="code-in" placeholder="bijvoorbeeld blauwe-mees-zingt-417" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button class="knop klein blauw" type="submit">Gebruik deze code</button>
+        </form>
+      </details>
       <p class="bewaar-melding" id="code-melding" role="status">${melding}</p>` : `
       <h2 style="margin-top:0">Mijn geheime code</h2>
       <p>Met een geheime code zie je je vogels op elke computer. Je hoeft geen account te maken.</p>
@@ -196,13 +203,14 @@ function codeBlok(el){
         if (fout){ m(fout); return; }
         start(code, true, true);
       });
-      el.querySelector('#code-form').addEventListener('submit', e => {
+    }
+    el.querySelector('#code-form').addEventListener('submit', e => {
         e.preventDefault();
         const code = netteCode(el.querySelector('#code-in').value);
         if (code.split('-').length < 3 || code.length < 10){ m('Dat lijkt geen code. Een code is een paar woorden met streepjes en een getal, zoals <b>blauwe-mees-zingt-417</b>.'); return; }
+        if (code === mijnCode()){ m('Dat is al de code van deze computer!'); return; }
         start(code, false);
-      });
-    }
+    });
     return m;
   }
   const fout = () => { const m = el.querySelector('#code-melding'); if (m) m.innerHTML = 'Oei, het lukte even niet. Is er internet? Je vogels zijn niet kwijt, probeer het straks nog eens.'; };
@@ -223,9 +231,10 @@ function codeBlok(el){
 
   teken();
   // Via de knop op de voorpagina (#code-blok): het blok was eerst verborgen, dus zelf erheen scrollen.
-  if (location.hash === '#code-blok'){
+  if (location.hash === '#code-blok' || location.hash === '#code-in'){
     requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     el.classList.add('opgelicht'); setTimeout(() => el.classList.remove('opgelicht'), 2500);
+    if (location.hash === '#code-in'){ const d = el.querySelector('#code-ander'); if (d) d.open = true; setTimeout(() => el.querySelector('#code-in')?.focus({ preventScroll: true }), 400); }
   }
   if (mijnCode()) bijwerken().then(r => { if (r && r.erbij > 0) teken('Bijgewerkt van je andere computer! ' + erbijTekst(r.erbij)); }, () => {});
 }
