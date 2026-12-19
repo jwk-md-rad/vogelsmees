@@ -136,7 +136,8 @@ function geluidKnop(v){
     + `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"/>`
     + `<path class="golf g1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="golf g2" d="M18.5 7a7 7 0 0 1 0 10"/></svg></button>`;
 }
-{
+// In een functie (niet in een los blok {}), anders vindt Safari 16 'stop' niet.
+(function () {
   const speler = new Audio();
   speler.preload = 'none';
   let knop = null, klok = null;
@@ -161,4 +162,4 @@ function geluidKnop(v){
     speler.play().catch(stop);
     klok = setTimeout(stop, 30000);
   });
-}
+})();
