@@ -253,3 +253,5 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .reclame-tekst{flex:1}
 .reclame-sleutel{font-size:72px;line-height:1;transform:rotate(-15deg)}
 @media (max-width:600px){.reclame-sleutel{display:none}}
+.code-blok{scroll-margin-top:90px;transition:box-shadow .4s}
+.code-blok.opgelicht{box-shadow:0 0 0 6px var(--geel),6px 6px 0 var(--inkt)}
