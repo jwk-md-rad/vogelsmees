@@ -239,3 +239,8 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .bewaar-melding:empty{display:none}
 .link-vak{width:100%;font:14px monospace;border:3px solid var(--inkt);border-radius:12px;padding:8px;margin-top:6px}
 #bewaren{scroll-margin-top:120px}
+
+/* Mijn geheime code (Mijn vogels) */
+.code-groot{display:inline-block;font-family:'Bungee',sans-serif;font-size:clamp(18px,4.5vw,28px);letter-spacing:.5px;background:var(--geel);border:3px solid var(--inkt);border-radius:12px;padding:8px 16px;margin:4px 0 6px;word-break:break-word;user-select:all}
+.code-vak input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:3px solid var(--inkt);border-radius:12px;background:#fff;min-height:44px}
+.verborgen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
