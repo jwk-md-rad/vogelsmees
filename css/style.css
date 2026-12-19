@@ -207,7 +207,7 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .pop-ook{font-size:14px;margin-top:4px;padding-top:6px;border-top:2px dashed #ccd}
 .pop .weg{color:var(--blauw-donker);padding:6px 0 0;font-size:15px}
 .intro{font-size:18px;margin:10px 0 0}
-/* gek weetje: gele knop die een tekstwolkje openklapt */
+/* leuk weetje: gele knop die een tekstwolkje openklapt */
 .gek{margin-top:2px}
 .gek-knop{display:inline-flex;align-items:center;gap:5px;font:800 14px var(--tekst);color:var(--inkt);background:var(--geel);
   border:3px solid var(--inkt);border-radius:999px;padding:4px 12px 4px 7px;min-height:36px;cursor:pointer;box-shadow:3px 3px 0 var(--inkt)}
