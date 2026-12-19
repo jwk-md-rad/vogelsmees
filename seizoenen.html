@@ -48,7 +48,7 @@
 <script src="js/geluiden.js"></script>
 <script src="js/weetjes.js"></script>
 <script>
-{
+(function () {
   const nu = new Date().getMonth();
   const uitUrl = parseInt(new URLSearchParams(location.search).get('maand'), 10);
   let maand = uitUrl >= 1 && uitUrl <= 12 ? uitUrl - 1 : nu;
@@ -104,7 +104,7 @@
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   }
   teken();
-}
+})();
 </script>
 </body>
 </html>
