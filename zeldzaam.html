@@ -53,7 +53,7 @@
 <script src="js/geluiden.js"></script>
 <script src="js/weetjes.js"></script>
 <script>
-{
+(function () {
   const tegels = document.getElementById('tegels');
   const niveausEl = document.getElementById('niveaus');
   let niveau = 'alle';
@@ -86,7 +86,7 @@
       </article>`).join('');
   }
   teken();
-}
+})();
 </script>
 </body>
 </html>

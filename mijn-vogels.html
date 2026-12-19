@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <script>
@@ -66,15 +66,15 @@ window.addEventListener('error', function (e) {
 </div>
 <footer><span>Vogelspot</span><span>Je lijst wordt alleen op dit apparaat bewaard. <a href="mijn-vogels.html#bewaren">Zelf bewaren</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
 <script>document.getElementById('browser-versie').textContent = navigator.userAgent;</script>
-<script src="js/vogels.js?v=6"></script>
-<script src="js/soorten.js?v=6"></script>
-<script src="js/zeldzaam.js?v=6"></script>
+<script src="js/vogels.js?v=7"></script>
+<script src="js/soorten.js?v=7"></script>
+<script src="js/zeldzaam.js?v=7"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/kaart.js?v=6"></script>
-<script src="js/bewaren.js?v=6"></script>
-<script src="js/code.js?v=6"></script>
+<script src="js/kaart.js?v=7"></script>
+<script src="js/bewaren.js?v=7"></script>
+<script src="js/code.js?v=7"></script>
 <script>
-{
+(function () { // functie in plaats van los blok: Safari 16 vond functies in een los blok niet goed (vandaag)
   const $ = id => document.getElementById(id);
   const vandaag = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
   const opties = l => l.slice().sort((a,b) => a.naam.localeCompare(b.naam,'nl')).map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
@@ -183,7 +183,7 @@ window.addEventListener('error', function (e) {
   // Het codeblok als laatste, zodat een fout daarin de rest van de pagina niet stopt.
   try { codeBlok($('code-blok')); }
   catch (fout) { const b = $('code-blok'); b.hidden = false; b.innerHTML = `<h2 style="margin-top:0">Mijn geheime code</h2><p>Oei, dit werkt nog niet in deze browser. Maak een foto van deze melding: <b>${esc(String(fout && fout.message || fout))}</b></p>`; }
-}
+})();
 </script>
 </body>
 </html>

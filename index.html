@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icoon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
@@ -40,8 +40,8 @@
       <div class="reclame-tekst">
         <h2>Je vogels op elke computer!</h2>
         <p>Maak een geheime code van een paar woorden, zoals <b>groene-kievit-danst-731</b>. Typ hem op een andere computer in en je ziet meteen al je vogels en plekken. Geen account nodig!</p>
-        <div class="knoppen"><a class="knop blauw" href="mijn-vogels.html?v=6#code-blok" id="reclame-code-knop">Maak mijn code</a>
-          <a class="knop wit-knop" href="mijn-vogels.html?v=6#code-in">Ik heb al een code</a></div>
+        <div class="knoppen"><a class="knop blauw" href="mijn-vogels.html?v=7#code-blok" id="reclame-code-knop">Maak mijn code</a>
+          <a class="knop wit-knop" href="mijn-vogels.html?v=7#code-in">Ik heb al een code</a></div>
       </div>
       <div class="reclame-sleutel" aria-hidden="true">🔑</div>
     </section>
@@ -52,15 +52,15 @@
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
-<script src="js/vogels.js?v=6"></script>
-<script src="js/soorten.js?v=6"></script>
-<script src="js/geluiden.js?v=6"></script>
-<script src="js/weetjes.js?v=6"></script>
-<script src="js/zeldzaam.js?v=6"></script>
-<script src="js/seizoenen.js?v=6"></script>
+<script src="js/vogels.js?v=7"></script>
+<script src="js/soorten.js?v=7"></script>
+<script src="js/geluiden.js?v=7"></script>
+<script src="js/weetjes.js?v=7"></script>
+<script src="js/zeldzaam.js?v=7"></script>
+<script src="js/seizoenen.js?v=7"></script>
 <script>if (localStorage.getItem('vogelspot-code')) document.getElementById('reclame-code-knop').textContent = 'Bekijk mijn code';</script>
 <script>
-{
+(function () {
   const tegels = document.getElementById('tegels');
   const zoek = document.getElementById('zoek');
   const groepenEl = document.getElementById('groepen');
@@ -90,7 +90,7 @@
   zoek.addEventListener('input', teken);
   document.getElementById('zoekform').addEventListener('submit', e => { e.preventDefault(); teken(); });
   teken();
-}
+})();
 </script>
 </body>
 </html>
