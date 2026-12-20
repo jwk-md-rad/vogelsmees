@@ -53,7 +53,8 @@ const SEIZOENEN = [
       ['scholekster','nest','Zoekt een nestplek, soms zelfs op een plat dak!'],
       ['kluut','terug','Komt terug naar het ondiepe water aan de kust en zwaait zijn omhoog gebogen snavel heen en weer.'],
       ['fuut','extra','Futen dansen: ze schudden met hun kop en bieden elkaar waterplantjes aan.'],
-      ['roerdomp','extra','Je ziet hem bijna nooit, maar je hoort hem "boemen" in het riet, als iemand die over een fles blaast.']
+      ['roerdomp','extra','Je ziet hem bijna nooit, maar je hoort hem "boemen" in het riet, als iemand die over een fles blaast.'],
+      ['geelgors','extra','Het gele mannetje gaat weer zingen, bovenin een heg of struik langs de akker.']
     ]
   },
   { // april
@@ -70,7 +71,8 @@ const SEIZOENEN = [
       ['merel','nest','Is al met het eerste nestje bezig. Merels kunnen wel drie keer per jaar jongen krijgen.'],
       ['hop','trek','Heel zeldzaam! Soms verdwaalt er een op weg naar het noorden. Hij kan zijn oranje kuif openzetten als een waaier.'],
       ['cettis-zanger','extra','Zeldzaam en hij verstopt zich goed. Maar in april knalt zijn liedje ineens uit de struiken langs de sloot.'],
-      ['europese-kanarie','extra','Heel zeldzaam! Rond Venlo zingt het gele mannetje nu vanaf een boomtop, het klinkt als rinkelend glas.']
+      ['europese-kanarie','extra','Heel zeldzaam! Rond Venlo zingt het gele mannetje nu vanaf een boomtop, het klinkt als rinkelend glas.'],
+      ['tapuit','trek','Op weg naar het noorden. Zoek op dijken en kale akkers naar een vogeltje met een witte stuit dat steeds met zijn staart wipt.']
     ]
   },
   { // mei
@@ -84,7 +86,9 @@ const SEIZOENEN = [
       ['kleine-karekiet','terug','Zingt een kletsend liedje in het riet: "kerre-kerre-kiet".'],
       ['koolmees','nest','De ouders vliegen honderden keren per dag met rupsen naar hun jongen.'],
       ['kievit','nest','Kuikens lopen al rond in het weiland. De ouders duiken op kraaien af.'],
-      ['kwartelkoning','extra','Zeldzaam en je ziet hem bijna nooit. \'s Nachts roept hij "krrr-krrr" in hoog gras.']
+      ['kwartelkoning','extra','Zeldzaam en je ziet hem bijna nooit. \'s Nachts roept hij "krrr-krrr" in hoog gras.'],
+      ['zomertortel','terug','Is nu terug uit Afrika. Luister in boerenland naar zijn zachte "toerr toerr".'],
+      ['grasmus','terug','Het mannetje zingt een kort, krassend liedje en fladdert daarbij even omhoog boven de struik.']
     ]
   },
   { // juni
@@ -150,7 +154,8 @@ const SEIZOENEN = [
       ['brandgans','winter','Komt uit het hoge noorden om hier te overwinteren.'],
       ['kraanvogel','trek','Grote V\'s vliegen trompetterend over, op weg naar Spanje.'],
       ['goudhaan','winter','Het kleinste vogeltje van Europa. Er komen er nu veel uit het noorden.'],
-      ['keep','winter','Komt aan uit Scandinavië, vaak samen met vinken.']
+      ['keep','winter','Komt aan uit Scandinavië, vaak samen met vinken.'],
+      ['kneu','extra','Kneuen zoeken nu in groepjes zaadjes op stoppelvelden en in de duinen. Ze vliegen twitterend op als je dichterbij komt.']
     ]
   },
   { // november

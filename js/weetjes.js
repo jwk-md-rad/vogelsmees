@@ -137,6 +137,11 @@ const GEKKE_WEETJES = {
   'europese-kanarie': 'De kanarie die mensen als huisdier in een kooitje houden is familie van hem: die stamt af van de wilde kanarie van de Canarische Eilanden. Het Franse woord "serin" uit zijn Latijnse naam betekent ook gewoon kanarie.',
   'patrijs': 'Een patrijzenmoeder legt soms wel 20 eieren in één nest op de grond! De kuikens kunnen de eerste 10 dagen alleen insecten eten, nog geen zaadjes.',
   'blauwe-kiekendief': 'In de broedtijd geeft het mannetje eten door in de lucht: hij laat een muis vallen en het vrouwtje vangt hem vliegend op! Eén mannetje kan wel vijf vrouwtjes hebben.',
+  'zomertortel': 'Een zomertortel vliegt elk jaar naar Afrika en terug, en overwintert net onder de Sahara. In het Engels heet hij "turtle dove", maar met een schildpad heeft hij niks te maken: dat komt van zijn roep "turr turr".',
+  'grasmus': 'Het grasmus-mannetje bouwt in het voorjaar een paar nestjes tegelijk. Het vrouwtje kiest de mooiste uit en maakt hem zacht met fijne grassprietjes en haartjes!',
+  'tapuit': 'Tapuiten uit Alaska vliegen elk najaar helemaal naar Afrika: bijna 15.000 kilometer, en dat voor een vogeltje van maar 25 gram!',
+  'kneu': 'Zijn Latijnse naam "cannabina" komt van hennep (cannabis), want vroeger at hij graag hennepzaad. Zijn Engelse naam "linnet" komt van lijnzaad.',
+  'geelgors': 'Rond 1870 brachten 25 schepen geelgorzen van Londen naar Nieuw-Zeeland, aan de andere kant van de wereld. Nu zie je ze daar bijna overal!',
   'velduil': 'De velduil leeft op alle werelddelen, behalve Antarctica en Australië. In een jaar met veel muizen legt hij wel 12 eieren.',
 };
 

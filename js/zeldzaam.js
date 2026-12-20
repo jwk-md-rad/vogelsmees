@@ -36,4 +36,4 @@ const ZELDZAAM = [
 ];
 ZELDZAAM.forEach(v => v.zeldzaam = true);
 // Alle vogels samen, om waarnemingen op te zoeken.
-const ALLE_VOGELS = VOGELS.concat(ZELDZAAM);
+const ALLE_VOGELS = VOGELS.concat(ZELDZAAM, typeof MEER === 'undefined' ? [] : MEER);
