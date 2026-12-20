@@ -18,6 +18,7 @@
     <a href="soorten.html">Soorten</a>
     <a href="seizoenen.html">Seizoenstips</a>
     <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="meer-vogels.html">Meer vogels</a>
     <a href="mijn-vogels.html">Mijn vogels</a>
     <a href="kaart.html">Mijn kaart</a>
     <a href="over-mij.html">Over mij</a>
@@ -36,8 +37,9 @@
 <footer><span>Vogelspot</span><span><a href="index.html">Vogels</a> · <a href="zeldzaam.html">Zeldzame vogels</a></span></footer>
 <script src="js/vogels.js?v=8"></script>
 <script src="js/soorten.js"></script>
-<script src="js/zeldzaam.js?v=12"></script>
-<script src="js/geluiden.js?v=13"></script>
+<script src="js/meer.js?v=1"></script>
+<script src="js/zeldzaam.js?v=13"></script>
+<script src="js/geluiden.js?v=14"></script>
 <script>
 document.getElementById('lijst').innerHTML = ALLE_VOGELS.filter(v => v.foto)
   .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))

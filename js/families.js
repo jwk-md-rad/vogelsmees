@@ -40,17 +40,17 @@ const FAMILIES = {
   Acrocephalidae: {naam: 'rietzangers', geslachten: ['Acrocephalus']},
   Cettiidae: {naam: "Cetti's zangers", geslachten: ['Cettia']},
   Phylloscopidae: {naam: 'boszangers', geslachten: ['Phylloscopus']},
-  Sylviidae: {naam: 'grasmussen', geslachten: ['Sylvia']},
+  Sylviidae: {naam: 'grasmussen', geslachten: ['Curruca', 'Sylvia']},
   Regulidae: {naam: 'goudhanen', geslachten: ['Regulus']},
   Troglodytidae: {naam: 'winterkoningen', geslachten: ['Troglodytes']},
   Sittidae: {naam: 'boomklevers', geslachten: ['Sitta']},
   Certhiidae: {naam: 'boomkruipers', geslachten: ['Certhia']},
   Sturnidae: {naam: 'spreeuwen', geslachten: ['Pastor', 'Sturnus']},
   Turdidae: {naam: 'lijsters', geslachten: ['Turdus']},
-  Muscicapidae: {naam: 'vliegenvangers', geslachten: ['Erithacus', 'Luscinia', 'Muscicapa', 'Phoenicurus', 'Saxicola']},
+  Muscicapidae: {naam: 'vliegenvangers', geslachten: ['Erithacus', 'Luscinia', 'Muscicapa', 'Oenanthe', 'Phoenicurus', 'Saxicola']},
   Prunellidae: {naam: 'heggenmussen', geslachten: ['Prunella'], let: 'Een heggenmus is geen echte mus!'},
   Passeridae: {naam: 'mussen', geslachten: ['Passer']},
-  Fringillidae: {naam: 'vinken', geslachten: ['Carduelis', 'Chloris', 'Coccothraustes', 'Fringilla', 'Pyrrhula', 'Serinus', 'Spinus']},
+  Fringillidae: {naam: 'vinken', geslachten: ['Carduelis', 'Chloris', 'Coccothraustes', 'Fringilla', 'Linaria', 'Pyrrhula', 'Serinus', 'Spinus']},
   Emberizidae: {naam: 'gorzen', geslachten: ['Emberiza']}
 };
 

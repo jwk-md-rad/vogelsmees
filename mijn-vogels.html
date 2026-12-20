@@ -28,6 +28,7 @@ window.addEventListener('error', function (e) {
     <a href="soorten.html">Soorten</a>
     <a href="seizoenen.html">Seizoenstips</a>
     <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="meer-vogels.html">Meer vogels</a>
     <a href="mijn-vogels.html" aria-current="page">Mijn vogels</a>
     <a href="kaart.html">Mijn kaart</a>
     <a href="over-mij.html">Over mij</a>
@@ -69,7 +70,8 @@ window.addEventListener('error', function (e) {
 <script>document.getElementById('browser-versie').textContent = navigator.userAgent;</script>
 <script src="js/vogels.js?v=8"></script>
 <script src="js/soorten.js?v=7"></script>
-<script src="js/zeldzaam.js?v=12"></script>
+<script src="js/meer.js?v=1"></script>
+<script src="js/zeldzaam.js?v=13"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/kaart.js?v=7"></script>
 <script src="js/bewaren.js?v=7"></script>
@@ -79,7 +81,7 @@ window.addEventListener('error', function (e) {
   const $ = id => document.getElementById(id);
   const vandaag = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
   const opties = l => l.slice().sort((a,b) => a.naam.localeCompare(b.naam,'nl')).map(v => `<option value="${v.id}">${v.naam}</option>`).join('');
-  $('vogel').innerHTML = `<optgroup label="Top 100">${opties(VOGELS)}</optgroup><optgroup label="Zeldzame vogels">${opties(ZELDZAAM)}</optgroup>`;
+  $('vogel').innerHTML = `<optgroup label="Top 100">${opties(VOGELS)}</optgroup><optgroup label="Meer vogels">${opties(MEER)}</optgroup><optgroup label="Zeldzame vogels">${opties(ZELDZAAM)}</optgroup>`;
   const gekozen = new URLSearchParams(location.search).get('vogel');
   if (ALLE_VOGELS.some(v => v.id === gekozen)) $('vogel').value = gekozen;
   $('datum').value = vandaag();
@@ -91,9 +93,10 @@ window.addEventListener('error', function (e) {
     const soorten = new Set(lijst.map(w => w.vogel));
     const top = VOGELS.filter(v => soorten.has(v.id)).length;
     const zeldzaam = ZELDZAAM.filter(v => soorten.has(v.id)).length;
+    const meer = MEER.filter(v => soorten.has(v.id)).length;
     $('teller').textContent = `${top} van ${VOGELS.length} vogels gezien`;
     $('eitjes').innerHTML = VOGELS.map((_, i) => ei(i < top)).join('');
-    $('zeldzaam-teller').textContent = zeldzaam ? `◆ En ${zeldzaam} van de ${ZELDZAAM.length} zeldzame vogels!` : '';
+    $('zeldzaam-teller').textContent = [meer ? `En ${meer} van de ${MEER.length} andere vogels.` : '', zeldzaam ? `◆ En ${zeldzaam} van de ${ZELDZAAM.length} zeldzame vogels!` : ''].filter(Boolean).join(' ');
     $('lijst').innerHTML = lijst.length ? lijst.slice().sort((a,b) => b.datum.localeCompare(a.datum)).map(w => {
       const v = ALLE_VOGELS.find(x => x.id === w.vogel); if (!v) return '';
       const d = new Date(w.datum + 'T12:00');
