@@ -60,13 +60,9 @@ function familieVan(v){
   return null;
 }
 
-// "Dit is een soort van de mezen, net als de pimpelmees en de zwarte mees." (max. 2 voorbeelden)
+// "Dit is een soort van de mezen." (zonder lijstje familieleden, wens Jakob 20 dec)
 function familieRegel(v){
   const f = familieVan(v);
   if (!f) return '';
-  const alle = typeof ALLE_VOGELS !== 'undefined' ? ALLE_VOGELS : VOGELS;
-  const klein = n => /^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n.toLowerCase();
-  const familie = alle.filter(x => x.id !== v.id && familieVan(x) && familieVan(x).latijn === f.latijn).slice(0, 2).map(x => 'de ' + klein(x.naam));
-  const net = familie.length ? ', net als ' + (familie.length > 1 ? familie.slice(0, -1).join(', ') + ' en ' + familie[familie.length - 1] : familie[0]) : '';
-  return `<p class="familie"><b>Familie:</b> dit is een soort van de ${esc(f.naam)}${esc(net)}.${f.let ? ' ' + esc(f.let) : ''}</p>`;
+  return `<p class="familie"><b>Familie:</b> dit is een soort van de ${esc(f.naam)}.${f.let ? ' ' + esc(f.let) : ''}</p>`;
 }
