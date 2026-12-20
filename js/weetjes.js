@@ -135,6 +135,8 @@ const GEKKE_WEETJES = {
   'matkop': 'De matkop hakt zelf een gat in een rotte boomstam om in te nestelen, net als een kleine specht! Bijna alle andere mezen zoeken een gat dat er al is.',
   'kluut': 'In Engeland was de kluut verdwenen, maar in 1947 kwamen er weer kluten broeden. De grootste Engelse vogelclub was daar zo blij mee dat de kluut nu in hun logo staat!',
   'europese-kanarie': 'De kanarie die mensen als huisdier in een kooitje houden is familie van hem: die stamt af van de wilde kanarie van de Canarische Eilanden. Het Franse woord "serin" uit zijn Latijnse naam betekent ook gewoon kanarie.',
+  'patrijs': 'Een patrijzenmoeder legt soms wel 20 eieren in één nest op de grond! De kuikens kunnen de eerste 10 dagen alleen insecten eten, nog geen zaadjes.',
+  'blauwe-kiekendief': 'In de broedtijd geeft het mannetje eten door in de lucht: hij laat een muis vallen en het vrouwtje vangt hem vliegend op! Eén mannetje kan wel vijf vrouwtjes hebben.',
   'velduil': 'De velduil leeft op alle werelddelen, behalve Antarctica en Australië. In een jaar met veel muizen legt hij wel 12 eieren.',
 };
 
