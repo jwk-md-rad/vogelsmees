@@ -21,7 +21,7 @@ const FAMILIES = {
   Scolopacidae: {naam: 'snippen en strandlopers', geslachten: ['Calidris', 'Limosa', 'Numenius', 'Tringa']},
   Charadriidae: {naam: 'plevieren', geslachten: ['Vanellus']},
   Haematopodidae: {naam: 'scholeksters', geslachten: ['Haematopus']},
-  Recurvirostridae: {naam: 'kluten', geslachten: ['Himantopus']},
+  Recurvirostridae: {naam: 'kluten', geslachten: ['Himantopus', 'Recurvirostra']},
   Columbidae: {naam: 'duiven', geslachten: ['Columba', 'Streptopelia']},
   Cuculidae: {naam: 'koekoeken', geslachten: ['Cuculus']},
   Apodidae: {naam: 'gierzwaluwen', geslachten: ['Apus'], let: 'Een gierzwaluw is geen echte zwaluw!'},
