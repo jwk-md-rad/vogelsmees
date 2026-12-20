@@ -50,7 +50,7 @@ const FAMILIES = {
   Muscicapidae: {naam: 'vliegenvangers', geslachten: ['Erithacus', 'Luscinia', 'Muscicapa', 'Phoenicurus', 'Saxicola']},
   Prunellidae: {naam: 'heggenmussen', geslachten: ['Prunella'], let: 'Een heggenmus is geen echte mus!'},
   Passeridae: {naam: 'mussen', geslachten: ['Passer']},
-  Fringillidae: {naam: 'vinken', geslachten: ['Carduelis', 'Chloris', 'Coccothraustes', 'Fringilla', 'Pyrrhula', 'Spinus']},
+  Fringillidae: {naam: 'vinken', geslachten: ['Carduelis', 'Chloris', 'Coccothraustes', 'Fringilla', 'Pyrrhula', 'Serinus', 'Spinus']},
   Emberizidae: {naam: 'gorzen', geslachten: ['Emberiza']}
 };
 
