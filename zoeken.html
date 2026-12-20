@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoeken – Vogelspot</title>
+<meta name="description" content="Zoek een vogel op naam, Latijnse naam of familie, tussen alle vogels van Vogelspot.">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html">Vogels</a>
+    <a href="zoeken.html" aria-current="page">Zoeken</a>
+    <a href="seizoenen.html">Seizoenstips</a>
+    <a href="zeldzaam.html">Zeldzame vogels</a>
+    <a href="mijn-vogels.html">Mijn vogels</a>
+    <a href="kaart.html">Mijn kaart</a>
+    <a href="over-mij.html">Over mij</a>
+    <a href="fotos.html">Wie maakte de foto's?</a>
+  </nav>
+  <main>
+    <section class="welkom">
+      <div>
+        <h1>Zoek een vogel</h1>
+        <p>Typ een naam, zoals <b>mees</b> of <b>uil</b>. Of kies een familie, dan zie je alle soorten die bij elkaar horen.</p>
+        <form class="zoek" id="zoekform" role="search">
+          <input id="zoek" type="search" placeholder="Zoek een vogel…" aria-label="Zoek een vogel" autocomplete="off">
+          <button class="knop blauw" type="submit">Zoek</button>
+        </form>
+        <label class="familie-kies">Familie:
+          <select id="familie"></select>
+        </label>
+      </div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje">Welke vogel zoek jij?</div></div>
+    </section>
+
+    <div class="groepen" id="soort" role="group" aria-label="Welke vogels"></div>
+    <h2 id="kop">Alle vogels</h2>
+    <p class="zoek-teller" id="teller" aria-live="polite"></p>
+    <div class="tegels" id="tegels"></div>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<script src="js/vogels.js?v=8"></script>
+<script src="js/soorten.js?v=7"></script>
+<script src="js/zeldzaam.js?v=9"></script>
+<script src="js/families.js?v=2"></script>
+<script src="js/geluiden.js?v=10"></script>
+<script src="js/weetjes.js?v=9"></script>
+<script>
+(function () {
+  const tegels = document.getElementById('tegels');
+  const zoek = document.getElementById('zoek');
+  const famEl = document.getElementById('familie');
+  const soortEl = document.getElementById('soort');
+  const zeldzaamIds = new Set(ZELDZAAM.map(v => v.id));
+  // Zonder accenten en hoofdletters, zodat "cettis" ook Cetti's zanger vindt.
+  const schoon = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’\-]/g, '').toLowerCase();
+  const alle = ALLE_VOGELS.map(v => {
+    const f = familieVan(v);
+    // Naam: overal in het woord. Latijn en familie: alleen aan het begin van een woord.
+    return {v, f, naam: schoon(v.naam), woorden: schoon([v.latijn, f ? f.naam : '', f ? f.latijn : ''].join(' ')).split(/\s+/)};
+  }).sort((a, b) => a.v.naam.localeCompare(b.v.naam, 'nl'));
+
+  // Families met hoeveel soorten erin, op naam.
+  const tel = {};
+  alle.forEach(x => { if (x.f) tel[x.f.latijn] = (tel[x.f.latijn] || 0) + 1; });
+  const fams = Object.keys(tel).map(l => ({latijn: l, naam: FAMILIES[l].naam, n: tel[l]}))
+    .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
+  famEl.innerHTML = '<option value="">Alle families</option>' +
+    fams.map(f => `<option value="${f.latijn}">${esc(f.naam)} (${f.n})</option>`).join('');
+
+  let soort = 'alle';
+  soortEl.innerHTML = [['alle', 'Alle vogels'], ['top', 'Top 100'], ['zeldzaam', 'Zeldzaam']].map(([id, naam]) =>
+    `<button type="button" class="chip" data-soort="${id}" aria-pressed="${id === soort}">${naam}</button>`).join('');
+  soortEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    soort = b.dataset.soort;
+    soortEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    teken();
+  });
+
+  // Uit de link: zoeken.html?q=mees of zoeken.html?familie=Paridae
+  const p = new URLSearchParams(location.search);
+  if (p.get('q')) zoek.value = p.get('q');
+  if (p.get('familie') && FAMILIES[p.get('familie')]) famEl.value = p.get('familie');
+
+  function teken(){
+    const q = schoon(zoek.value.trim());
+    const fam = famEl.value;
+    const gezien = gezieneSoorten();
+    const lijst = alle.filter(x =>
+      (!q || x.naam.includes(q) || x.woorden.some(w => w.indexOf(q) === 0)) &&
+      (!fam || (x.f && x.f.latijn === fam)) &&
+      (soort === 'alle' || (soort === 'zeldzaam') === zeldzaamIds.has(x.v.id)));
+    const kop = fam ? 'De ' + FAMILIES[fam].naam : (q ? 'Gevonden' : 'Alle vogels');
+    document.getElementById('kop').textContent = kop.charAt(0).toUpperCase() + kop.slice(1);
+    const zag = lijst.filter(x => gezien.has(x.v.id)).length;
+    document.getElementById('teller').textContent = lijst.length
+      ? `${lijst.length} ${lijst.length === 1 ? 'soort' : 'soorten'}` + (zag ? `, daarvan zag jij er al ${zag}!` : '.')
+      : '';
+    tegels.innerHTML = lijst.length ? lijst.map(({v}) => {
+      const z = zeldzaamIds.has(v.id);
+      return `
+      <article class="sticker${z ? ' zeldzaam niveau-' + v.niveau : ''}">
+        ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
+        ${plaatje(v)}
+        ${z ? `<span class="label-zeldzaam">${'◆'.repeat(v.niveau)} ${NIVEAUS[v.niveau]}</span>` : ''}
+        <h3>${v.naam}</h3>
+        <p>${v.weetje}</p>
+        <span class="waar">${z ? '<b>Waar:</b> ' : ''}${v.waar}</span>
+        ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
+      </article>`;
+    }).join('') : '<p class="leeg">Die vogel kan ik niet vinden. Probeer een ander woord, of kies "Alle families".</p>';
+  }
+  zoek.addEventListener('input', teken);
+  famEl.addEventListener('change', teken);
+  document.getElementById('zoekform').addEventListener('submit', e => { e.preventDefault(); zoek.blur(); teken(); });
+  teken();
+})();
+</script>
+</body>
+</html>

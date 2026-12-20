@@ -260,3 +260,7 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .fouten{background:#ffe3e3;font-size:14px;word-break:break-word}
 /* Familie onder het weetje: "dit is een soort van de mezen" */
 .sticker .familie{font-size:14px;background:var(--zacht);border-radius:8px;padding:6px 9px;line-height:1.35}
+/* Zoekpagina */
+.familie-kies{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-weight:800}
+.familie-kies select{font:inherit;font-size:16px;padding:9px 12px;border:3px solid var(--inkt);border-radius:var(--rond);background:var(--kaart);min-height:44px;flex:1 1 200px;max-width:340px}
+.zoek-teller{margin:-6px 0 14px;font-weight:700}
