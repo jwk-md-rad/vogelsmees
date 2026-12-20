@@ -258,3 +258,5 @@ img.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px s
 .knop.wit-knop{background:#fff;box-shadow:0 5px 0 var(--inkt)}
 .reclame-code .knoppen{margin-top:4px}
 .fouten{background:#ffe3e3;font-size:14px;word-break:break-word}
+/* Familie onder het weetje: "dit is een soort van de mezen" */
+.sticker .familie{font-size:14px;background:var(--zacht);border-radius:8px;padding:6px 9px;line-height:1.35}
