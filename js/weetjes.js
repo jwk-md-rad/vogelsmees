@@ -132,6 +132,7 @@ const GEKKE_WEETJES = {
   'kolgans': 'Bij kolganzen uit Groenland blijven de jongen soms jaren bij hun ouders. Er zijn zelfs opa\'s en oma\'s gezien die meehelpen!',
   'witoogeend': 'Wereldwijd staat de witoogeend op de lijst als "bijna bedreigd". Soms bouwt hij een drijvend nest tussen de waterplanten.',
   'waterral': 'De waterral eet niet alleen slakken en insecten. Soms vangt hij een kikker of zelfs een klein vogeltje, dat hij met zijn lange snavel doodprikt!',
+  'matkop': 'De matkop hakt zelf een gat in een rotte boomstam om in te nestelen, net als een kleine specht! Bijna alle andere mezen zoeken een gat dat er al is.',
   'velduil': 'De velduil leeft op alle werelddelen, behalve Antarctica en Australië. In een jaar met veel muizen legt hij wel 12 eieren.',
 };
 
