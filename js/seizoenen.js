@@ -176,7 +176,8 @@ const SEIZOENEN = [
       ['winterkoning','extra','Piepklein, maar zingt superhard. Kruipt als een muisje door de struiken.'],
       ['velduil','winter','Zeldzaam. Jaagt soms overdag laag boven ruige graslanden bij de kust.'],
       ['pestvogel','winter','Zeldzaam! Sommige winters komen er groepen uit het noorden om bessen te eten.'],
-      ['waterral','extra','Zeldzaam en hij verstopt zich in het riet. Maar als de sloten bevriezen, loopt hij soms ineens over het ijs.']
+      ['waterral','extra','Zeldzaam en hij verstopt zich in het riet. Maar als de sloten bevriezen, loopt hij soms ineens over het ijs.'],
+      ['matkop','extra','Zwerft in de winter met groepjes andere mezen door het bos. Luister naar zijn zeurende "tsjè tsjè tsjè".']
     ]
   }
 ];
