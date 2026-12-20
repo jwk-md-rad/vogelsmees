@@ -37,7 +37,8 @@ const SEIZOENEN = [
       ['kievit','terug','De eerste kieviten zijn terug in de weilanden. Hoor je "kie-wiet"?'],
       ['kraanvogel','trek','Grote groepen vliegen trompetterend over, op weg naar het noorden.'],
       ['ransuil','winter','Zit overdag met een groepje stil in een dichte boom, soms midden in een dorp.'],
-      ['putter','extra','Pikt zaadjes uit uitgebloeide distels en kaardebollen.']
+      ['putter','extra','Pikt zaadjes uit uitgebloeide distels en kaardebollen.'],
+      ['patrijs','extra','De groepjes uit de winter worden nu paartjes. In de schemering roept het mannetje "kirr-ik" over de akker, als een krakend hekje.']
     ]
   },
   { // maart
@@ -162,7 +163,8 @@ const SEIZOENEN = [
       ['kramsvogel','winter','Zit in groepen in bomen vol bessen, zoals meidoorn en lijsterbes.'],
       ['zeearend','extra','De grootste roofvogel van Nederland. In de winter zie je hem het makkelijkst.'],
       ['goudvink','extra','Het mannetje heeft een prachtige roze borst en een zwart petje.'],
-      ['ransuil','winter','Zoekt een slaapboom en komt daar elke dag terug.']
+      ['ransuil','winter','Zoekt een slaapboom en komt daar elke dag terug.'],
+      ['blauwe-kiekendief','winter','Zweeft laag over kwelders en akkers op zoek naar muizen. Let op zijn witte stuit!']
     ]
   },
   { // december
