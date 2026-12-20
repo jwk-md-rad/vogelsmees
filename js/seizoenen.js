@@ -50,6 +50,7 @@ const SEIZOENEN = [
       ['ooievaar','terug','Komt terug naar zijn oude nest en klappert met zijn snavel.'],
       ['zwarte-roodstaart','terug','Zit op daken en schuren en trilt met zijn oranje staart.'],
       ['scholekster','nest','Zoekt een nestplek, soms zelfs op een plat dak!'],
+      ['kluut','terug','Komt terug naar het ondiepe water aan de kust en zwaait zijn omhoog gebogen snavel heen en weer.'],
       ['fuut','extra','Futen dansen: ze schudden met hun kop en bieden elkaar waterplantjes aan.'],
       ['roerdomp','extra','Je ziet hem bijna nooit, maar je hoort hem "boemen" in het riet, als iemand die over een fles blaast.']
     ]
