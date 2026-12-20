@@ -49,6 +49,7 @@
     </section>
 
     <h2 id="vogels">Top 100 vogels van Nederland</h2>
+    <div class="groepen" id="sets" role="group" aria-label="Kies welke vogels"></div>
     <div class="groepen" id="groepen" role="group" aria-label="Kies een groep"></div>
     <div class="tegels" id="tegels"></div>
   </main>
@@ -68,8 +69,19 @@
   const tegels = document.getElementById('tegels');
   const zoek = document.getElementById('zoek');
   const groepenEl = document.getElementById('groepen');
+  const setsEl = document.getElementById('sets');
+  const kop = document.getElementById('vogels');
   let groep = 'alle';
-  groepenEl.innerHTML = [['alle','Alle vogels'], ...Object.entries(GROEPEN)].map(([id, naam]) =>
+  let set = 'top';
+  setsEl.innerHTML = [['top', 'Top 100'], ['alle', `Alle vogels (${ALLE_VOGELS.length})`]].map(([id, naam]) =>
+    `<button type="button" class="chip" data-set="${id}" aria-pressed="${id === set}">${naam}</button>`).join('');
+  setsEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    set = b.dataset.set;
+    setsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    teken();
+  });
+  groepenEl.innerHTML = [['alle','Alle groepen'], ...Object.entries(GROEPEN)].map(([id, naam]) =>
     `<button type="button" class="chip" data-groep="${id}" aria-pressed="${id === groep}">${naam}</button>`).join('');
   groepenEl.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -80,7 +92,10 @@
   function teken(){
     const q = zoek.value.trim().toLowerCase();
     const gezien = gezieneSoorten();
-    const lijst = VOGELS.filter(v => v.naam.toLowerCase().includes(q) && (groep === 'alle' || v.groep === groep));
+    // Zoeken gaat altijd door alle vogels, anders vind je bijvoorbeeld de kwartel niet.
+    const bron = (set === 'alle' || q) ? ALLE_VOGELS : VOGELS;
+    kop.textContent = bron === VOGELS ? 'Top 100 vogels van Nederland' : 'Alle vogels van Nederland';
+    const lijst = bron.filter(v => v.naam.toLowerCase().includes(q) && (groep === 'alle' || v.groep === groep));
     tegels.innerHTML = lijst.length ? lijst.map(v => `
       <article class="sticker">
         ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
