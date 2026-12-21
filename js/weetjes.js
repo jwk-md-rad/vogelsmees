@@ -29,6 +29,7 @@ const GEKKE_WEETJES = {
   'grote-bonte-specht': 'Hij roffelt 10 tot 16 keer per seconde! En hij heeft een "aambeeld": een vaste plek waar hij harde dennenappels op openhakt.',
   'groene-specht': 'Zijn tong is 10 centimeter lang en ligt in zijn kop opgerold om zijn schedel heen. Zeven jonge groene spechten aten samen ongeveer 1,5 miljoen mieren voordat ze uitvlogen!',
   'boomklever': 'Is de ingang van zijn nestholte te groot? Dan plakt het vrouwtje hem kleiner met modder, tot zij er precies doorheen past.',
+  'taigaboomkruiper': 'Als het in de winter heel koud is, kruipen soms wel tien of meer taigaboomkruipers samen in één spleet in een boom. Zo houden ze elkaar warm!',
   'boomkruiper': 'Hij klimt altijd omhoog, nooit omlaag. Boven aangekomen vliegt hij naar de voet van de volgende boom en begint hij opnieuw.',
   'zwartkop': 'Sommige zwartkoppen vliegen in de herfst niet naar het warme zuiden, maar juist naar Engeland om daar te overwinteren.',
   'tjiftjaf': 'Hij weegt maar 6 tot 8 gram, net zoveel als twee suikerklontjes. Toch is hij een van de eerste trekvogels die in het voorjaar terugkomt.',
