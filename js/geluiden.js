@@ -237,6 +237,12 @@ function geluidKnop(v){
 }
 // In een functie (niet in een los blok {}), anders vindt Safari 16 'stop' niet.
 (function () {
+  // Spelen zonder knop (de praatvogel) en stoppen (als de grote kaart dichtgaat).
+  window.speelGeluid = function (id, duur){
+    if (!GELUIDEN[id]) return;
+    stop(); speler.src = GELUIDEN[id].src; speler.play().catch(() => {}); klok = setTimeout(stop, duur);
+  };
+  window.stopGeluid = () => stop();
   const speler = new Audio();
   speler.preload = 'none';
   let knop = null, klok = null;
@@ -247,14 +253,14 @@ function geluidKnop(v){
   }
   speler.addEventListener('playing', () => knop && knop.classList.remove('laden'));
   speler.addEventListener('ended', stop);
-  speler.addEventListener('error', () => { if (knop) knop.classList.add('kapot'); stop(); });
+  speler.addEventListener('error', () => { if (knop){ knop.classList.add('kapot'); knop.title = 'Dit geluid doet het nu even niet'; } stop(); });
   document.addEventListener('click', e => {
     const b = e.target.closest('.luister'); if (!b) return;
     e.preventDefault();
     const zelfde = b === knop;
     stop();
     if (zelfde) return;
-    knop = b;
+    knop = b; b.classList.remove('kapot');
     b.setAttribute('aria-pressed', 'true'); b.classList.add('laden');
     speler.src = GELUIDEN[b.dataset.geluid].src;
     speler.currentTime = 0;

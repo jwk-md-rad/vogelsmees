@@ -48,7 +48,7 @@ const GEKKE_WEETJES = {
   'appelvink': 'Zijn snavel knijpt zo hard alsof er 30 tot 48 kilo op drukt. Daarmee kraakt hij zelfs olijfpitten!',
   'goudvink': 'Vroeger leerden mensen tamme goudvinken hele melodietjes na te zingen.',
   'sijs': 'De sijs is een acrobaat: hij hangt ondersteboven aan dunne takjes, net als een mees, en komt ook op de voedertafel.',
-  'koekoek': 'Je hoort de koekoek alleen van april tot september. De rest van het jaar is hij in Afrika.',
+  'koekoek': 'De koekoek is maar een paar maanden bij ons. Volwassen koekoeken vertrekken vaak al in juli weer naar Afrika. De jongen vliegen later, en vinden helemaal alleen de weg!',
   // Water en riet
   'wilde-eend': 'Het harde "kwak kwak" komt van het vrouwtje. Het mannetje kwaakt veel zachter en lager.',
   'meerkoet': 'Meerkoetkuikens zijn zwart met een knaloranje-rood kopje, een beetje als een punker.',
@@ -100,7 +100,7 @@ const GEKKE_WEETJES = {
   // Roofvogels en uilen
   'bruine-kiekendief': 'Een mannetje heeft vaak twee, en soms zelfs drie vrouwtjes. In de lucht zie je dat hij drie kleuren heeft: bruin, grijs en zwart.',
   'buizerd': 'De buizerd roept "pieeuw", een beetje als een kat. Hij eet ook regenwormen die hij op het land zoekt.',
-  'torenvalk': 'Een torenvalk kan ultraviolet licht zien. Daardoor ziet hij de plassporen van muizen oplichten, en weet hij waar ze wonen!',
+  'torenvalk': 'Als een torenvalk in de lucht hangt te "bidden", bewegen zijn vleugels en staart de hele tijd. Maar zijn kop blijft bijna doodstil, zodat hij elk muisje ziet bewegen!',
   'sperwer': 'Het vrouwtje sperwer kan twee keer zo zwaar zijn als het mannetje. Het oude geweer "musket" is genoemd naar het sperwer-mannetje.',
   'slechtvalk': 'Slechtvalken broeden in steden graag op hoge gebouwen en kerken. Na het verbod op het gif DDT kwamen ze weer terug.',
   'ransuil': 'Als hij schrikt, maakt hij zich lang en dun, knijpt hij zijn ogen tot spleetjes en zet hij zijn oorpluimen rechtop. Zo lijkt hij net een stuk boomschors.',

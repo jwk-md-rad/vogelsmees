@@ -6,28 +6,31 @@
 <title>Vogelspot – ontdek de vogels om je heen</title>
 <meta name="description" content="Vogelsite voor kinderen van 8 tot 15 jaar: lees over vogels en hou bij welke vogels jij al gezien hebt.">
 <link rel="icon" href="img/icoon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
-    <a href="index.html" aria-current="page">Vogels</a>
-    <a href="soorten.html">Soorten</a>
-    <a href="seizoenen.html">Seizoenstips</a>
-    <a href="zeldzaam.html">Zeldzame vogels</a>
-    <a href="meer-vogels.html">Meer vogels</a>
-    <a href="mijn-vogels.html">Mijn vogels</a>
-    <a href="kaart.html">Mijn kaart</a>
-    <a href="over-mij.html">Over mij</a>
-    <a href="fotos.html">Wie maakte de foto's?</a>
+    <a href="index.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
   </nav>
   <main>
     <section class="welkom">
       <div>
-        <h1>Ontdek de vogels om je heen</h1>
+        <h1>Ontdek de <em>vogels</em> om je heen</h1>
         <p>Zoek een vogel op, lees wat hij doet en hou bij welke vogels jij al gezien hebt.</p>
         <form class="zoek" id="zoekform" role="search">
           <input id="zoek" type="search" placeholder="Zoek een vogel…" aria-label="Zoek een vogel">
@@ -37,15 +40,18 @@
       <div class="mees" data-vogel="koolmees"><div class="wolkje">Welke vogel zag jij vandaag?</div></div>
     </section>
 
-    <section class="blok nu-te-zien" id="nu-te-zien"></section>
-    <section class="blok reclame-code">
+    <div class="duo">
+      <section class="blok vandaag" id="vandaag" aria-label="Vogel van de dag"></section>
+      <section class="blok nu-te-zien" id="nu-te-zien"></section>
+    </div>
+    <section class="blok reclame-code" id="reclame-code">
       <div class="reclame-tekst">
         <h2>Je vogels op elke computer!</h2>
         <p>Maak een geheime code van een paar woorden, zoals <b>groene-kievit-danst-731</b>. Typ hem op een andere computer in en je ziet meteen al je vogels en plekken. Geen account nodig!</p>
-        <div class="knoppen"><a class="knop blauw" href="mijn-vogels.html?v=7#code-blok" id="reclame-code-knop">Maak mijn code</a>
-          <a class="knop wit-knop" href="mijn-vogels.html?v=7#code-in">Ik heb al een code</a></div>
+        <div class="knoppen"><a class="knop blauw" href="mijn-vogels.html#code-blok" id="reclame-code-knop">Maak mijn code</a>
+          <a class="knop wit-knop" href="mijn-vogels.html#code-in">Ik heb al een code</a></div>
       </div>
-      <div class="reclame-sleutel" aria-hidden="true">🔑</div>
+      <svg class="reclame-sleutel" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1a1b2e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M56 62 104 110 112 102 104 94 110 86 100 76 92 82 68 52z" fill="#fff"/><circle cx="42" cy="42" r="32" fill="#0a74da"/><circle cx="34" cy="34" r="9" fill="#ffcc00"/></g></svg>
     </section>
 
     <h2 id="vogels">Top 100 vogels van Nederland</h2>
@@ -55,15 +61,20 @@
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
-<script src="js/vogels.js?v=8"></script>
-<script src="js/soorten.js?v=7"></script>
-<script src="js/geluiden.js?v=16"></script>
-<script src="js/weetjes.js?v=15"></script>
-<script src="js/meer.js?v=3"></script>
-<script src="js/zeldzaam.js?v=13"></script>
-<script src="js/families.js?v=7"></script>
-<script src="js/seizoenen.js?v=13"></script>
-<script>if (localStorage.getItem('vogelspot-code')) document.getElementById('reclame-code-knop').textContent = 'Bekijk mijn code';</script>
+<script src="js/vogels.js?v=20"></script>
+<script src="js/soorten.js?v=20"></script>
+<script src="js/meer.js?v=20"></script>
+<script src="js/zeldzaam.js?v=20"></script>
+<script src="js/families.js?v=20"></script>
+<script src="js/geluiden.js?v=20"></script>
+<script src="js/weetjes.js?v=20"></script>
+<script src="js/kaartjes.js?v=20"></script>
+<script src="js/decor.js?v=20"></script>
+<script src="js/seizoenen.js?v=20"></script>
+<script>
+// Heb je al een code? Dan is het reclameblok klein.
+if (localStorage.getItem('vogelspot-code')){ document.getElementById('reclame-code').classList.add('heeft-code'); document.getElementById('reclame-code-knop').textContent = 'Bekijk mijn code'; }
+</script>
 <script>
 (function () {
   const tegels = document.getElementById('tegels');
@@ -82,7 +93,7 @@
     teken();
   });
   groepenEl.innerHTML = [['alle','Alle groepen'], ...Object.entries(GROEPEN)].map(([id, naam]) =>
-    `<button type="button" class="chip" data-groep="${id}" aria-pressed="${id === groep}">${naam}</button>`).join('');
+    `<button type="button" class="chip groep-${id}" data-groep="${id}" aria-pressed="${id === groep}">${icoon(id === 'alle' ? 'alles' : id)}${naam}</button>`).join('');
   groepenEl.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     groep = b.dataset.groep;
@@ -90,25 +101,27 @@
     teken();
   });
   function teken(){
-    const q = zoek.value.trim().toLowerCase();
+    const q = schoon(zoek.value.trim());
     const gezien = gezieneSoorten();
     // Zoeken gaat altijd door alle vogels, anders vind je bijvoorbeeld de kwartel niet.
     const bron = (set === 'alle' || q) ? ALLE_VOGELS : VOGELS;
-    kop.textContent = bron === VOGELS ? 'Top 100 vogels van Nederland' : 'Alle vogels van Nederland';
-    const lijst = bron.filter(v => v.naam.toLowerCase().includes(q) && (groep === 'alle' || v.groep === groep));
-    tegels.innerHTML = lijst.length ? lijst.map(v => `
-      <article class="sticker">
-        ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
-        ${plaatje(v)}
-        <h3>${v.naam}</h3>
-        <p>${v.weetje}</p>
-        <span class="waar">${v.waar}</span>
-        ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
-      </article>`).join('') : '<p class="leeg">Die vogel staat er nog niet in.</p>';
+    kop.textContent = q ? 'Gevonden' : bron === VOGELS ? 'Top 100 vogels van Nederland' : 'Alle vogels van Nederland';
+    const lijst = bron.filter(v => schoon(v.naam).includes(q) && (groep === 'alle' || v.groep === groep));
+    tekenTegels(tegels, lijst, v => vogelKaartje(v, gezien), 'Die vogel staat er nog niet in.');
   }
-  zoek.addEventListener('input', teken);
-  document.getElementById('zoekform').addEventListener('submit', e => { e.preventDefault(); teken(); });
+  let straks = null;
+  zoek.addEventListener('input', () => { clearTimeout(straks); straks = setTimeout(teken, 120); });
+  document.getElementById('zoekform').addEventListener('submit', e => { e.preventDefault(); zoek.blur(); teken(); kop.scrollIntoView({ behavior: 'smooth' }); });
   teken();
+  // Terug via de terugknop? Dan kloppen de stempels weer.
+  addEventListener('pageshow', e => { if (e.persisted) teken(); });
+
+  // Vogel van de dag: elke dag een andere uit de Top 100.
+  const n = new Date(), dag = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
+  const v = VOGELS[(dag * 37) % VOGELS.length];
+  document.getElementById('vandaag').innerHTML = `<button type="button" class="vandaag-foto" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(v.naam.toLowerCase())}">${plaatje(v)}</button>
+    <div class="vandaag-tekst"><span class="lint">Vogel van de dag</span><h2>${v.naam}</h2><p>${esc(GEKKE_WEETJES[v.id] || v.weetje)}</p>
+    <div class="knoppen"><button type="button" class="knop klein" data-open="${v.id}">Bekijk de kaart</button>${geluidKnop(v)}</div></div>`;
 })();
 </script>
 </body>

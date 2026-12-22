@@ -196,9 +196,9 @@ const SEIZOENEN = [
   const el = document.getElementById('nu-te-zien');
   if (!el) return;
   const m = new Date().getMonth();
-  const vogels = SEIZOENEN[m].vogels.map(([id]) => ALLE_VOGELS.find(v => v.id === id)).filter(Boolean).slice(0, 4);
+  const vogels = SEIZOENEN[m].vogels.map(([id]) => ALLE_VOGELS.find(v => v.id === id)).filter(Boolean).slice(0, 6);
   el.innerHTML = `
     <h2>Nu te zien in ${MAANDNAMEN[m]}</h2>
-    <div class="nu-rij">${vogels.map(v => `<a class="nu-vogel" href="seizoenen.html?maand=${m + 1}#v-${v.id}">${v.foto ? `<img class="mini" src="${v.foto.src}" alt="" loading="lazy">` : vogelSVG(v, '')}<span>${v.naam}</span></a>`).join('')}</div>
+    <div class="nu-rij">${vogels.map(v => `<a class="nu-vogel" href="seizoenen.html?maand=${m + 1}#v-${v.id}">${miniFoto(v)}<span>${v.naam}</span></a>`).join('')}</div>
     <a class="knop klein blauw" href="seizoenen.html?maand=${m + 1}">Alle tips voor ${MAANDNAMEN[m]}</a>`;
 })();

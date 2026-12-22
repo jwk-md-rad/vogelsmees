@@ -88,8 +88,8 @@ async function leesCode(code){
 function bewaarBlok(el, vraagEl){
   const naamVan = id => (typeof ALLE_VOGELS !== 'undefined' && ALLE_VOGELS.find(v => v.id === id)?.naam) || id.replace(/-/g, ' ');
   el.innerHTML = `
-    <h2 style="margin-top:0">Bewaren en terugzetten</h2>
-    <p>Je lijst staat alleen op dit apparaat. Bewaar hem af en toe, dan raak je hem nooit kwijt. Zo kun je hem ook op een andere computer gebruiken.</p>
+    <h2>Bewaren en terugzetten</h2>
+    <p>Bewaar je lijst af en toe in een bestandje, dan raak je hem nooit kwijt. Zo kun je hem ook op een andere computer gebruiken.</p>
     <div class="bewaar-stappen">
       <div class="bewaar-stap">
         <b>1. Bewaar mijn vogels</b>
@@ -140,9 +140,9 @@ function bewaarBlok(el, vraagEl){
     const soorten = [...new Set(nieuw.map(w => naamVan(w.vogel)))];
     const opKaart = nieuw.filter(w => typeof w.lat === 'number').length;
     const plekken = aanvullen.size ? `<p>${aanvullen.size} ${aanvullen.size === 1 ? 'vogel die je al had, krijgt' : 'vogels die je al had, krijgen'} een plek op Mijn kaart.</p>` : '';
-    vraagEl.innerHTML = (nieuw.length ? `<h2 style="margin-top:0">${nieuw.length} ${nieuw.length === 1 ? 'waarneming' : 'waarnemingen'} terugzetten?</h2>
+    vraagEl.innerHTML = (nieuw.length ? `<h2>${nieuw.length} ${nieuw.length === 1 ? 'waarneming' : 'waarnemingen'} terugzetten?</h2>
       <p>${soorten.map(esc).join(', ')}</p>
-      ${opKaart ? `<p>${opKaart} daarvan ${opKaart === 1 ? 'komt' : 'komen'} ook op Mijn kaart.</p>` : ''}` : '<h2 style="margin-top:0">Plekken aanvullen?</h2>') + plekken + `
+      ${opKaart ? `<p>${opKaart} daarvan ${opKaart === 1 ? 'komt' : 'komen'} ook op Mijn kaart.</p>` : ''}` : '<h2>Plekken aanvullen?</h2>') + plekken + `
 <div class="knoppen"><button class="knop" type="button" id="terug-ja">Ja, zet terug</button> <button class="knop klein blauw" type="button" id="terug-nee">Nee</button></div>`;
     vraagEl.querySelector('#terug-ja').addEventListener('click', () => {
       const lijst = leesWaarnemingen();

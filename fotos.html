@@ -6,23 +6,26 @@
 <title>Wie maakte de foto's? – Vogelspot</title>
 <meta name="description" content="De fotografen van alle vogelfoto's op Vogelspot, met hun licentie.">
 <link rel="icon" href="img/icoon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
-    <a href="index.html">Vogels</a>
-    <a href="soorten.html">Soorten</a>
-    <a href="seizoenen.html">Seizoenstips</a>
-    <a href="zeldzaam.html">Zeldzame vogels</a>
-    <a href="meer-vogels.html">Meer vogels</a>
-    <a href="mijn-vogels.html">Mijn vogels</a>
-    <a href="kaart.html">Mijn kaart</a>
-    <a href="over-mij.html">Over mij</a>
-    <a href="fotos.html" aria-current="page">Wie maakte de foto's?</a>
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
   </nav>
   <main>
     <h1>Wie maakte de foto's?</h1>
@@ -35,15 +38,19 @@
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="index.html">Vogels</a> · <a href="zeldzaam.html">Zeldzame vogels</a></span></footer>
-<script src="js/vogels.js?v=8"></script>
-<script src="js/soorten.js"></script>
-<script src="js/meer.js?v=3"></script>
-<script src="js/zeldzaam.js?v=13"></script>
-<script src="js/geluiden.js?v=16"></script>
+<script src="js/vogels.js?v=20"></script>
+<script src="js/soorten.js?v=20"></script>
+<script src="js/meer.js?v=20"></script>
+<script src="js/zeldzaam.js?v=20"></script>
+<script src="js/families.js?v=20"></script>
+<script src="js/geluiden.js?v=20"></script>
+<script src="js/weetjes.js?v=20"></script>
+<script src="js/kaartjes.js?v=20"></script>
+<script src="js/decor.js?v=20"></script>
 <script>
 document.getElementById('lijst').innerHTML = ALLE_VOGELS.filter(v => v.foto)
   .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
-  .map(v => `<li><img class="mini" src="${v.foto.src}" alt="" loading="lazy"><span><b>${esc(v.naam)}</b><br>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</span></li>`).join('');
+  .map(v => `<li>${miniFoto(v)}<span><b>${esc(v.naam)}</b><br>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</span></li>`).join('');
 document.getElementById('geluidlijst').innerHTML = ALLE_VOGELS.filter(v => GELUIDEN[v.id])
   .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
   .map(v => { const g = GELUIDEN[v.id]; return `<li><span class="plaatje geluid-mini">${geluidKnop(v)}</span><span><b>${esc(v.naam)}</b><br>Geluid: <a href="${g.bron}" target="_blank" rel="noopener">${esc(g.door)}</a>, ${esc(g.licentie)}</span></li>`; }).join('');

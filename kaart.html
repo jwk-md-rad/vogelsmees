@@ -5,28 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn kaart – Vogelspot</title>
 <link rel="icon" href="img/icoon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
-    <a href="index.html">Vogels</a>
-    <a href="soorten.html">Soorten</a>
-    <a href="seizoenen.html">Seizoenstips</a>
-    <a href="zeldzaam.html">Zeldzame vogels</a>
-    <a href="meer-vogels.html">Meer vogels</a>
-    <a href="mijn-vogels.html">Mijn vogels</a>
-    <a href="kaart.html" aria-current="page">Mijn kaart</a>
-    <a href="over-mij.html">Over mij</a>
-    <a href="fotos.html">Wie maakte de foto's?</a>
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
   </nav>
   <main>
-    <h1>Mijn kaart</h1>
-    <p class="intro" id="intro"></p>
+    <section class="welkom laagje">
+      <div><h1>Mijn kaart</h1><p class="intro" id="intro"></p></div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje">Waar was je allemaal?</div></div>
+    </section>
 
     <div class="blok kaart-blok">
       <div class="zet-melding" id="melding" hidden><span id="melding-tekst"></span><button class="knop klein" id="stop" type="button">Stop</button></div>
@@ -34,21 +39,26 @@
     </div>
 
     <div class="blok" id="zonder-blok" hidden>
-      <h2 style="margin-top:0">Nog niet op de kaart</h2>
+      <h2>Nog niet op de kaart</h2>
       <p style="margin-top:6px">Druk op <b>Zet op kaart</b> en tik dan op de kaart waar je hem ongeveer zag.</p>
       <ul class="lijst" id="zonder"></ul>
     </div>
   </main>
 </div>
-<footer><span>Vogelspot</span><span>Je plekken worden alleen op dit apparaat bewaard. <a href="mijn-vogels.html#bewaren">Zelf bewaren</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<footer><span>Vogelspot</span><span>Je plekken staan op dit apparaat, en met je geheime code ook op slot online. <a href="mijn-vogels.html#bewaren">Zelf bewaren</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<script src="js/vogels.js?v=20"></script>
+<script src="js/soorten.js?v=20"></script>
+<script src="js/meer.js?v=20"></script>
+<script src="js/zeldzaam.js?v=20"></script>
+<script src="js/families.js?v=20"></script>
+<script src="js/geluiden.js?v=20"></script>
+<script src="js/weetjes.js?v=20"></script>
+<script src="js/kaartjes.js?v=20"></script>
+<script src="js/decor.js?v=20"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/vogels.js?v=8"></script>
-<script src="js/soorten.js?v=7"></script>
-<script src="js/meer.js?v=3"></script>
-<script src="js/zeldzaam.js?v=13"></script>
-<script src="js/kaart.js?v=7"></script>
-<script src="js/bewaren.js?v=7"></script>
-<script src="js/code.js?v=7"></script>
+<script src="js/kaart.js?v=20"></script>
+<script src="js/bewaren.js?v=20"></script>
+<script src="js/code.js?v=20"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -56,7 +66,6 @@
   const laag = L.layerGroup().addTo(kaart);
   const markers = {};
   let bezigMet = null; // id van de waarneming die we op de kaart zetten
-  const datumTekst = d => new Date(d + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 
   function teken(eerste){
     const lijst = leesWaarnemingen();
@@ -64,28 +73,37 @@
     const zonder = lijst.filter(w => typeof w.lat !== 'number' && ALLE_VOGELS.some(v => v.id === w.vogel));
 
     laag.clearLayers();
-    met.forEach(w => {
-      const v = ALLE_VOGELS.find(x => x.id === w.vogel);
-      const m = L.marker([w.lat, w.lng], { icon: vogelPin(v), title: v.naam, riseOnHover: true }).addTo(laag);
-      const ook = met.filter(x => x !== w && x.lat === w.lat && x.lng === w.lng).map(x => ALLE_VOGELS.find(y => y.id === x.vogel).naam);
-      m.bindPopup(`<div class="pop"><div class="pop-kop">${v.foto ? `<img src="${v.foto.src}" alt="">` : vogelSVG(v)}<b>${v.naam}</b></div><span class="stempel">GEZIEN</span><span class="pop-regel">📍 ${esc(w.plek)}</span><span class="pop-regel">📅 ${datumTekst(w.datum)}</span>${ook.length ? `<span class="pop-ook"><b>Hier zag je ook:</b> ${ook.map(esc).join(', ')}</span>` : ''}<button class="weg" type="button" data-zet="${esc(w.id)}">Verplaats</button></div>`, { minWidth: 230, maxWidth: 290 });
-      markers[w.id] = m;
+    // Vogels op precies dezelfde plek delen één speldje, met een getal erop.
+    const plekken = new Map();
+    met.forEach(w => { const s = w.lat + ',' + w.lng; if (!plekken.has(s)) plekken.set(s, []); plekken.get(s).push(w); });
+    const vogel = w => ALLE_VOGELS.find(x => x.id === w.vogel);
+    plekken.forEach(ws => {
+      ws.sort((a, b) => b.datum.localeCompare(a.datum));
+      const namen = ws.map(w => vogel(w).naam);
+      const m = L.marker([ws[0].lat, ws[0].lng], { icon: vogelPin(vogel(ws[0]), ws.length), title: namen.slice(0, 4).join(', ') + (namen.length > 4 ? '…' : ''), riseOnHover: true }).addTo(laag);
+      let kies = ws[0];
+      const inhoud = () => { const v = vogel(kies); return `<div class="pop"><button type="button" class="pop-kop" data-open="${v.id}">${miniFoto(v)}<b>${v.naam}</b></button><span class="stempel">GEZIEN</span><span class="pop-regel">${icoon('kaart')} ${esc(kies.plek)}</span><span class="pop-regel">${icoon('kalender')} ${datumLang(kies.datum)}</span>${ws.length > 1 ? `<span class="pop-ook"><b>Hier zag je ${ws.length} vogels:</b><span class="pop-rij">${ws.map(w => `<button type="button" data-kies="${esc(w.id)}" title="${esc(vogel(w).naam)}" aria-label="${esc(vogel(w).naam)}" aria-pressed="${w === kies}">${miniFoto(vogel(w))}</button>`).join('')}</span></span>` : ''}<button class="weg" type="button" data-zet="${esc(kies.id)}">Verplaats</button></div>`; };
+      m.bindPopup(inhoud, { minWidth: 240, maxWidth: 300 });
+      m.toon = id => { kies = ws.find(w => w.id === id) || ws[0]; if (m.isPopupOpen()) m.getPopup().setContent(inhoud()); else m.openPopup(); };
+      m.on('popupopen', e => { const el = e.popup.getElement(); if (el.klikt) return; el.klikt = true;
+        el.addEventListener('click', k => { const b = k.target.closest('[data-kies]'); if (b){ k.stopPropagation(); m.toon(b.dataset.kies); } }); });
+      ws.forEach(w => { markers[w.id] = m; });
     });
 
     const soorten = new Set(met.map(w => w.vogel)).size;
     $('intro').textContent = met.length
-      ? `${met.length} ${met.length === 1 ? 'plek' : 'plekken'} op de kaart, met ${soorten} ${soorten === 1 ? 'soort' : 'verschillende soorten'}. Tik op een vogel om te zien wanneer je hem zag.`
+      ? `${plekken.size} ${plekken.size === 1 ? 'plek' : 'plekken'} op de kaart, met ${soorten} ${soorten === 1 ? 'soort' : 'verschillende soorten'}. Tik op een vogel om te zien wanneer je hem zag.`
       : lijst.length ? 'Er staat nog niks op de kaart. Zet je vogels hieronder op de kaart!' : 'Nog niks gezien. Ga naar Mijn vogels en vul in welke vogel je zag!';
 
     $('zonder-blok').hidden = !zonder.length;
     $('zonder').innerHTML = zonder.slice().sort((a, b) => b.datum.localeCompare(a.datum)).map(w => {
       const v = ALLE_VOGELS.find(x => x.id === w.vogel);
-      return `<li>${v.foto ? `<img class="mini" src="${v.foto.src}" alt="">` : vogelSVG(v)}<div><b>${v.naam}</b><span class="plek">${esc(w.plek)} · ${datumTekst(w.datum)}</span></div><button class="knop klein" type="button" data-zet="${esc(w.id)}">Zet op kaart</button></li>`;
+      return `<li>${miniFoto(v)}<div><b>${v.naam}</b><span class="plek">${esc(w.plek)} · ${datumLang(w.datum)}</span></div><button class="knop klein" type="button" data-zet="${esc(w.id)}">Zet op kaart</button></li>`;
     }).join('');
 
     if (eerste){
       const doel = markers[location.hash.slice(1)];
-      if (doel){ kaart.setView(doel.getLatLng(), 14); doel.openPopup(); }
+      if (doel){ kaart.setView(doel.getLatLng(), 14); doel.toon(location.hash.slice(1)); }
       else if (met.length === 1) kaart.setView([met[0].lat, met[0].lng], 13);
       else if (met.length > 1) kaart.fitBounds(L.latLngBounds(met.map(w => [w.lat, w.lng])), { padding: [40, 40], maxZoom: 14 });
     }
@@ -109,7 +127,7 @@
     const w = lijst.find(x => x.id === bezigMet);
     if (w){ w.lat = rondAf(e.latlng.lat); w.lng = rondAf(e.latlng.lng); bewaarWaarnemingen(lijst); }
     const id = bezigMet; stop(); teken(false);
-    markers[id]?.openPopup();
+    markers[id]?.toon(id);
   });
   document.addEventListener('click', e => { const id = e.target.closest('[data-zet]')?.dataset.zet; if (id) begin(id); });
   $('stop').addEventListener('click', stop);

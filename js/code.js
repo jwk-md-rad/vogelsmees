@@ -147,7 +147,7 @@ bewaarWaarnemingen = function(lijst){
 function codeBlok(el){
   if (!codeAan()){
     el.hidden = !(CODE_INSTELLING.project || window.VOGELSPOT_PROJECT);
-    el.innerHTML = '<h2 style="margin-top:0">Mijn geheime code</h2><p>Deze browser kan helaas geen geheime code gebruiken. Probeer een nieuwere browser, of open de site via <b>https://</b>.</p>';
+    el.innerHTML = '<h2>Mijn geheime code</h2><p>Deze browser kan helaas geen geheime code gebruiken. Probeer een nieuwere browser, of open de site via <b>https://</b>.</p>';
     return;
   }
   el.hidden = false;
@@ -156,7 +156,7 @@ function codeBlok(el){
   function teken(melding = ''){
     const code = mijnCode();
     el.innerHTML = code ? `
-      <h2 style="margin-top:0">Mijn geheime code</h2>
+      <h2>Mijn geheime code</h2>
       <p class="code-groot" aria-label="Je code">${esc(code)}</p>
       <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels.
          Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
@@ -170,7 +170,7 @@ function codeBlok(el){
         </form>
       </details>
       <p class="bewaar-melding" id="code-melding" role="status">${melding}</p>` : `
-      <h2 style="margin-top:0">Mijn geheime code</h2>
+      <h2>Mijn geheime code</h2>
       <p>Met een geheime code zie je je vogels op elke computer. Je hoeft geen account te maken.</p>
       <div class="bewaar-stappen">
         <div class="bewaar-stap">
