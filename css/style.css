@@ -509,3 +509,36 @@ footer a{color:#fff}
 .fouten{background:#ffe3e3;font-size:14px;word-break:break-word}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.neerslag,.ganzen,.wolk{display:none}.schaal{display:none}.wacht{opacity:1}}
+
+/* ---- Vraag het de koolmees ---- */
+.voorbeelden .chip{text-align:left}
+.gesprek{display:grid;gap:26px;margin-top:26px}
+.beurt{display:grid;gap:12px;animation:beurt .45s var(--veer)}
+@keyframes beurt{from{opacity:0;transform:translateY(-16px) scale(.97)}}
+.mijn-vraag{justify-self:end;max-width:min(36em,86%);margin:0;padding:10px 18px;font-weight:800;font-size:18px;line-height:1.35;color:#fff;background:var(--blauw);border:4px solid var(--inkt);border-radius:22px 22px 4px 22px;box-shadow:4px 4px 0 var(--inkt);overflow-wrap:anywhere}
+.antwoord{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.antwoord-kop{width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--geel);border:4px solid var(--inkt)}
+.antwoord-kop svg{width:100%;height:100%;display:block}
+.antwoord-tekst{justify-self:start;max-width:100%;padding:16px 20px;background:var(--kaart);border:4px solid var(--inkt);border-radius:4px 24px 24px 24px;box-shadow:6px 6px 0 var(--inkt)}
+.antwoord-tekst>p{margin:0 0 10px;font-size:18px;font-weight:600;max-width:42em;overflow-wrap:break-word}
+.antwoord-tekst>:last-child{margin-bottom:0}
+.antwoord-vogels{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px;margin:14px 0;width:min(620px,100%)}
+.vogel-kies{display:flex;flex-direction:column;padding:0;overflow:hidden;background:#fff;border:3px solid var(--inkt);border-radius:16px;box-shadow:3px 3px 0 var(--inkt);cursor:pointer;transition:transform .2s var(--veer),box-shadow .15s}
+.vogel-kies:hover{transform:translate(-1px,-3px);box-shadow:4px 6px 0 var(--inkt)}
+.vogel-kies:active{transform:translate(3px,3px);box-shadow:none}
+.vogel-kies img,.vogel-kies svg{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block;background:var(--zacht)}
+.vogel-kies span{padding:5px 8px 7px;font-weight:800;font-size:14px;line-height:1.2;border-top:3px solid var(--inkt);flex:1;display:grid;place-items:center;hyphens:auto;overflow-wrap:break-word}
+.antwoord-tekst .verder{margin:14px 0 0}
+.antwoord-tekst .knoppen{margin:4px 0 10px}
+.antwoord-tekst .antwoord-vogels:has(>:only-child){width:200px;grid-template-columns:minmax(0,1fr)}
+.vraag-uitleg{margin:30px 0 0;font-size:15px;max-width:44em}
+@media(max-width:760px){
+  .menu a:nth-child(n){grid-column:span 4}
+  .antwoord{grid-template-columns:minmax(0,1fr);gap:0}
+  .antwoord-kop{width:54px;height:54px;margin:0 0 -14px 10px;z-index:1}
+  .antwoord-tekst{padding:20px 14px 14px;border-radius:20px}
+  .antwoord-vogels{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .vogel-kies:not(:only-child) span{font-size:12.5px;padding:4px 4px 6px}
+  .mijn-vraag{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.beurt{animation:none}}
