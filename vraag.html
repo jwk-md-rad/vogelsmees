@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vraag het de koolmees – Vogelspot</title>
+<meta name="description" content="Stel een vraag over vogels. De koolmees zoekt het antwoord voor je op.">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="css/style.css?v=21">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="vraag.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#vraag"/></svg><span class="lang">Vraag het!</span><span class="kort-label" aria-hidden="true">Vraag het</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
+  </nav>
+  <main>
+    <section class="welkom">
+      <div>
+        <h1>Vraag het <em>de koolmees</em></h1>
+        <p>Wat wil je weten over vogels? Typ je vraag, dan zoek ik het voor je op.</p>
+        <form class="zoek" id="vraagform">
+          <input id="vraag" type="text" maxlength="140" placeholder="Wat eet een buizerd?" aria-label="Jouw vraag over vogels" autocomplete="off" enterkeyhint="send">
+          <button class="knop" type="submit">Vraag!</button>
+        </form>
+      </div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje">Vraag maar raak!</div></div>
+    </section>
+
+    <div class="groepen voorbeelden" id="voorbeelden" role="group" aria-label="Voorbeeldvragen"></div>
+    <div class="gesprek" id="gesprek" aria-live="polite"></div>
+    <p class="vraag-uitleg">De antwoorden komen uit de teksten van deze site en uit een lijst met vogelfeiten. Weet de koolmees iets niet, dan zegt hij dat. Je vragen blijven op dit apparaat.</p>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<script src="js/vogels.js?v=21"></script>
+<script src="js/soorten.js?v=21"></script>
+<script src="js/meer.js?v=21"></script>
+<script src="js/zeldzaam.js?v=21"></script>
+<script src="js/families.js?v=21"></script>
+<script src="js/geluiden.js?v=21"></script>
+<script src="js/weetjes.js?v=21"></script>
+<script src="js/seizoenen.js?v=21"></script>
+<script src="js/vraagfeiten.js?v=21"></script>
+<script src="js/kaartjes.js?v=21"></script>
+<script src="js/vraagbaak.js?v=21"></script>
+<script src="js/decor.js?v=21"></script>
+<script>
+(function () {
+  const gesprek = document.getElementById('gesprek'), veld = document.getElementById('vraag'), bak = document.getElementById('voorbeelden');
+  const chip = (t, vraag) => `<button type="button" class="chip" data-vraag="${esc(vraag || t)}">${esc(t)}</button>`;
+
+  // Elke keer andere voorbeelden.
+  let vanaf = Math.floor(Math.random() * vraagbaak.VOORBEELDEN.length);
+  function voorbeelden(){
+    const v = vraagbaak.VOORBEELDEN;
+    bak.innerHTML = [0, 1, 2, 3].map(i => chip(v[(vanaf + i) % v.length])).join('');
+    vanaf += 4;
+  }
+
+  // Wat kun je nog meer vragen over deze vogel?
+  const VERDER = { eten: ['Wat eet hij?', 'Wat eet %?'], nest: ['Hoeveel eieren?', 'Hoeveel eieren legt %?'], grootte: ['Hoe groot is hij?', 'Hoe groot is %?'], waar: ['Waar vind ik hem?', 'Waar vind ik %?'], weetje: ['Gek weetje!', 'Weet je een gek weetje over %?'], geluid: ['Hoe klinkt hij?', 'Hoe klinkt %?'] };
+  function plaatjes(a){
+    if (!a.vogels || !a.vogels.length) return '';
+    return `<div class="antwoord-vogels">${a.vogels.map(v => a.kies !== undefined
+      ? `<button type="button" class="vogel-kies" data-vraag="${esc(vraagVoor(a.kies, v))}">${miniFoto(v, 250)}<span>${esc(v.naam)}</span></button>`
+      : `<button type="button" class="vogel-kies" data-open="${v.id}">${miniFoto(v, 250)}<span>${esc(v.naam)}</span></button>`).join('')}</div>`;
+  }
+  const VRAAG_VOOR = { geluid: 'Hoe klinkt %?', nest: 'Wat voor nest heeft %?', eten: 'Wat eet %?', oud: 'Hoe oud wordt %?', trek: 'Is % een trekvogel?', grootte: 'Hoe groot is %?', zeldzaam: 'Is % zeldzaam?', familie: 'Bij welke familie hoort %?', wanneer: 'Wanneer zie ik %?', waar: 'Waar vind ik %?', gezien: 'Heb ik % al gezien?', weetje: 'Weet je een gek weetje over %?' };
+  const vraagVoor = (soort, v) => hoofdletter((VRAAG_VOOR[soort] || 'Vertel eens iets over %').replace('%', vraagbaak.de(v)));
+  const hoofdletter = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+  function stel(vraag){
+    vraag = vraag.trim(); if (!vraag) return;
+    const a = vraagbaak.antwoord(vraag);
+    const verder = a.over ? Object.keys(VERDER).filter(k => k !== a.soort && !(k === 'geluid' && !GELUIDEN[a.over.id])).slice(0, 4) : [];
+    const el = document.createElement('article');
+    el.className = 'beurt';
+    el.innerHTML = `<p class="mijn-vraag">${esc(vraag)}</p>
+      <div class="antwoord"><div class="antwoord-kop" aria-hidden="true">${vogelSVG(VOGELS[0], '')}</div>
+        <div class="antwoord-tekst">${a.t.split('\n').map(r => `<p>${esc(r)}</p>`).join('')}
+          ${a.geluid ? `<div class="knoppen">${geluidKnop(a.geluid)}</div>` : ''}${plaatjes(a)}
+          ${a.knop ? `<a class="knop klein" href="${a.knop[1]}">${esc(a.knop[0])}</a>` : ''}
+          ${verder.length ? `<div class="groepen verder">${verder.map(k => chip(VERDER[k][0], VERDER[k][1].replace('%', vraagbaak.de(a.over)))).join('')}</div>` : ''}</div></div>`;
+    gesprek.insertBefore(el, gesprek.firstChild);
+    while (gesprek.children.length > 12) gesprek.lastChild.remove();
+    if (a.vogels) kaartReeks = a.vogels;
+    const mees = document.querySelector('.mees');
+    mees.classList.remove('hup'); void mees.offsetWidth; mees.classList.add('hup');
+    mees.querySelector('.wolkje').textContent = a.weetniet ? 'Oei, lastige vraag!' : ['Dat weet ik!', 'Goede vraag!', 'Even kijken… ja!', 'Hebbes!'][gesprek.children.length % 4];
+    voorbeelden();
+    el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  document.getElementById('vraagform').addEventListener('submit', e => { e.preventDefault(); stel(veld.value); veld.value = ''; if (matchMedia('(max-width: 760px)').matches) veld.blur(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-vraag]'); if (b) stel(b.dataset.vraag); });
+  voorbeelden();
+  const p = new URLSearchParams(location.search).get('q'); if (p) stel(p.slice(0, 140));
+})();
+</script>
+</body>
+</html>

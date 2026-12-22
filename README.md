@@ -31,3 +31,11 @@ Op Mijn vogels kan je een code maken (bv. `roze-uil-eet-122`) en die op een ande
 De lijst staat dan versleuteld (AES-GCM, sleutel uit de code via PBKDF2) in Firebase Firestore, project `vogelspotmees`.
 Plekken gaan afgerond op ongeveer 100 meter mee. Code: `js/code.js`, databaseregels: `firestore.rules`
 (plak die in de Firebase-console bij Firestore > Regels).
+
+## Vraag het de koolmees
+
+`vraag.html` beantwoordt vragen in gewone taal. Er draait geen AI-model en er gaat niets naar een server.
+
+- `js/vraagbaak.js`: haalt de vogel en het onderwerp uit de vraag en zoekt het antwoord op. Onbekend is onbekend, hij verzint niets.
+- `js/vraagfeiten.js`: feiten per soort (lengte, gewicht, eieren, nest, eten, leeftijd, trek), uiterlijk, vogels in de stad en algemene vragen. De cijfers komen uit [Storchová & Hořák (2018)](https://doi.org/10.5061/dryad.n6k3n), CC0.
+- Nieuwe soort? Die werkt meteen mee met wat er in de soortenlijst staat. Zet voor eten, grootte en nest een regel in `FEITEN`.
