@@ -6,8 +6,17 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap, zodat het direct op GitHub Page
 (Settings → Pages → Deploy from branch → `main`, map `/`).
 
 ## Pagina's
-- `index.html` – voorpagina met zoekbalk en vogeltegels
-- `mijn-vogels.html` – vogels die je gezien hebt, met plek en datum (bewaard in de browser)
+- `index.html` – voorpagina: levend landschap, vogel van de dag, nu te zien, vogeltegels
+- `soorten.html`, `meer-vogels.html`, `zeldzaam.html`, `seizoenen.html` – zoeken en ontdekken
+- `mijn-vogels.html`, `kaart.html` – wat jij gezien hebt, met plek en datum (bewaard in de browser)
+- `over-mij.html`, `fotos.html`
+
+## Gedeelde bestanden
+- `js/kaartjes.js` – het kaartje, de grote kaart, rangen en het feest bij een nieuwe soort
+- `js/decor.js` – het landschap in elk `.welkom`-blok (verandert met seizoen en tijd), praatvogel, bovenbalk
+- `img/iconen.svg` – alle icoontjes; `fonts/` – Bungee, Titan One en Nunito (SIL Open Font License)
+- Alle eigen css/js heeft hetzelfde `?v=`-nummer. Iets veranderd? Hoog het op alle pagina's op.
+- Safari 16 moet blijven werken: geen functies in een los `{ }`-blok.
 
 ## Look (gekozen door Mees)
 Zee-kleuren (blauw `#0a74da`, geel `#ffcc00`), licht, titels in Bungee, tekst in Nunito,

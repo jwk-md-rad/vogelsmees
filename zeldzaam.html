@@ -6,26 +6,29 @@
 <title>Zeldzame vogels – Vogelspot</title>
 <meta name="description" content="Zeldzame vogels in Nederland: welke zijn het, waar en wanneer kun je ze zien?">
 <link rel="icon" href="img/icoon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
-    <a href="index.html">Vogels</a>
-    <a href="soorten.html">Soorten</a>
-    <a href="seizoenen.html">Seizoenstips</a>
-    <a href="zeldzaam.html" aria-current="page">Zeldzame vogels</a>
-    <a href="meer-vogels.html">Meer vogels</a>
-    <a href="mijn-vogels.html">Mijn vogels</a>
-    <a href="kaart.html">Mijn kaart</a>
-    <a href="over-mij.html">Over mij</a>
-    <a href="fotos.html">Wie maakte de foto's?</a>
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
   </nav>
   <main>
-    <section class="welkom">
+    <section class="welkom" data-dagdeel="nacht">
       <div>
         <h1>Zeldzame vogels</h1>
         <p>Deze vogels zie je niet zomaar. Sommige wonen hier met maar een paar, andere verdwalen heel af en toe naar Nederland. Hoe meer ruitjes, hoe zeldzamer!</p>
@@ -49,21 +52,22 @@
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
-<script src="js/vogels.js?v=8"></script>
-<script src="js/soorten.js"></script>
-<script src="js/meer.js?v=3"></script>
-<script src="js/zeldzaam.js?v=13"></script>
-<script src="js/families.js?v=7"></script>
-<script src="js/geluiden.js?v=16"></script>
-<script src="js/weetjes.js?v=15"></script>
+<script src="js/vogels.js?v=20"></script>
+<script src="js/soorten.js?v=20"></script>
+<script src="js/meer.js?v=20"></script>
+<script src="js/zeldzaam.js?v=20"></script>
+<script src="js/families.js?v=20"></script>
+<script src="js/geluiden.js?v=20"></script>
+<script src="js/weetjes.js?v=20"></script>
+<script src="js/kaartjes.js?v=20"></script>
+<script src="js/decor.js?v=20"></script>
 <script>
 (function () {
   const tegels = document.getElementById('tegels');
   const niveausEl = document.getElementById('niveaus');
   let niveau = 'alle';
-  const ruitjes = n => `<span class="ruitjes" aria-label="${NIVEAUS[n]}">${'◆'.repeat(n)}<span aria-hidden="true">${'◇'.repeat(3 - n)}</span></span>`;
   niveausEl.innerHTML = [['alle', 'Alle zeldzame'], ...Object.entries(NIVEAUS)].map(([id, naam]) =>
-    `<button type="button" class="chip" data-niveau="${id}" aria-pressed="${id === niveau}">${naam}</button>`).join('');
+    `<button type="button" class="chip niveau-chip-${id}" data-niveau="${id}" aria-pressed="${id === niveau}">${naam}</button>`).join('');
   niveausEl.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     niveau = b.dataset.niveau;
@@ -77,19 +81,10 @@
       ? `Jij zag er al ${aantal} van de ${ZELDZAAM.length}. Knap!`
       : `Er staan ${ZELDZAAM.length} zeldzame vogels op deze pagina. Welke vind jij als eerste?`;
     const lijst = ZELDZAAM.filter(v => niveau === 'alle' || String(v.niveau) === niveau);
-    tegels.innerHTML = lijst.map(v => `
-      <article class="sticker zeldzaam niveau-${v.niveau}">
-        ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
-        ${plaatje(v)}
-        <span class="label-zeldzaam">${ruitjes(v.niveau)} ${NIVEAUS[v.niveau]}</span>
-        <h3>${v.naam}</h3>
-        <p>${v.weetje}</p>
-        <span class="waar"><b>Waar:</b> ${v.waar}</span>
-        <span class="waar"><b>Wanneer:</b> ${v.wanneer}</span>
-        ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
-      </article>`).join('');
+    tekenTegels(tegels, lijst, v => vogelKaartje(v, gezien));
   }
   teken();
+  addEventListener('pageshow', e => { if (e.persisted) teken(); });
 })();
 </script>
 </body>

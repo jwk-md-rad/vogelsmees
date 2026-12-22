@@ -6,23 +6,26 @@
 <title>Seizoenstips – Vogelspot</title>
 <meta name="description" content="Welke vogels kun je deze maand in Nederland zien? Wintergasten, terugkeerders, trekvogels en tips per maand.">
 <link rel="icon" href="img/icoon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Titan+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
-    <a href="index.html">Vogels</a>
-    <a href="soorten.html">Soorten</a>
-    <a href="seizoenen.html" aria-current="page">Seizoenstips</a>
-    <a href="zeldzaam.html">Zeldzame vogels</a>
-    <a href="meer-vogels.html">Meer vogels</a>
-    <a href="mijn-vogels.html">Mijn vogels</a>
-    <a href="kaart.html">Mijn kaart</a>
-    <a href="over-mij.html">Over mij</a>
-    <a href="fotos.html">Wie maakte de foto's?</a>
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="seizoenen.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=20#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
   </nav>
   <main>
     <section class="welkom">
@@ -43,14 +46,16 @@
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="zeldzaam.html">Zeldzame vogels</a> · <a href="mijn-vogels.html">Mijn vogels</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
-<script src="js/vogels.js?v=8"></script>
-<script src="js/soorten.js"></script>
-<script src="js/meer.js?v=3"></script>
-<script src="js/zeldzaam.js?v=13"></script>
-<script src="js/families.js?v=7"></script>
-<script src="js/seizoenen.js?v=13"></script>
-<script src="js/geluiden.js?v=16"></script>
-<script src="js/weetjes.js?v=15"></script>
+<script src="js/vogels.js?v=20"></script>
+<script src="js/soorten.js?v=20"></script>
+<script src="js/meer.js?v=20"></script>
+<script src="js/zeldzaam.js?v=20"></script>
+<script src="js/families.js?v=20"></script>
+<script src="js/geluiden.js?v=20"></script>
+<script src="js/weetjes.js?v=20"></script>
+<script src="js/kaartjes.js?v=20"></script>
+<script src="js/decor.js?v=20"></script>
+<script src="js/seizoenen.js?v=20"></script>
 <script>
 (function () {
   const nu = new Date().getMonth();
@@ -93,19 +98,12 @@
     document.getElementById('lijsten').innerHTML = Object.entries(SEIZOEN_SOORTEN).map(([soort, titel]) => {
       const groep = vogels.filter(x => x.soort === soort);
       if (!groep.length) return '';
-      return `<h2>${titel}</h2><div class="tegels">${groep.map(({ v, tekst }) => `
-        <article class="sticker${v.zeldzaam ? ' zeldzaam' : ''}" id="v-${v.id}">
-          ${gezien.has(v.id) ? '<span class="stempel">GEZIEN</span>' : ''}
-          ${plaatje(v)}
-          <span class="label-seizoen soort-${soort}">${titel}</span>
-          <h3>${v.naam}</h3>
-          <p>${tekst}</p>
-          ${v.zeldzaam ? '<span class="waar"><b>Zeldzaam!</b> Zie je hem, dan heb je geluk.</span>' : `<span class="waar">${v.waar}</span>`}
-          ${metGeluid(v, `<a class="knop klein" href="mijn-vogels.html?vogel=${v.id}">${gezien.has(v.id) ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>`)}
-        </article>`).join('')}</div>`;
+      return `<h2>${titel}</h2><div class="tegels">${groep.map(({ v, tekst }) => vogelKaartje(v, gezien, { tekst, label: `<span class="label-seizoen soort-${soort}">${titel}</span>` + (v.zeldzaam ? '<span class="label-zeldzaam">◆ Zeldzaam</span>' : '') })).join('')}</div>`;
     }).join('');
 
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    zetSeizoen(document.querySelector('.welkom'), maand, maand === nu ? dagdeel() : 'dag');
+    kaartReeks = vogels.map(x => x.v);
+    if (/^#v-[a-z-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView({ block: 'center' });
   }
   teken();
 })();

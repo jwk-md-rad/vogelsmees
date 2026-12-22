@@ -18,9 +18,9 @@ function maakKaart(el, opties = {}){
 function rondAf(getal){ return Math.round(getal * 100000) / 100000; }
 
 // Sticker-speldje met de foto (of getekende vogel) erin.
-function vogelPin(v){
-  const binnen = v && v.foto ? `<img src="${v.foto.src}" alt="">` : (v ? vogelSVG(v, '') : '');
-  return L.divIcon({ className: 'pin', html: `<div class="pin-rondje">${binnen}</div>`, iconSize: [52, 62], iconAnchor: [26, 60], popupAnchor: [0, -56] });
+function vogelPin(v, aantal = 1){
+  const binnen = v && v.foto ? `<img src="${fotoMaat(v, 250)}" data-vol="${v.foto.src}" data-soort="${v.id}" alt="">` : (v ? vogelSVG(v, '') : '');
+  return L.divIcon({ className: 'pin', html: `<div class="pin-rondje">${binnen}${aantal > 1 ? `<b class="pin-aantal">${aantal}</b>` : ''}</div>`, iconSize: [52, 62], iconAnchor: [26, 60], popupAnchor: [0, -56] });
 }
 function legePin(){
   return L.divIcon({ className: 'pin', html: '<div class="pin-rondje pin-leeg">?</div>', iconSize: [52, 62], iconAnchor: [26, 60] });
