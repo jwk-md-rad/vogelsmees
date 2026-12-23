@@ -95,7 +95,7 @@ const ALGEMEEN = [
   { re: /\b(tanden|kauwen|kiezen)\b/, t: 'Vogels hebben geen tanden. Ze slikken hun eten in stukken door, en in hun spiermaag wordt het fijngemalen. Zaadeters slikken daar zelfs kleine steentjes voor in.' },
   { re: /\b(wie ben jij|wie ben je|hoe heet je|hoe heet jij|ben je echt|ben jij echt|robot|computer|ai|chatgpt)\b/, altijd: true, t: 'Ik ben de koolmees van Vogelspot. Ik ben geen slimme robot die alles kan verzinnen: ik zoek je antwoord op in mijn vogelboekje. Staat het er niet in, dan zeg ik dat eerlijk.', vogels: ['koolmees'] },
   { re: /^(hoi|hallo|hey|hai|dag|goedemorgen|goedemiddag|goedenavond|yo)\b/, t: 'Tie-tuu! Hallo! Wat wil je weten over vogels?' },
-  { re: /\b(dankjewel|dank je|dankje|bedankt|thanks|top|super|cool|leuk zeg)\b/, t: 'Graag gedaan! Tie-tuu!' },
+  { re: /\b(dankjewel|dank je|dankje|bedankt|thanks|top|super(?! zeldza)|cool|leuk zeg)\b/, t: 'Graag gedaan! Tie-tuu!' },
   { re: /\b(mooiste|leukste|lievelings\w*|favoriete)\b/, t: 'De koolmees natuurlijk! Maar de ijsvogel en de bijeneter zijn ook heel mooi. Welke vind jij het mooist?', vogels: ['koolmees', 'ijsvogel', 'bijeneter'] }
 ];
 

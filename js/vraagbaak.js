@@ -327,7 +327,7 @@ const vraagbaak = (function () {
     if (/\b(grootste|grootst|langste|reuze)\b/.test(q)) return r(top('cm', -1), v => `${de(v)}: ongeveer ${Math.round(feit(v).cm)} centimeter lang.`);
     if (/\b(kleinste|kleinst|kortste|piepkleinste)\b/.test(q)) return r(top('cm', 1), v => `${de(v)}: maar ongeveer ${Math.round(feit(v).cm)} centimeter lang.`);
     if (/\b(oudste|oudst)\b/.test(q)) return r(top('oud', -1), v => `${de(v)}: de oudste werd ongeveer ${Math.round(feit(v).oud)} jaar.`);
-    if (/\b(zeldzaamste)\b/.test(q)){ const l = lijst.filter(v => v.niveau === 3); return l.length ? { t: `${l.length > 6 ? `Er zijn ${l.length} super zeldzame vogels in mijn boekje, zoals` : 'Super zeldzaam zijn'} ${opsomming(kiesUit(l, 6).map(de))}.`, vogels: kiesUit(l, 6) } : null; }
+    if (/\b(zeldzaamste)\b/.test(q)){ const hoogste = Math.max(0, ...lijst.map(v => v.niveau || 0)), l = lijst.filter(v => v.niveau && v.niveau === hoogste); return l.length ? { t: `${NIVEAUS[hoogste]} ${l.length > 1 ? 'zijn' : 'is'} ${opsomming(kiesUit(l, 9).map(de))}.${hoogste === 4 ? ` Voor zover we weten ${l.length > 1 ? 'zijn ze' : 'is hij'} nog geen 10 keer in Nederland gezien!` : ''}`, vogels: kiesUit(l, 9) } : null; }
     return null;
   }
 
@@ -357,7 +357,7 @@ const vraagbaak = (function () {
       const t = l.filter(v => tips.has(v.id)); l = t.length ? t : l.filter(v => { const m = maandenVan(v); return m && m.length < 12 && tijd.maanden.some(x => m.includes(x)); });
       delen.push(tijd.in + ' extra leuk zijn om te zoeken');
     }
-    if (/\b(zeldzaam|zeldzame)\b/.test(q)){ l = l.filter(v => v.niveau); delen.push('zeldzaam zijn'); }
+    if (/\b(zeldzaam|zeldzame)\b/.test(q)){ const n = /\bmega\b/.test(q) ? 4 : /\bsuper\b/.test(q) ? 3 : 0; l = l.filter(v => n ? v.niveau === n : v.niveau); delen.push((n ? NIVEAUS[n].toLowerCase() : 'zeldzaam') + ' zijn'); }
     if (reis){ l = l.filter(v => !WINTERGAST.includes(v.id) && (/\bafrika\b/.test(q) ? feit(v).trek === 'ver' : ['trekt', 'ver'].includes(feit(v).trek))); delen.push(/\bafrika\b/.test(q) ? 'in onze winter buiten Europa zitten, heel vaak in Afrika' : 'elk jaar op reis gaan'); }
     if (/\b(nog niet|mis ik|niet gezien)\b/.test(q)){ const g = gezieneSoorten(); l = l.filter(v => !g.has(v.id)); delen.push('jij nog niet zag'); }
     else if (/\b(heb ik|ik al|zag ik)\b/.test(q)){ const g = gezieneSoorten(); l = l.filter(v => g.has(v.id)); delen.push('jij al zag'); }
