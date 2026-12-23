@@ -263,6 +263,15 @@ h2{font-size:clamp(22px,2.8vw,30px);margin:44px 0 18px}
 .sticker.zeldzaam .sticker-tekst{background:linear-gradient(transparent 58px,#fff 116px),var(--folie) 0 0/220% 100%;animation:folie 7s ease-in-out infinite alternate}
 .sticker.niveau-3{box-shadow:6px 6px 0 var(--rood)}
 .sticker.niveau-3.kantelt{box-shadow:9px 13px 0 var(--rood)}
+/* mega zeldzaam: regenboogfolie, dubbele rand in paars en goud, sterretjes over de foto */
+.zeldzaam.niveau-4{--folie:linear-gradient(115deg,#ffd84d,#ff9df0 20%,#c9a4ff 38%,#fff 48%,#8fe3ff 60%,#ffe45c 78%,#ff9df0)}
+.sticker.niveau-4{box-shadow:6px 6px 0 #7a2bff,11px 11px 0 var(--geel)}
+.sticker.niveau-4.kantelt{box-shadow:9px 11px 0 #7a2bff,15px 18px 0 var(--geel)}
+.niveau-4 .label-zeldzaam{background:#2a0f63;color:#ffe45c}
+.niveau-4 .open-kaart{position:relative}
+.niveau-4 .open-kaart::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("../img/sterren.svg") 0 0/100% 100% no-repeat;animation:fonkel 2.4s ease-in-out infinite alternate}
+.niveau-chip-4{--g:linear-gradient(115deg,#ffd84d,#ff9df0 45%,#c9a4ff)}
+@keyframes fonkel{from{opacity:.55}to{opacity:1}}
 @keyframes folie{to{background-position:0 0,100% 0}}
 .zeldzaam-regel{font-weight:800}
 
