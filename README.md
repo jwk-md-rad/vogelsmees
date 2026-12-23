@@ -9,7 +9,8 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap, zodat het direct op GitHub Page
 - `index.html` – voorpagina: levend landschap, vogel van de dag, nu te zien, vogeltegels
 - `soorten.html`, `meer-vogels.html`, `zeldzaam.html`, `seizoenen.html` – zoeken en ontdekken
 - `mijn-vogels.html`, `kaart.html` – wat jij gezien hebt, met plek en datum (bewaard in de browser)
-- `over-mij.html`, `fotos.html`
+- `over-mij.html` – elke geheime code heeft zijn eigen pagina; zonder code en zonder eigen pagina zie je die van Mees
+- `fotos.html`
 
 ## Gedeelde bestanden
 - `js/kaartjes.js` – het kaartje, de grote kaart, rangen en het feest bij een nieuwe soort
@@ -29,7 +30,7 @@ Vogels staan in `js/vogels.js`. Een vogel kan een `foto` krijgen (`{src, door, l
 ## Mijn geheime code
 Op Mijn vogels kan je een code maken (bv. `roze-uil-eet-122`) en die op een andere computer intypen.
 De lijst staat dan versleuteld (AES-GCM, sleutel uit de code via PBKDF2) in Firebase Firestore, project `vogelspotmees`.
-Plekken gaan afgerond op ongeveer 100 meter mee. Code: `js/code.js`, databaseregels: `firestore.rules`
+Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op slot mee. Code: `js/code.js`, databaseregels: `firestore.rules`
 (plak die in de Firebase-console bij Firestore > Regels).
 
 ## Vraag het de koolmees

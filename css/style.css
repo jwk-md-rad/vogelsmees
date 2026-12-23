@@ -449,6 +449,12 @@ footer a{color:#fff}
 .over-foto figcaption{font-weight:800;padding:10px 4px 0;font-size:17px}
 .over-mij h2{margin-top:0}
 @media(max-width:760px){.over-mij{grid-template-columns:minmax(0,1fr)}}
+.over-tekst{margin-top:0}
+.over-verhaal{white-space:pre-line;overflow-wrap:anywhere;font-size:18px}
+.over-wie{font-size:15px}
+.over-knoppen{margin-top:28px}
+.over-breed{grid-column:1/-1}
+.formulier textarea{font:inherit;font-weight:700;font-size:17px;padding:10px 14px;border:3px solid var(--inkt);border-radius:14px;background:#fff;color:var(--inkt);width:100%;resize:vertical}
 .fotolijst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .fotolijst li{display:flex;gap:12px;align-items:center;background:var(--kaart);border:3px solid var(--inkt);border-radius:18px;padding:9px 12px;overflow-wrap:anywhere;line-height:1.35}
 
