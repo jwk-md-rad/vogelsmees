@@ -33,7 +33,7 @@ const vraagbaak = (function () {
     'huismus': ['mus'], 'stadsduif': ['postduif', 'rotsduif'], 'winterkoning': ['winterkoninkje'], 'zwarte-kraai': ['kraai'], 'gaai': ['vlaamse gaai'], 'merel': ['zwarte lijster'],
     'putter': ['distelvink'], 'visdief': ['visdiefje'], 'europese-kanarie': ['kanarie'], 'halsbandparkiet': ['parkiet', 'papegaai'], 'meerkoet': ['koet'],
     'roodborst': ['roodborstje'], 'kleine-karekiet': ['karekiet'], 'cettis-zanger': ['cetti'], 'kokmeeuw': ['kapmeeuw'], 'knobbelzwaan': ['witte zwaan'],
-    'wilde-eend': ['woerd'], 'kraanvogel': ['kraan'], 'ooievaar': ['eiber'], 'lammergier': ['gier'], 'zwarte-roodstaart': ['roodstaart'], 'torenvalk': ['biddende valk'],
+    'wilde-eend': ['woerd'], 'kraanvogel': ['kraan'], 'ooievaar': ['eiber'], 'roze-pelikaan': ['pelikaan'], 'zwarte-roodstaart': ['roodstaart'], 'torenvalk': ['biddende valk'],
     'patrijs': ['patrijzen'], 'roek': ['roeken']
   };
   const NAMEN = [];
@@ -60,7 +60,7 @@ const vraagbaak = (function () {
     ['valk', 'valken', fam('Falconidae')], ['kiekendief', 'kiekendieven', eindigt('kiekendief')], ['lijster', 'lijsters', fam('Turdidae')], ['stern', 'sterns', v => eindigt('stern')(v) || v.id === 'visdief'],
     ['plevier', 'plevieren', eindigt('plevier')], ['strandloper', 'strandlopers', eindigt('strandloper')], ['ruiter', 'ruiters', eindigt('ruiter')], ['gors', 'gorzen', eindigt('gors')],
     ['pieper', 'piepers', eindigt('pieper')], ['kwikstaart', 'kwikstaarten', eindigt('kwikstaart')], ['snip', 'snippen', v => eindigt('snip')(v) || v.id === 'bokje'], ['wouw', 'wouwen', eindigt('wouw')],
-    ['leeuwerik', 'leeuweriken', eindigt('leeuwerik')], ['zaagbek', 'zaagbekken', eindigt('zaagbek')], ['klauwier', 'klauwieren', fam('Laniidae')], ['arend', 'arenden', eindigt('arend')],
+    ['leeuwerik', 'leeuweriken', eindigt('leeuwerik')], ['zaagbek', 'zaagbekken', eindigt('zaagbek')], ['klauwier', 'klauwieren', fam('Laniidae')], ['arend', 'arenden', eindigt('arend')], ['gier', 'gieren', eindigt('gier')],
     ['adelaar', 'adelaars', eindigt('arend')], ['havikachtige', 'havikachtigen', fam('Accipitridae')], ['kuikendief', 'kuikendieven', eindigt('kiekendief')],
     ['roofvogel', 'roofvogels', fam('Accipitridae', 'Falconidae', 'Pandionidae')], ['zangvogel', 'zangvogels', v => ['tuin', 'bos'].includes(v.groep) && !fam('Columbidae', 'Corvidae', 'Picidae', 'Psittaculidae', 'Cuculidae')(v)],
     ['watervogel', 'watervogels', v => v.groep === 'water'], ['weidevogel', 'weidevogels', v => ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp', 'kemphaan', 'veldleeuwerik', 'graspieper', 'gele-kwikstaart', 'watersnip', 'slobeend', 'zomertaling'].includes(v.id)],
@@ -216,6 +216,7 @@ const vraagbaak = (function () {
     },
     nest(v){
       const f = feit(v);
+      if (v.id === 'kuifkoekoek') return { t: 'De kuifkoekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in het nest van een ekster of een andere kraaiachtige.' };
       if (v.id === 'koekoek') return { t: 'De koekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in de nesten van andere vogels, één per nest. Die zorgen dan voor het koekoeksjong.' };
       if (!f.ei && !f.nest) return weetNiet(v, 'het nest');
       const uit = [];
@@ -326,7 +327,7 @@ const vraagbaak = (function () {
     if (/\b(grootste|grootst|langste|reuze)\b/.test(q)) return r(top('cm', -1), v => `${de(v)}: ongeveer ${Math.round(feit(v).cm)} centimeter lang.`);
     if (/\b(kleinste|kleinst|kortste|piepkleinste)\b/.test(q)) return r(top('cm', 1), v => `${de(v)}: maar ongeveer ${Math.round(feit(v).cm)} centimeter lang.`);
     if (/\b(oudste|oudst)\b/.test(q)) return r(top('oud', -1), v => `${de(v)}: de oudste werd ongeveer ${Math.round(feit(v).oud)} jaar.`);
-    if (/\b(zeldzaamste)\b/.test(q)){ const l = lijst.filter(v => v.niveau === 3); return l.length ? { t: `Super zeldzaam zijn ${opsomming(l.map(de))}.`, vogels: kiesUit(l, 6) } : null; }
+    if (/\b(zeldzaamste)\b/.test(q)){ const l = lijst.filter(v => v.niveau === 3); return l.length ? { t: `${l.length > 6 ? `Er zijn ${l.length} super zeldzame vogels in mijn boekje, zoals` : 'Super zeldzaam zijn'} ${opsomming(kiesUit(l, 6).map(de))}.`, vogels: kiesUit(l, 6) } : null; }
     return null;
   }
 

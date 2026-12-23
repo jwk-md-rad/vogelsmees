@@ -1,5 +1,5 @@
 // Vogelgeluiden van Wikimedia Commons (veel opnames komen van xeno-canto).
-// Zeearend en lammergier komen rechtstreeks van xeno-canto en staan in de map geluiden/.
+// De geluiden met src "geluiden/..." komen rechtstreeks van xeno-canto en staan in die map (de meeste ingekort, mono en soms wat harder gezet).
 // Wie elke opname maakte en de licentie staan op fotos.html ("Wie maakte de foto's?").
 const GELUIDEN = {
   "koolmees": {"src": "https://upload.wikimedia.org/wikipedia/commons/1/14/Parus_major_-_Great_Tit_XC172577.mp3", "door": "Sander Pieterse", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Parus_major_-_Great_Tit_XC172577.mp3"},
@@ -225,7 +225,27 @@ const GELUIDEN = {
   "pestvogel": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Bombycilla_garrulus_-_Bohemian_Waxwing_XC132884.ogg/Bombycilla_garrulus_-_Bohemian_Waxwing_XC132884.ogg.mp3", "door": "Bushman", "licentie": "CC BY-SA 3.0", "bron": "https://commons.wikimedia.org/wiki/File:Bombycilla_garrulus_-_Bohemian_Waxwing_XC132884.ogg"},
   "korhoen": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Black_Grouse_%28Tetrao_tetrix%29_%28W1CDR0001396_BD3%29.ogg/Black_Grouse_%28Tetrao_tetrix%29_%28W1CDR0001396_BD3%29.ogg.mp3", "door": "British Library", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Black_Grouse_(Tetrao_tetrix)_(W1CDR0001396_BD3).ogg"},
   "kwartelkoning": {"src": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Crex_crex_-_Corn_Crake_XC562718.mp3", "door": "Robert Petersen", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Crex_crex_-_Corn_Crake_XC562718.mp3"},
-  "roze-spreeuw": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Rosy_starling_call_recorded_in_February_2015_at_Arewadi%2C_Sangli.wav/Rosy_starling_call_recorded_in_February_2015_at_Arewadi%2C_Sangli.wav.mp3", "door": "Sharadapte", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Rosy_starling_call_recorded_in_February_2015_at_Arewadi%2C_Sangli.wav"}
+  "roze-spreeuw": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Rosy_starling_call_recorded_in_February_2015_at_Arewadi%2C_Sangli.wav/Rosy_starling_call_recorded_in_February_2015_at_Arewadi%2C_Sangli.wav.mp3", "door": "Sharadapte", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Rosy_starling_call_recorded_in_February_2015_at_Arewadi%2C_Sangli.wav"},
+  "sperweruil": {"src": "geluiden/sperweruil.mp3", "door": "Stein Ø. Nilsen (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/862737"},
+  "dwerguil": {"src": "geluiden/dwerguil.mp3", "door": "Lars Edenius (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/832752"},
+  "giervalk": {"src": "geluiden/giervalk.mp3", "door": "Lars Edenius (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1166841"},
+  "steenarend": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Golden_eagle.ogg/Golden_eagle.ogg.mp3", "door": "Bubulcus", "licentie": "CC BY 3.0", "bron": "https://commons.wikimedia.org/wiki/File:Golden_eagle.ogg"},
+  "vale-gier": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Buitre_leonado_%28Gyps_fulvus%29.wav/Buitre_leonado_%28Gyps_fulvus%29.wav.mp3", "door": "Thomas Signeau", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Buitre_leonado_(Gyps_fulvus).wav"},
+  "monniksgier": {"src": "geluiden/monniksgier.mp3", "door": "Thomas Signeau (xeno-canto)", "licentie": "CC BY-SA 4.0", "bron": "https://xeno-canto.org/917405"},
+  "grote-trap": {"src": "geluiden/grote-trap.mp3", "door": "Lars Lachmann (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/721834"},
+  "renvogel": {"src": "geluiden/renvogel.mp3", "door": "Stanislas Wroza (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/951296"},
+  "scharrelaar": {"src": "geluiden/scharrelaar.mp3", "door": "Frantz Barrault (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1009273"},
+  "kuifkoekoek": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Great_Spotted_Cuckoo_call_%28Clamator_glandarius%29.ogg/Great_Spotted_Cuckoo_call_%28Clamator_glandarius%29.ogg.mp3", "door": "João Tomás", "licentie": "CC BY 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Great_Spotted_Cuckoo_call_(Clamator_glandarius).ogg"},
+  "rotskruiper": {"src": "geluiden/rotskruiper.mp3", "door": "Magnus Hellström (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/734832"},
+  "notenkraker": {"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Nucifraga_caryocatactes_-_Spotted_Nutcracker_XC441534.mp3", "door": "Alexander Kürthy", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Nucifraga_caryocatactes_-_Spotted_Nutcracker_XC441534.mp3"},
+  "haakbek": {"src": "geluiden/haakbek.mp3", "door": "Stanislas Wroza (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1014517"},
+  "roodkeelnachtegaal": {"src": "geluiden/roodkeelnachtegaal.mp3", "door": "Tim Dinh / Annambirding (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1195634"},
+  "blauwstaart": {"src": "geluiden/blauwstaart.mp3", "door": "János Schadl (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1198811"},
+  "rode-rotslijster": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Roquero_rojo_%28Monticola_saxatilis%29.wav/Roquero_rojo_%28Monticola_saxatilis%29.wav.mp3", "door": "Thomas Signeau", "licentie": "CC BY-SA 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Roquero_rojo_(Monticola_saxatilis).wav"},
+  "ross-meeuw": {"src": "geluiden/ross-meeuw.mp3", "door": "Sunny (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/396687"},
+  "ivoormeeuw": {"src": "geluiden/ivoormeeuw.mp3", "door": "Claire Mazard (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/284132"},
+  "koningseider": {"src": "geluiden/koningseider.mp3", "door": "Stein Ø. Nilsen (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/696420"},
+  "roze-pelikaan": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg.mp3", "door": "Marco Dragonetti", "licentie": "CC BY 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Great_White_Pelican_(Pelecanus_onocrotalus)_sounds.ogg"}
 };
 
 // Ronde luisterknop op de foto. Eén geluid tegelijk; na 30 seconden stopt hij vanzelf.

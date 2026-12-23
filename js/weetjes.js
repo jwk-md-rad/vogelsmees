@@ -261,6 +261,27 @@ const GEKKE_WEETJES = {
   'orpheusspotvogel': 'Hij is genoemd naar Orpheus, een zanger uit de Griekse verhalen. Die zong zo mooi dat zelfs de dieren en de bomen bleven luisteren!',
   'bladkoning': 'De bladkoning broedt in Siberië en hoort in Azië te overwinteren. Toch vliegen er elk najaar een paar de verkeerde kant op, helemaal naar Nederland. Hij weegt maar 6 gram!',
   'velduil': 'De velduil leeft op alle werelddelen, behalve Antarctica en Australië. In een jaar met veel muizen legt hij wel 12 eieren.',
+  // Super zeldzaam (dwaalgasten)
+  'sperweruil': 'De sperweruil jaagt ook gewoon overdag. En hij is heel dapper: als zijn jongen in gevaar zijn, valt hij zelfs een eland aan!',
+  'dwerguil': 'Een dwerguil legt een wintervoorraad aan. Hij stopt dode muisjes in een boomholte of nestkast, een soort vriezer vol eten.',
+  'giervalk': 'In het wapen van IJsland staat een witte valk. Dat is een giervalk! Meer dan duizend jaar geleden kregen machtige heersers in Bagdad giervalken als duur cadeau.',
+  'steenarend': 'Een verliefde steenarend speelt vangballetje met zichzelf. Hij laat hoog in de lucht een steentje vallen, duikt erachteraan en vangt het weer op.',
+  'vale-gier': 'De kale kop van de vale gier is een soort airco. Met zijn blote huid kan hij warmte kwijtraken als het heet is.',
+  'monniksgier': 'De monniksgier is een van de grootste roofvogels van de wereld. Hij ruimt dode dieren op. Zo kunnen ziektes zich minder goed verspreiden.',
+  'grote-trap': 'De grote trap is een van de zwaarste vogels die kunnen vliegen. Een groot mannetje kan 18 kilo wegen! Het vrouwtje is veel lichter: hij weegt meer dan twee keer zoveel als zij.',
+  'renvogel': 'Zijn Latijnse naam is Cursorius cursor. Cursor betekent "renner". Datzelfde woord gebruiken we voor het pijltje dat over je computerscherm rent!',
+  'scharrelaar': 'Is een jonge scharrelaar bang? Dan spuugt hij stinkend oranje spuug over zichzelf heen. Bah, denkt de vijand, die lust ik niet!',
+  'kuifkoekoek': 'De kuifkoekoek legt zijn eieren stiekem in het nest van een ekster. Komt er een vijand? Dan maakt het koekoeksjong een vieze stank. Dat helpt ook de jonge eksters!',
+  'rotskruiper': 'In de Himalaya, het hoogste gebergte van de wereld, broeden rotskruipers soms op 5000 meter hoogte. Dat is hoger dan alle bergen van de Alpen!',
+  'notenkraker': 'De notenkraker is een boswachter zonder dat hij het weet. Hij verstopt zaden voor de winter. Van de zaden die hij niet opeet, groeien nieuwe bomen. Zo kwamen er in de Alpen hele stukken bos terug.',
+  'haakbek': 'In de broedtijd krijgen haakbekken een soort boodschappentas in hun keel. Daarin bewaren ze zaden voor hun jongen.',
+  'roodkeelnachtegaal': 'Eigenlijk vliegt een roodkeelnachtegaal in de herfst naar warme landen zoals Thailand en India. Die ene in Noord-Holland was dus duizenden kilometers de verkeerde kant op gevlogen!',
+  'blauwstaart': 'De blauwstaart broedt van Zweden tot in Japan. Voor de winter vliegt hij naar het zuidoosten van Azië. Jonge vogels vliegen soms per ongeluk de verkeerde kant op, en dan komen ze bij ons uit.',
+  'rode-rotslijster': 'Een rotslijster heet lijster, maar hoort bij de vliegenvangers, net als de roodborst! In de winter zit hij in Afrika. Hij eet insecten en bessen, en soms zelfs een hagedisje.',
+  'ross-meeuw': 'Ross\' meeuw is genoemd naar de poolreiziger James Clark Ross. Lang wist niemand waar deze meeuw broedde. Pas in 1905 werden zijn broedplekken ontdekt, in het noorden van Siberië.',
+  'ivoormeeuw': 'De ivoormeeuw loopt ijsberen achterna. Hij eet de restjes op van hun prooi. En dat is niet alles: hij eet ook ijsberenpoep!',
+  'koningseider': 'Het vrouwtje van de koningseider wordt in het Engels soms "queen eider" genoemd: de koninginne-eider. Zij is bruin en doet haar nest vol met haar eigen zachte veertjes.',
+  'roze-pelikaan': 'Pelikanen vissen samen. Ze zwemmen in de vorm van een hoefijzer en steken tegelijk hun snavel in het water. Zo kunnen de vissen niet weg! Eén pelikaan eet ongeveer een kilo vis per dag.'
 };
 
 function weetjeKnop(v){
