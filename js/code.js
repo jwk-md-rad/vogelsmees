@@ -21,6 +21,25 @@ const mijnCode = () => localStorage.getItem(CODE_OPSLAG) || '';
 const leesWeg = () => { try { return JSON.parse(localStorage.getItem(WEG_OPSLAG)) || []; } catch { return []; } };
 function onthoudWeg(id){ const weg = leesWeg(); if (!weg.includes(id)){ weg.push(id); localStorage.setItem(WEG_OPSLAG, JSON.stringify(weg.slice(-2000))); } }
 
+// ---- Over mij: elke code heeft zijn eigen pagina ----
+// Per code staat hier een pagina (zonder code onder ''), zodat je nooit die van een ander ziet.
+// Gaat op slot mee met de lijst. Een pagina is { tijd, naam, leeftijd, vogel, tekst }, { tijd, mees: true } of { tijd, leeg: true }.
+const MIJ_OPSLAG = 'vogelspot-over-mij';
+function leesMijAlles(){ try { return JSON.parse(localStorage.getItem(MIJ_OPSLAG)) || {}; } catch { return {}; } }
+function schrijfMijAlles(alles){ try { localStorage.setItem(MIJ_OPSLAG, JSON.stringify(alles)); } catch {} }
+function netteMij(p){
+  if (!p || typeof p !== 'object' || !isFinite(Number(p.tijd))) return null;
+  const tijd = Number(p.tijd);
+  if (p.leeg) return { tijd, leeg: true };
+  if (p.mees) return { tijd, mees: true };
+  const tekst = (t, n) => String(t ?? '').trim().slice(0, n), leeftijd = Math.floor(Number(p.leeftijd));
+  return { tijd, naam: tekst(p.naam, 30), leeftijd: leeftijd > 0 && leeftijd < 121 ? leeftijd : null,
+           vogel: /^[a-z-]{2,40}$/.test(p.vogel) ? p.vogel : '', tekst: tekst(p.tekst, 300) };
+}
+const leesMij = (code = mijnCode()) => netteMij(leesMijAlles()[code]);
+function bewaarMij(p, code = mijnCode()){ const alles = leesMijAlles(); alles[code] = netteMij(p); schrijfMijAlles(alles); }
+function vergeetMij(code){ const alles = leesMijAlles(); delete alles[code]; schrijfMijAlles(alles); }
+
 // ---- Code maken en netjes maken ----
 const CODE_WOORDEN = [
   'rode blauwe gele groene paarse roze oranje zwarte witte grijze bruine gouden zilveren bonte vrolijke snelle'.split(' '),
@@ -120,8 +139,13 @@ function bijwerken(code = mijnCode()){
     const nieuw = samen(hier, uitOnline(online?.w), weg);
     const erbij = nieuw.length - hier.filter(w => !weg.has(w.id)).length;
     if (!zelfde(nieuw, hier)){ vogelsOpslaan(nieuw); document.dispatchEvent(new Event('vogels-veranderd')); }
+    // Over mij: de nieuwste van de twee telt.
+    const mijOnline = netteMij(online?.mij);
+    let mij = leesMij(code);
+    if (mijOnline && (!mij || mijOnline.tijd > mij.tijd)){ mij = mijOnline; bewaarMij(mij, code); }
     const data = { v: 1, w: voorOnline(nieuw), weg: [...weg].slice(-2000) };
-    if (!online || !zelfde(data.w, online.w) || !zelfde(data.weg, online.weg || [])) await stuurOp(code, data);
+    if (mij) data.mij = mij;
+    if (!online || !zelfde(mij, mijOnline) || !zelfde(data.w, online.w) || !zelfde(data.weg, online.weg || [])) await stuurOp(code, data);
     localStorage.setItem(TIJD_OPSLAG, new Date().toISOString());
     return { erbij, totaal: nieuw.length, nieuweCode: !online };
   });
@@ -158,7 +182,7 @@ function codeBlok(el){
     el.innerHTML = code ? `
       <h2>Mijn geheime code</h2>
       <p class="code-groot" aria-label="Je code">${esc(code)}</p>
-      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels.
+      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels en je eigen <a href="over-mij.html">Over mij</a>.
          Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
       <div class="knoppen"><button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
         <button class="knop klein blauw" type="button" id="code-uit">Code van deze computer halen</button></div>
@@ -196,6 +220,8 @@ function codeBlok(el){
     if (code){
       el.querySelector('#code-nu').addEventListener('click', () => { m('Even bijwerken…'); bijwerken().then(r => m(klaarTekst(r)), fout); });
       el.querySelector('#code-uit').addEventListener('click', () => {
+        // Over mij hoort bij de code: nog één keer opsturen en dan van deze computer halen.
+        bijwerken(code).then(() => { if (mijnCode() !== code) vergeetMij(code); }, () => {});
         localStorage.removeItem(CODE_OPSLAG); localStorage.removeItem(TIJD_OPSLAG);
         teken('De code is van deze computer gehaald. Je vogels staan er nog wel, en online ook.');
       });
@@ -227,7 +253,11 @@ function codeBlok(el){
       if (nieuw && online && zelf){ m('Die code is al bezet. Verzin een andere!'); return; }
       if (nieuw && online){ start(nieuweCode(), true); return; } // heel toevallig al bezet: andere code
       localStorage.setItem(CODE_OPSLAG, code);
+      // Een nieuwe code krijgt de Over mij-pagina die je zonder code al had. Een code die al bestaat houdt zijn eigen pagina.
+      const mij = nieuw && leesMij('');
+      if (mij) bewaarMij(mij, code);
       return bijwerken(code).then(r => {
+        if (mij) vergeetMij('');
         teken(nieuw ? 'Je code is klaar! Schrijf hem nu meteen op.' : 'Gelukt! ' + (r.erbij > 0 ? erbijTekst(r.erbij) : 'Je lijst was al compleet.'));
       });
     }).catch(e => { localStorage.removeItem(CODE_OPSLAG); teken(); fout(e); });

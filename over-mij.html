@@ -11,61 +11,169 @@
 <link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
 <header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
 <div class="opzet">
   <nav class="menu" aria-label="Menu">
-    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
-    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
-    <a href="vraag.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#vraag"/></svg><span class="lang">Vraag het!</span><span class="kort-label" aria-hidden="true">Vraag het</span></a>
-    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
-    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
-    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
-    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
-    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
-    <a href="over-mij.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
-    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=21#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="vraag.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#vraag"/></svg><span class="lang">Vraag het!</span><span class="kort-label" aria-hidden="true">Vraag het</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=22#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
   </nav>
   <main>
     <section class="welkom">
       <div>
         <h1>Over mij</h1>
-        <p>Hoi! Ik ben Mees en ik hou ontzettend van vogels. Ik ben 10 jaar.</p>
-        <p>Mijn lievelingsvogel is een… <b>Koolmees!</b></p>
+        <div id="hallo"></div>
       </div>
-      <div class="mees" data-vogel="koolmees"><div class="wolkje">Ik ben zijn lievelingsvogel!</div></div>
+      <div class="mees" data-vogel="koolmees"><div class="wolkje" id="wolkje">Hoi!</div></div>
     </section>
 
-    <div class="over-mij">
-      <figure class="sticker over-foto">
-        <img src="img/mees.jpg" alt="Mees kijkt door een telescoop op een statief" width="675" height="900">
-        <figcaption>Ik kijk door een telescoop. Zo zie je vogels heel ver weg!</figcaption>
-      </figure>
-
-      <div>
-        <h2>Mijn lievelingsvogel</h2>
-        <div id="lievelingsvogel"></div>
-      </div>
-    </div>
+    <div id="pagina"></div>
+    <p class="bewaar-melding" id="melding" role="status"></p>
   </main>
 </div>
 <footer><span>Vogelspot</span><span><a href="mijn-vogels.html">Mijn vogels</a> · <a href="over-mij.html">Over mij</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
-<script src="js/vogels.js?v=21"></script>
-<script src="js/soorten.js?v=21"></script>
-<script src="js/meer.js?v=21"></script>
-<script src="js/zeldzaam.js?v=21"></script>
-<script src="js/families.js?v=21"></script>
-<script src="js/geluiden.js?v=21"></script>
-<script src="js/weetjes.js?v=21"></script>
-<script src="js/kaartjes.js?v=21"></script>
-<script src="js/decor.js?v=21"></script>
+<script src="js/vogels.js?v=22"></script>
+<script src="js/soorten.js?v=22"></script>
+<script src="js/meer.js?v=22"></script>
+<script src="js/zeldzaam.js?v=22"></script>
+<script src="js/families.js?v=22"></script>
+<script src="js/geluiden.js?v=22"></script>
+<script src="js/weetjes.js?v=22"></script>
+<script src="js/kaartjes.js?v=22"></script>
+<script src="js/decor.js?v=22"></script>
+<script src="js/bewaren.js?v=22"></script>
+<script src="js/code.js?v=22"></script>
 <script>
+// Elke geheime code heeft zijn eigen Over mij (opslag en versturen: js/code.js).
+// Zonder code en zonder eigen pagina zie je die van Mees, de maker van de site.
 (function () {
-  const v = VOGELS.find(x => x.id === 'koolmees');
-  document.getElementById('lievelingsvogel').innerHTML =
-    `<article class="sticker groep-tuin"><span class="stempel">FAVORIET</span><button type="button" class="open-kaart" data-open="koolmees" aria-label="Bekijk de grote kaart van de koolmees">${plaatje(v)}</button><div class="sticker-tekst"><h3>${v.naam}</h3><p>${esc(v.weetje)}</p><p class="waar">${esc(v.waar)}</p>${metGeluid(v, `<a class="knop" href="mijn-vogels.html?vogel=koolmees">Ik zag een koolmees!</a>`)}</div></article>`;
+  const $ = id => document.getElementById(id);
+  const vogelVan = id => ALLE_VOGELS.find(v => v.id === id);
+  const melding = t => { $('melding').textContent = t; };
+
+  function favoriet(v){
+    const n = v.naam.toLowerCase();
+    return `<div><h2>Mijn lievelingsvogel</h2>
+      <article class="sticker groep-${v.groep || 'tuin'}"><span class="stempel">FAVORIET</span><button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(n)}">${plaatje(v)}</button><div class="sticker-tekst"><h3>${esc(v.naam)}</h3><p>${esc(v.weetje || '')}</p><p class="waar">${esc(v.waar || '')}</p>${metGeluid(v, `<a class="knop" href="mijn-vogels.html?vogel=${v.id}">Ik zag deze vogel!</a>`)}</div></article></div>`;
+  }
+
+  function toonMees(eigen){
+    $('hallo').innerHTML = `<p>Hoi! Ik ben Mees en ik hou ontzettend van vogels. Ik ben 10 jaar.</p>
+      <p>Mijn lievelingsvogel is een… <b>Koolmees!</b></p>`;
+    $('wolkje').textContent = 'Ik ben zijn lievelingsvogel!';
+    $('pagina').innerHTML = `<div class="over-mij">
+        <figure class="sticker over-foto">
+          <img src="img/mees.jpg" alt="Mees kijkt door een telescoop op een statief" width="675" height="900">
+          <figcaption>Ik kijk door een telescoop. Zo zie je vogels heel ver weg!</figcaption>
+        </figure>
+        ${favoriet(vogelVan('koolmees'))}
+      </div>` + (eigen ? `<div class="knoppen over-knoppen"><button class="weg" type="button" id="wis">Dit is niet mijn pagina</button></div>`
+      : `<div class="blok"><h2>Wil jij ook zo'n pagina?</h2>
+        <p>Mees heeft deze site gemaakt. Maak hier je eigen Over mij. Heb je al een geheime code? Typ die dan eerst in bij <a href="mijn-vogels.html#code-in">Mijn vogels</a>.</p>
+        <div class="knoppen"><button class="knop" type="button" id="maak">Maak mijn pagina</button></div></div>`);
+    if (eigen) wisKnop();
+    else $('maak').addEventListener('click', () => formulier(null));
+  }
+
+  function toonEigen(p){
+    const v = vogelVan(p.vogel);
+    $('hallo').innerHTML = `<p>Hoi! Ik ben <b>${esc(p.naam)}</b>.${p.leeftijd ? ` Ik ben ${p.leeftijd} jaar.` : ''}</p>
+      ${v ? `<p>Mijn lievelingsvogel is een… <b>${esc(v.naam)}!</b></p>` : ''}`;
+    $('wolkje').textContent = p.vogel === 'koolmees' ? 'Ik ben de lievelingsvogel!' : `Hoi ${p.naam}!`;
+    const n = gezieneSoorten().size;
+    $('pagina').innerHTML = `<div class="over-mij">
+        <div class="blok over-tekst"><h2>Dit ben ik</h2>
+          ${p.tekst ? `<p class="over-verhaal">${esc(p.tekst)}</p>` : ''}
+          <p>Ik heb al <b>${n} ${n === 1 ? 'soort' : 'soorten'}</b> gezien. Ik ben <b>${rang(n).naam}</b>!</p>
+          <p class="over-wie">${mijnCode() ? 'Deze pagina hoort bij jouw geheime code. Alleen wie de code heeft, kan hem zien.'
+            : 'Deze pagina staat alleen op dit apparaat. Met een <a href="mijn-vogels.html#code-blok">geheime code</a> zie je hem op elke computer.'}</p>
+          <div class="knoppen"><button class="knop blauw" type="button" id="wijzig">Veranderen</button><button class="weg" type="button" id="wis">Pagina wissen</button></div>
+        </div>
+        ${v ? favoriet(v) : ''}
+      </div>`;
+    $('wijzig').addEventListener('click', () => formulier(p));
+    wisKnop();
+  }
+
+  // Twee keer tikken, net als bij Mijn vogels.
+  function wisKnop(){
+    const knop = $('wis'), tekst = knop.textContent;
+    knop.addEventListener('click', () => {
+      if (knop.classList.contains('zeker')){ bewaar({ tijd: Date.now(), leeg: true }, 'De pagina is weer leeg.'); return; }
+      knop.classList.add('zeker'); knop.textContent = 'Echt weg?';
+      setTimeout(() => { knop.classList.remove('zeker'); knop.textContent = tekst; }, 3500);
+    });
+  }
+
+  function formulier(p){
+    const opties = l => l.slice().sort((a, b) => a.naam.localeCompare(b.naam, 'nl')).map(v => `<option value="${v.id}">${esc(v.naam)}</option>`).join('');
+    melding('');
+    $('hallo').innerHTML = '<p>Wie ben jij? Maak hier je eigen pagina!</p>';
+    $('wolkje').textContent = 'Wie ben jij?';
+    $('pagina').innerHTML = `<div class="blok"><h2>Mijn eigen pagina</h2>
+      <form class="formulier" id="mij-form">
+        <label>Hoe heet je?<input id="mij-naam" maxlength="30" placeholder="Alleen je voornaam" autocomplete="off" required></label>
+        <label>Hoe oud ben je?<input id="mij-leeftijd" type="number" min="1" max="120" inputmode="numeric" placeholder="Hoeft niet"></label>
+        <label>Wat is je lievelingsvogel?<select id="mij-vogel"><option value="">Weet ik nog niet</option><optgroup label="Top 100">${opties(VOGELS)}</optgroup><optgroup label="Meer vogels">${opties(MEER)}</optgroup><optgroup label="Zeldzame vogels">${opties(ZELDZAAM)}</optgroup></select></label>
+        <label class="over-breed">Vertel iets over jezelf<textarea id="mij-tekst" rows="4" maxlength="300" placeholder="Bijvoorbeeld: waar kijk je het liefst naar vogels? Zet er geen adres of achternaam in."></textarea></label>
+        <div class="knoppen over-breed"><button class="knop groot" type="submit">Opslaan</button>${p ? '<button class="knop klein blauw" type="button" id="mij-terug">Terug</button>' : ''}</div>
+      </form></div>
+      ${!p && mijnCode() ? `<div class="blok"><h2>Ben jij Mees?</h2><p>Dan kan je je oude pagina met de telescoop weer bij jouw code zetten.</p>
+        <div class="knoppen"><button class="knop klein blauw" type="button" id="ik-ben-mees">Ja, ik ben Mees</button></div></div>` : ''}`;
+    if (p){
+      $('mij-naam').value = p.naam; $('mij-leeftijd').value = p.leeftijd || ''; $('mij-vogel').value = p.vogel; $('mij-tekst').value = p.tekst;
+      $('mij-terug').addEventListener('click', teken);
+    }
+    if ($('ik-ben-mees')) $('ik-ben-mees').addEventListener('click', () => bewaar({ tijd: Date.now(), mees: true }, 'Hoi Mees! Je pagina staat er weer.'));
+    $('mij-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const naam = $('mij-naam').value.trim();
+      if (!naam){ $('mij-naam').value = ''; $('mij-naam').reportValidity(); return; }
+      bewaar({ tijd: Date.now(), naam, leeftijd: $('mij-leeftijd').value, vogel: $('mij-vogel').value, tekst: $('mij-tekst').value }, 'Opgeslagen!');
+    });
+  }
+
+  function bewaar(p, tekst){
+    bewaarMij(p);
+    if (leesMij()?.tijd !== p.tijd){ melding('Oei, bewaren lukt niet in dit venster. Zit je in een privévenster?'); return; }
+    teken(); melding(tekst); scrollTo({ top: 0, behavior: 'smooth' });
+    if (mijnCode()) bijwerken().catch(() => melding('Op dit apparaat staat het goed, maar online opslaan lukte nog niet. Dat proberen we later vanzelf nog eens.'));
+  }
+
+  function teken(){
+    const p = leesMij();
+    if (p && p.mees) toonMees(true);
+    else if (p && !p.leeg) toonEigen(p);
+    else if (mijnCode()) formulier(null);
+    else toonMees(false);
+  }
+
+  // Met een code: eerst kijken of er online een (nieuwere) pagina staat.
+  function begin(){
+    const had = JSON.stringify(leesMij());
+    if (had !== 'null' || !mijnCode()) teken();
+    else { $('hallo').innerHTML = '<p>Even je pagina ophalen…</p>'; $('pagina').innerHTML = ''; }
+    if (!mijnCode()) return;
+    (bezig || bijwerken()).then(() => {
+      if (had === 'null' || (JSON.stringify(leesMij()) !== had && !$('mij-form'))) teken();
+    }, () => {
+      if (had !== 'null') return;
+      $('hallo').innerHTML = '<p>Oei, je pagina ophalen lukte niet. Is er internet?</p>';
+      $('pagina').innerHTML = '<div class="knoppen over-knoppen"><button class="knop" type="button" id="opnieuw">Probeer opnieuw</button></div>';
+      $('opnieuw').addEventListener('click', begin);
+    });
+  }
+  begin();
 })();
 </script>
 </body>
