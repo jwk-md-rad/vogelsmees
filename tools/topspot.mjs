@@ -1,54 +1,81 @@
-// Maakt topspot.json: op welke vogelplekken in Nederland zijn de afgelopen 48 uur de meeste soorten gemeld?
-// Bron: eBird (api.ebird.org). Gebruik: EBIRD_KEY=... node tools/topspot.mjs uitvoer.json
-// Alleen openbare vogelplekken (hotspots). Plekken die iemand zelf invoerde (vaak een huis of tuin) en namen van vogelaars gaan er nooit in.
-import { writeFile } from 'node:fs/promises';
+// Maakt topspot/1.json t/m 12.json: op welke plekken zijn in die maand de meeste vogelsoorten gemeld, in de jaren hieronder?
+// Bron: Observation.org (waarneming.nl) via GBIF, https://doi.org/10.15468/5nilie, CC BY-NC 4.0. Geen sleutel nodig.
+// Gebruik: node tools/topspot.mjs           (alle maanden, duurt ongeveer een kwartier)
+//          node tools/topspot.mjs 12 1      (alleen deze maanden)
+// Eén keer per jaar opnieuw draaien, met nieuwe JAREN, is genoeg.
+import { mkdir, writeFile } from 'node:fs/promises';
 
-const PROVINCIES = ['NL-DR', 'NL-FL', 'NL-FR', 'NL-GE', 'NL-GR', 'NL-LI', 'NL-NB', 'NL-NH', 'NL-OV', 'NL-UT', 'NL-ZE', 'NL-ZH'];
-const UREN = 48, MAX_PLEKKEN = 60;
-const BASIS = process.env.EBIRD_BASIS || 'https://api.ebird.org/v2';
-const sleutel = process.env.EBIRD_KEY, uitvoer = process.argv[2];
-if (!sleutel || !uitvoer) { console.error('Nodig: EBIRD_KEY en een bestandsnaam.'); process.exit(1); }
+const JAREN = [2021, 2025], KANDIDATEN = 450, TEGELIJK = 5;
+const MIN_MELDINGEN = 3;   // een soort telt mee vanaf 3 meldingen, zodat één vergissing of toevalstreffer niet telt
+const MIN_KM = 3;          // van plekken vlak bij elkaar blijft alleen de beste over
+const NIET = ['Amsterdam - Airport Schiphol']; // daar kun je niet gaan vogelen
+const API = 'https://api.gbif.org/v1';
+const BASIS = `datasetKey=8a863029-f435-446a-821e-275f4f641165&country=NL&classKey=212&year=${JAREN.join(',')}&limit=0`;
 
-async function haal(pad){
+async function haal(url){
   for (let poging = 1; ; poging++) {
-    const r = await fetch(BASIS + pad, { headers: { 'X-eBirdApiToken': sleutel } });
-    if (r.ok) return r.json();
-    if (poging === 3 || (r.status < 500 && r.status !== 429)) throw new Error(`eBird gaf ${r.status} op ${pad}`);
-    await new Promise(k => setTimeout(k, 2000 * poging));
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(60000) });
+      if (r.ok) return await r.json();
+      if (r.status < 500 && r.status !== 429) throw Object.assign(new Error(`${r.status} op ${url}`), { stop: true });
+    } catch (e) { if (e.stop || poging >= 6) throw e; }
+    if (poging >= 6) throw new Error('GBIF antwoordt niet: ' + url);
+    await new Promise(k => setTimeout(k, 1500 * poging * poging));
   }
 }
+async function samen(lijst, doe){
+  const uit = []; let i = 0;
+  await Promise.all(Array.from({ length: TEGELIJK }, async () => { while (i < lijst.length) { const n = i++; uit[n] = await doe(lijst[n]); } }));
+  return uit;
+}
+const tellingen = (d, veld) => (d.facets.find(f => f.field === veld)?.counts || []).map(c => [c.name, c.count]);
 
-// eBird geeft tijden in Nederlandse kloktijd, zonder tijdzone: '2026-12-25 09:30', of alleen een datum.
-const klok = d => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam', dateStyle: 'short', timeStyle: 'short' }).format(d);
-const nu = new Date(), grens = klok(new Date(nu - UREN * 36e5));
-// Zonder tijd weten we alleen de dag; dan telt de melding mee als die dag nog deels binnen de 48 uur valt.
-const opTijd = obsDt => obsDt.length > 10 ? obsDt >= grens : obsDt >= grens.slice(0, 10);
+const km = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lng - b.lng) * 111.2 * Math.cos(a.lat * Math.PI / 180));
 
-// 1. Alle lijstjes van vandaag, gisteren en eergisteren, per provincie. Zo vinden we de plekken met veel soorten.
-const dagen = [...new Set([0, 24, 48].map(u => klok(new Date(nu - u * 36e5)).slice(0, 10)))];
-const plekken = new Map();
-for (const p of PROVINCIES) for (const dag of dagen) {
-  const [j, m, d] = dag.split('-').map(Number);
-  for (const l of await haal(`/product/lists/${p}/${j}/${m}/${d}?maxResults=200`)) {
-    if (!l.loc?.isHotspot) continue;
-    const id = l.loc.locId, plek = plekken.get(id) || { id, naam: l.loc.name, lat: l.loc.latitude, lng: l.loc.longitude, provincie: p, meeste: 0 };
-    plek.meeste = Math.max(plek.meeste, l.numSpecies || 0);
-    plekken.set(id, plek);
-  }
+// De coördinaten zijn bij GBIF afgerond naar de linkeronderhoek van een vak van 0,05 graad. We nemen het midden van de vakken.
+function midden(rijen){
+  const totaal = rijen.reduce((s, [, n]) => s + n, 0), waarden = rijen.map(([w]) => +w);
+  return { waar: rijen.reduce((s, [w, n]) => s + (+w + .025) * n, 0) / totaal, breed: Math.max(...waarden) - Math.min(...waarden) };
 }
 
-// 2. Voor de beste kandidaten: welke verschillende soorten zijn er echt gemeld?
-const uit = [];
-for (const plek of [...plekken.values()].sort((a, b) => b.meeste - a.meeste).slice(0, MAX_PLEKKEN)) {
-  const soorten = new Map();
-  for (const w of await haal(`/data/obs/${plek.id}/recent?back=3&cat=species&sppLocale=nl`)) {
-    if (opTijd(w.obsDt)) soorten.set(w.speciesCode, { naam: w.comName, latijn: w.sciName, wanneer: w.obsDt });
-  }
-  if (!soorten.size) continue;
-  const { meeste, ...rest } = plek;
-  uit.push({ ...rest, soorten: [...soorten.values()].sort((a, b) => a.naam.localeCompare(b.naam, 'nl')) });
+const namen = new Map();
+async function soortNaam(key){
+  if (!namen.has(key)) namen.set(key, (async () => {
+    const [s, v] = await Promise.all([haal(`${API}/species/${key}`), haal(`${API}/species/${key}/vernacularNames?limit=200`)]);
+    const nl = v.results.filter(x => x.language === 'nld').map(x => x.vernacularName);
+    return { latijn: s.canonicalName || s.scientificName || '', naam: nl[0] || s.canonicalName || s.scientificName };
+  })());
+  return namen.get(key);
 }
-if (!uit.length) throw new Error('Geen enkele plek gevonden; het oude bestand blijft staan.');
-uit.sort((a, b) => b.soorten.length - a.soorten.length);
-await writeFile(uitvoer, JSON.stringify({ gemaakt: nu.toISOString(), uren: UREN, bron: 'eBird', plekken: uit }));
-console.log(`${uit.length} plekken; beste: ${uit[0].naam} met ${uit[0].soorten.length} soorten`);
+
+await mkdir('topspot', { recursive: true });
+const maanden = process.argv.length > 2 ? process.argv.slice(2).map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+for (const maand of maanden) {
+  const m = `${API}/occurrence/search?${BASIS}&month=${maand}`;
+  // Grote gebieden zijn opgeknipt ('Brouwersdam - Noordzeezijde - Spuisluis e.o.'). Die stukken tellen we samen op de eerste twee delen.
+  const groepen = new Map();
+  for (const [naam, n] of tellingen(await haal(`${m}&facet=locality&facetLimit=6000`), 'LOCALITY')) {
+    const kort = naam.split(' - ').slice(0, 2).join(' - ');
+    if (NIET.includes(kort)) continue;
+    const g = groepen.get(kort) || { naam: kort, n: 0, delen: [] };
+    g.n += n; if (g.delen.length < 40) g.delen.push(naam);
+    groepen.set(kort, g);
+  }
+  const kandidaten = [...groepen.values()].sort((a, b) => b.n - a.n).slice(0, KANDIDATEN);
+  const plekken = (await samen(kandidaten, async ({ naam, delen }) => {
+    const d = await haal(`${m}&${delen.map(x => 'locality=' + encodeURIComponent(x)).join('&')}&facet=speciesKey&facet=decimalLatitude&facet=decimalLongitude&facetLimit=600`);
+    const lat = tellingen(d, 'DECIMAL_LATITUDE'), lng = tellingen(d, 'DECIMAL_LONGITUDE');
+    if (!lat.length || !lng.length) return null;
+    const b = midden(lat), l = midden(lng);
+    if (b.breed > .11 || l.breed > .16) return null; // een hele gemeente is geen plek
+    return { naam, lat: +b.waar.toFixed(3), lng: +l.waar.toFixed(3), soorten: tellingen(d, 'SPECIES_KEY').filter(x => x[1] >= MIN_MELDINGEN).map(x => x[0]) };
+  })).filter(Boolean).sort((a, b) => b.soorten.length - a.soorten.length);
+
+  const over = [];
+  for (const p of plekken) if (!over.some(q => km(p, q) < MIN_KM)) over.push(p);
+
+  const keys = [...new Set(over.flatMap(p => p.soorten))], nr = new Map(keys.map((k, i) => [k, i]));
+  const soorten = (await samen(keys, soortNaam)).map(s => [s.naam, s.latijn]);
+  await writeFile(`topspot/${maand}.json`, JSON.stringify({ maand, jaren: JAREN, soorten, plekken: over.map(p => ({ ...p, soorten: p.soorten.map(k => nr.get(k)) })) }));
+  console.log(maand, over.length, 'plekken;', over.slice(0, 6).map(p => `${p.naam} (${p.soorten.length})`).join(', '));
+}
