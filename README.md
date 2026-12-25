@@ -11,6 +11,7 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap, zodat het direct op GitHub Page
 - `mijn-vogels.html`, `kaart.html` – wat jij gezien hebt, met plek en datum (bewaard in de browser)
 - `over-mij.html` – elke geheime code heeft zijn eigen pagina; zonder code en zonder eigen pagina zie je die van Mees
 - `eigen-vogel.html` – je eigen vogel aankleden met spullen die je verdient door vogels te zien
+- `app.html` – uitleg: Vogelspot als app op het beginscherm (iPhone/iPad)
 - `fotos.html`
 
 ## Gedeelde bestanden
@@ -33,6 +34,10 @@ Op Mijn vogels kan je een code maken (bv. `roze-uil-eet-122`) en die op een ande
 De lijst staat dan versleuteld (AES-GCM, sleutel uit de code via PBKDF2) in Firebase Firestore, project `vogelspotmees`.
 Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op slot mee. Code: `js/code.js`, databaseregels: `firestore.rules`
 (plak die in de Firebase-console bij Firestore > Regels).
+
+## App op het beginscherm
+`manifest.webmanifest` en de `apple-`regels in de kop van elke pagina maken er een app van (nieuwe pagina: die regels meenemen).
+Zo'n app heeft op de iPhone een eigen opslag, los van Safari. Vogels gaan mee met de geheime code. `inApp()` in `js/vogels.js` zegt of de site als app open is.
 
 ## Vraag het de koolmees
 
