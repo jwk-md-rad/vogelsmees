@@ -561,3 +561,63 @@ footer a{color:#fff}
   .mijn-vraag{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.beurt{animation:none}}
+
+/* ---- Mijn eigen vogel ---- */
+.menu a[href="eigen-vogel.html"] .lang{white-space:nowrap}
+@media(max-width:760px){.menu a[href="fotos.html"]{display:none}} /* past niet meer in twee rijen; staat ook onderaan elke pagina */
+.ev-intro{font-size:18px;font-weight:700;max-width:46em;margin:14px 0 24px}
+.ev-boven{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:start}
+.ev-podium{position:sticky;top:20px;background:var(--geel);border:4px solid var(--inkt);border-radius:30px;box-shadow:7px 7px 0 var(--inkt);overflow:hidden}
+.ev-toneel{position:relative;aspect-ratio:5/4;overflow:hidden;border-bottom:4px solid var(--inkt)}
+.ev-plek{display:block;width:100%;height:100%}
+.ev-vogel{position:absolute;left:14%;width:72%;bottom:4%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 95%}
+.ev-vogel svg{display:block;width:100%;height:auto}
+.ev-vogel .ev-zwaai{transform-origin:222px 196px;animation:zwaai 1.5s ease-in-out infinite alternate}
+.ev-vogel .ev-ogen{transform-origin:150px 108px;animation:ev-knipper 4.5s infinite}
+@keyframes ev-knipper{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ev-vogel.hup{animation:ev-hup .6s var(--veer)}
+@keyframes ev-hup{30%{transform:translateY(-9%) rotate(-5deg)}65%{transform:translateY(0) scale(1.06,.92)}}
+.ev-naam{display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:800}
+.ev-naam label{flex:none}
+.ev-naam input{flex:1;font:400 20px/1.2 var(--titel);padding:8px 14px;min-height:48px;border:3px solid var(--inkt);border-radius:14px;background:#fff;color:var(--inkt)}
+.ev-naam input::placeholder{font:700 16px var(--tekst);color:#5c5e78}
+.ev-kast{margin-top:0}
+.ev-spullen{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
+.ev-ding{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 8px 11px;text-align:center;line-height:1.2;background:#fff;border:3px solid var(--inkt);border-radius:18px;box-shadow:3px 3px 0 var(--inkt);cursor:pointer;transition:transform .2s var(--veer),box-shadow .15s}
+.ev-ding:hover{transform:translate(-1px,-3px);box-shadow:4px 6px 0 var(--inkt)}
+.ev-ding:active{transform:translate(3px,3px);box-shadow:none}
+.ev-ding[aria-pressed="true"]{background:var(--geel)}
+.ev-plaat{display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--zacht);border-radius:11px;overflow:hidden}
+.ev-plaat svg{width:100%;height:100%;padding:7px;display:block}
+.ev-plaat .ev-plek{padding:0}
+.ev-pak .ev-plaat svg{padding:3px}
+.ev-plaat.ev-niks svg{width:46px;height:46px;color:#6d7fa0}
+.op-slot{background:#eef1f6;box-shadow:none}
+.op-slot .ev-plaat svg{filter:grayscale(.85);opacity:.5}
+.op-slot .ev-plaat{position:relative}
+.op-slot .ev-plaat::after{content:"";position:absolute;right:5px;bottom:5px;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231a1b2e' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M7.500 11V8a4.500 4.500 0 0 1 9 0v3' fill='none'/%3E%3Crect x='4' y='10.500' width='16' height='11' rx='3' fill='%23fc0'/%3E%3Cpath d='M12 14.500v3'/%3E%3C/svg%3E")}
+.ev-doel{font-size:14px;font-weight:700}
+.ev-balk{display:block;width:100%;height:14px;margin-top:auto;border:3px solid var(--inkt);border-radius:99px;background:#fff;overflow:hidden}
+.ev-balk i{display:block;height:100%;background:var(--blauw)}
+.ev-ding small,.ev-kans small{font-size:13px;font-weight:800}
+.ev-nieuw{position:absolute;top:-9px;right:-7px;padding:2px 9px;border:3px solid var(--inkt);border-radius:99px;background:var(--rood);color:#fff;font-weight:900;font-size:13px;transform:rotate(6deg)}
+.ev-bijna{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 26px}
+.ev-kans{display:flex;align-items:center;gap:14px}
+.ev-kans .ev-plaat{flex:none;width:96px;border:3px solid var(--inkt);border-radius:16px}
+.ev-kans>div{flex:1;display:grid;gap:4px;line-height:1.25}
+.ev-kans b{font-size:18px;font-weight:900}
+.ev-rij{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin:10px 0}
+.ev-rij>span{width:84px;font-weight:800;font-size:14px;line-height:1.15}
+.ev-rij i{display:block;width:84px;height:68px;margin-bottom:4px;border:3px solid var(--inkt);border-radius:14px;background:var(--zacht);overflow:hidden}
+.ev-rij svg{display:block;width:100%;height:100%;padding:4px}
+.ev-rij .ev-plek{padding:0}
+.ev-feest .feest-tekst{margin-top:0;animation-delay:.1s}
+.ev-verdiend{margin-top:10px;padding:10px;border:3px solid var(--inkt);border-radius:14px;background:#fff4c2}
+.feest-tekst .knop{margin-top:14px}
+@media(max-width:1000px){.ev-boven{grid-template-columns:minmax(0,1fr);gap:26px}.ev-podium{position:static}}
+@media(max-width:760px){
+  .ev-spullen{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ev-ding{padding:6px 5px 9px;border-radius:15px}.ev-ding b{font-size:14px}.ev-doel{font-size:12.5px}
+  .ev-toneel{aspect-ratio:4/3}
+  .ev-naam label{font-size:15px}
+}

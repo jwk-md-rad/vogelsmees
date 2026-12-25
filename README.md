@@ -10,6 +10,7 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap, zodat het direct op GitHub Page
 - `soorten.html`, `meer-vogels.html`, `zeldzaam.html`, `seizoenen.html` – zoeken en ontdekken
 - `mijn-vogels.html`, `kaart.html` – wat jij gezien hebt, met plek en datum (bewaard in de browser)
 - `over-mij.html` – elke geheime code heeft zijn eigen pagina; zonder code en zonder eigen pagina zie je die van Mees
+- `eigen-vogel.html` – je eigen vogel aankleden met spullen die je verdient door vogels te zien
 - `fotos.html`
 
 ## Gedeelde bestanden
@@ -40,3 +41,8 @@ Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op 
 - `js/vraagbaak.js`: haalt de vogel en het onderwerp uit de vraag en zoekt het antwoord op. Onbekend is onbekend, hij verzint niets.
 - `js/vraagfeiten.js`: feiten per soort (lengte, gewicht, eieren, nest, eten, leeftijd, trek), uiterlijk, vogels in de stad en algemene vragen. De cijfers komen uit [Storchová & Hořák (2018)](https://doi.org/10.5061/dryad.n6k3n), CC0.
 - Nieuwe soort? Die werkt meteen mee met wat er in de soortenlijst staat. Zet voor eten, grootte en nest een regel in `FEITEN`.
+
+## Mijn eigen vogel
+
+- `js/eigen-vogel.js`: tekeningen (SVG), de lijst `SPULLEN` en wanneer je iets verdient (`doel`, zoals `['groep', 10, 'tuin']`).
+- Verdiende spullen worden altijd uitgerekend uit Mijn vogels. Bewaard wordt alleen wat de vogel aan heeft en zijn naam (`js/code.js`, veld `eigen`, op slot mee met de geheime code).

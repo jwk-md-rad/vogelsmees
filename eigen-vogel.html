@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn eigen vogel – Vogelspot</title>
+<meta name="description" content="Maak je eigen vogel en verdien kleren en spullen door echte vogels te zien.">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icoon-180.png">
+<meta name="theme-color" content="#0a74da">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="balk"><a class="logo" href="index.html" data-vogel="koolmees">Vogelspot</a></header>
+<div class="opzet">
+  <nav class="menu" aria-label="Menu">
+    <a href="index.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#vogels"/></svg><span class="lang">Vogels</span><span class="kort-label" aria-hidden="true">Vogels</span></a>
+    <a href="soorten.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#soorten"/></svg><span class="lang">Soorten</span><span class="kort-label" aria-hidden="true">Soorten</span></a>
+    <a href="vraag.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#vraag"/></svg><span class="lang">Vraag het!</span><span class="kort-label" aria-hidden="true">Vraag het</span></a>
+    <a href="seizoenen.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#seizoenen"/></svg><span class="lang">Seizoenstips</span><span class="kort-label" aria-hidden="true">Seizoen</span></a>
+    <a href="zeldzaam.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#zeldzaam"/></svg><span class="lang">Zeldzame vogels</span><span class="kort-label" aria-hidden="true">Zeldzaam</span></a>
+    <a href="meer-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#meer"/></svg><span class="lang">Meer vogels</span><span class="kort-label" aria-hidden="true">Meer</span></a>
+    <a href="mijn-vogels.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#mijn"/></svg><span class="lang">Mijn vogels</span><span class="kort-label" aria-hidden="true">Mijn vogels</span></a>
+    <a href="eigen-vogel.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#eigen"/></svg><span class="lang">Eigen vogel</span><span class="kort-label" aria-hidden="true">Eigen vogel</span></a>
+    <a href="kaart.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#kaart"/></svg><span class="lang">Mijn kaart</span><span class="kort-label" aria-hidden="true">Mijn kaart</span></a>
+    <a href="over-mij.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#overmij"/></svg><span class="lang">Over mij</span><span class="kort-label" aria-hidden="true">Over mij</span></a>
+    <a href="fotos.html"><svg class="ico" aria-hidden="true"><use href="img/iconen.svg?v=28#fotos"/></svg><span class="lang">Wie maakte de foto's?</span><span class="kort-label" aria-hidden="true">Foto's</span></a>
+  </nav>
+  <main>
+    <h1>Mijn eigen vogel</h1>
+    <p class="ev-intro" id="intro"></p>
+    <div class="ev-boven">
+      <section class="ev-podium" aria-label="Jouw vogel">
+        <div class="ev-toneel" id="toneel"></div>
+        <form class="ev-naam" id="naam-form"><label for="naam">Hoe heet hij?</label><input id="naam" maxlength="20" placeholder="Verzin een naam" autocomplete="off"></form>
+      </section>
+      <section class="blok ev-kast" aria-label="Kledingkast">
+        <div class="groepen" id="vakken" role="group" aria-label="Kies wat je wilt veranderen"></div>
+        <div class="ev-spullen" id="spullen"></div>
+      </section>
+    </div>
+    <section class="blok" id="bijna-blok">
+      <h2>Bijna verdiend</h2>
+      <div class="ev-bijna" id="bijna"></div>
+    </section>
+    <p class="over-wie" id="waar-staat-het"></p>
+  </main>
+</div>
+<footer><span>Vogelspot</span><span><a href="mijn-vogels.html">Mijn vogels</a> · <a href="over-mij.html">Over mij</a> · <a href="fotos.html">Wie maakte de foto's?</a></span></footer>
+<script src="js/vogels.js?v=28"></script>
+<script src="js/soorten.js?v=28"></script>
+<script src="js/meer.js?v=28"></script>
+<script src="js/zeldzaam.js?v=28"></script>
+<script src="js/families.js?v=28"></script>
+<script src="js/geluiden.js?v=28"></script>
+<script src="js/weetjes.js?v=28"></script>
+<script src="js/eigen-vogel.js?v=28"></script>
+<script src="js/kaartjes.js?v=28"></script>
+<script src="js/decor.js?v=28"></script>
+<script src="js/bewaren.js?v=28"></script>
+<script src="js/code.js?v=28"></script>
+<script>
+// Tekeningen, spullen en wanneer je iets verdient: js/eigen-vogel.js. Opslaan en versturen: js/code.js.
+(function () {
+  const $ = id => document.getElementById(id);
+  const GEZIEN_OPSLAG = 'vogelspot-verdiend-gezien'; // wat je op dit apparaat al uitgepakt hebt
+  let vak = 'pak', nieuw = new Set();
+
+  const vogel = () => Object.assign({ tijd: 0, naam: '', pak: 'koolmees', hoofd: '', ogen: '', nek: '', vleugel: '', plek: 'tuin' }, leesEigen());
+  // Wat hij echt aan heeft: alleen spullen die (nog) verdiend zijn.
+  function aan(spullen){
+    const v = vogel();
+    EIGEN_DELEN.forEach(d => { if (!spullen.some(s => s.soort === d && s.id === v[d] && s.verdiend)) v[d] = d === 'pak' ? 'koolmees' : d === 'plek' ? 'tuin' : ''; });
+    return v;
+  }
+  const balkje = s => `<span class="ev-balk"><i style="width:${Math.round(s.stand / s.nodig * 100)}%"></i></span><small>${s.stand} van ${s.nodig}</small>`;
+
+  function toneel(v){
+    $('toneel').innerHTML = eigenPlekSVG(v.plek) + `<button type="button" class="ev-vogel" id="aai" aria-label="Laat je vogel springen">${eigenVogelSVG(v)}</button>`;
+  }
+  function teken(){
+    const spullen = eigenSpullen(), v = aan(spullen);
+    const teVerdienen = spullen.filter(s => s.doel), al = teVerdienen.filter(s => s.verdiend).length;
+    toneel(v);
+    if (document.activeElement !== $('naam')) $('naam').value = v.naam;
+    $('intro').innerHTML = `Kleed je vogel aan! Je verdient spullen door echte vogels te zien en ze op te slaan bij <a href="mijn-vogels.html">Mijn vogels</a>. Je hebt <b>${al} van de ${teVerdienen.length}</b> dingen verdiend.`;
+    $('vakken').innerHTML = Object.keys(EV_SOORTEN).map(k => `<button type="button" class="chip" data-vak="${k}" aria-pressed="${k === vak}">${EV_SOORTEN[k]}${spullen.some(s => s.soort === k && nieuw.has(evSleutel(s))) ? '<span class="nu-stip" aria-label="nieuw">●</span>' : ''}</button>`).join('');
+    const rij = spullen.filter(s => s.soort === vak).sort((a, b) => b.verdiend - a.verdiend);
+    const uit = vak === 'pak' || vak === 'plek' ? '' : `<button type="button" class="ev-ding" data-ding="" aria-pressed="${!v[vak]}"><span class="ev-plaat ev-niks">${icoon('kruis')}</span><b>Niks</b></button>`;
+    $('spullen').innerHTML = uit + rij.map(s => `<button type="button" class="ev-ding ev-${vak}${s.verdiend ? '' : ' op-slot'}" data-ding="${s.id}" ${s.verdiend ? `aria-pressed="${v[vak] === s.id}"` : ''}>
+        <span class="ev-plaat">${eigenPlaatje(s)}</span>${nieuw.has(evSleutel(s)) ? '<span class="ev-nieuw">Nieuw!</span>' : ''}
+        <b>${esc(s.naam)}</b>${s.verdiend ? '' : `<span class="ev-doel">${esc(eigenDoelTekst(s.doel))}</span>${s.nodig > 1 ? balkje(s) : ''}`}</button>`).join('');
+    // De drie dingen waar je het dichtst bij bent. Liefst iets waar je al aan begonnen bent.
+    const bijna = teVerdienen.filter(s => !s.verdiend && s.nodig > 1).sort((a, b) => b.stand / b.nodig - a.stand / a.nodig || a.nodig - b.nodig).slice(0, 3);
+    $('bijna-blok').hidden = !bijna.length;
+    $('bijna').innerHTML = bijna.map(s => `<div class="ev-kans"><span class="ev-plaat">${eigenPlaatje(s)}</span><div><b>${esc(s.naam)}</b><span>${esc(eigenDoelTekst(s.doel))}</span>${balkje(s)}</div></div>`).join('');
+    $('waar-staat-het').innerHTML = mijnCode() ? 'Je vogel hoort bij je geheime code. Je ziet hem op elke computer waar je de code intypt.'
+      : 'Je vogel staat alleen op dit apparaat. Met een <a href="mijn-vogels.html#code-blok">geheime code</a> zie je hem op elke computer.';
+  }
+
+  function bewaar(wat){
+    const p = Object.assign(vogel(), wat, { tijd: Date.now() });
+    bewaarEigen(p);
+    if (leesEigen()?.tijd !== p.tijd) briefje('Oei, bewaren lukt niet in dit venster. Zit je in een privévenster?');
+  }
+  function spring(){ const a = $('aai'); a.classList.remove('hup'); void a.offsetWidth; a.classList.add('hup'); }
+
+  $('vakken').addEventListener('click', e => {
+    const b = e.target.closest('[data-vak]'); if (!b) return;
+    vak = b.dataset.vak; teken(); $('vakken').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  });
+  $('spullen').addEventListener('click', e => {
+    const b = e.target.closest('[data-ding]'); if (!b) return;
+    const id = b.dataset.ding, s = id && eigenSpullen().find(x => x.soort === vak && x.id === id);
+    if (s && !s.verdiend){
+      if (s.doel[0] === 'vogel'){ groteKaart(s.doel[2]); return; } // laat zien welke vogel je moet zoeken
+      briefje(`<b>${esc(s.naam)}</b> zit nog op slot. ${esc(eigenDoelTekst(s.doel))}. Je hebt er ${s.stand}.`); return;
+    }
+    bewaar({ [vak]: id }); teken(); spring();
+    const terug = $('spullen').querySelector(`[data-ding="${id}"]`); if (terug) terug.focus({ preventScroll: true });
+  });
+  $('toneel').addEventListener('click', e => { if (e.target.closest('#aai')) spring(); });
+  $('naam').addEventListener('change', () => bewaar({ naam: $('naam').value }));
+  $('naam-form').addEventListener('submit', e => { e.preventDefault(); $('naam').blur(); });
+
+  // Iets nieuws verdiend sinds je hier voor het laatst was? Feestje!
+  function uitpakken(){
+    let al = null;
+    try { al = JSON.parse(localStorage.getItem(GEZIEN_OPSLAG)); } catch {}
+    const eerste = !Array.isArray(al), had = new Set(eerste ? [] : al);
+    const erbij = eigenSpullen().filter(s => s.doel && s.verdiend && !had.has(evSleutel(s)));
+    if (!erbij.length) return;
+    erbij.forEach(s => { nieuw.add(evSleutel(s)); had.add(evSleutel(s)); });
+    try { localStorage.setItem(GEZIEN_OPSLAG, JSON.stringify([...had])); } catch {}
+    if (document.querySelector('dialog[open]')) return;
+    const d = document.createElement('dialog'); d.className = 'feest ev-feest'; d.setAttribute('aria-label', 'Iets verdiend!');
+    d.innerHTML = `<div class="feest-stralen" aria-hidden="true"></div><div class="feest-tekst"><h2>${erbij.length === 1 ? 'Iets nieuws!' : `${erbij.length} dingen verdiend!`}</h2>
+      <p>${eerste ? 'Dat komt door alle vogels die jij al gezien hebt.' : 'Goed gespot! Dit is nu van jou:'}</p>
+      <div class="ev-rij">${erbij.slice(0, 6).map(s => `<span><i>${eigenPlaatje(s)}</i>${esc(s.naam)}</span>`).join('')}</div>${erbij.length > 6 ? `<p>en nog ${erbij.length - 6}</p>` : ''}
+      <button type="button" class="knop">Aankleden!</button></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.knop')) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    d.showModal(); d.querySelector('.knop').focus(); confetti();
+    if (erbij.length === 1) vak = erbij[0].soort;
+  }
+  document.addEventListener('eigen-vogel-veranderd', teken);
+  document.addEventListener('vogels-veranderd', () => { uitpakken(); teken(); });
+  uitpakken(); teken();
+})();
+</script>
+</body>
+</html>

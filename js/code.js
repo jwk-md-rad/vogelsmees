@@ -40,6 +40,24 @@ const leesMij = (code = mijnCode()) => netteMij(leesMijAlles()[code]);
 function bewaarMij(p, code = mijnCode()){ const alles = leesMijAlles(); alles[code] = netteMij(p); schrijfMijAlles(alles); }
 function vergeetMij(code){ const alles = leesMijAlles(); delete alles[code]; schrijfMijAlles(alles); }
 
+// ---- Mijn eigen vogel: net als Over mij per code, en op slot mee ----
+// { tijd, naam, pak, hoofd, ogen, nek, vleugel, plek }: alleen wat hij aan heeft. Wat je verdiend hebt volgt uit je lijst.
+const EIGEN_OPSLAG = 'vogelspot-eigen-vogel';
+const EIGEN_DELEN = ['pak', 'hoofd', 'ogen', 'nek', 'vleugel', 'plek'];
+function leesEigenAlles(){ try { return JSON.parse(localStorage.getItem(EIGEN_OPSLAG)) || {}; } catch { return {}; } }
+function schrijfEigenAlles(alles){ try { localStorage.setItem(EIGEN_OPSLAG, JSON.stringify(alles)); } catch {} }
+function netteEigen(p){
+  if (!p || typeof p !== 'object' || !isFinite(Number(p.tijd))) return null;
+  const uit = { tijd: Number(p.tijd), naam: String(p.naam ?? '').trim().slice(0, 20) };
+  EIGEN_DELEN.forEach(d => { uit[d] = /^[a-z-]{2,40}$/.test(p[d]) ? p[d] : ''; });
+  return uit;
+}
+const leesEigen = (code = mijnCode()) => netteEigen(leesEigenAlles()[code]);
+function zetEigen(p, code = mijnCode()){ const alles = leesEigenAlles(); alles[code] = netteEigen(p); schrijfEigenAlles(alles); }
+function vergeetEigen(code){ const alles = leesEigenAlles(); delete alles[code]; schrijfEigenAlles(alles); }
+// Bewaren en even later opsturen.
+function bewaarEigen(p){ zetEigen(p); stuurStraks(); }
+
 // ---- Code maken en netjes maken ----
 const CODE_WOORDEN = [
   'rode blauwe gele groene paarse roze oranje zwarte witte grijze bruine gouden zilveren bonte vrolijke snelle'.split(' '),
@@ -143,9 +161,14 @@ function bijwerken(code = mijnCode()){
     const mijOnline = netteMij(online?.mij);
     let mij = leesMij(code);
     if (mijOnline && (!mij || mijOnline.tijd > mij.tijd)){ mij = mijOnline; bewaarMij(mij, code); }
+    // Mijn eigen vogel: ook daar telt de nieuwste.
+    const eigenOnline = netteEigen(online?.eigen);
+    let eigen = leesEigen(code);
+    if (eigenOnline && (!eigen || eigenOnline.tijd > eigen.tijd)){ eigen = eigenOnline; zetEigen(eigen, code); document.dispatchEvent(new Event('eigen-vogel-veranderd')); }
     const data = { v: 1, w: voorOnline(nieuw), weg: [...weg].slice(-2000) };
     if (mij) data.mij = mij;
-    if (!online || !zelfde(mij, mijOnline) || !zelfde(data.w, online.w) || !zelfde(data.weg, online.weg || [])) await stuurOp(code, data);
+    if (eigen) data.eigen = eigen;
+    if (!online || !zelfde(mij, mijOnline) || !zelfde(eigen, eigenOnline) || !zelfde(data.w, online.w) || !zelfde(data.weg, online.weg || [])) await stuurOp(code, data);
     localStorage.setItem(TIJD_OPSLAG, new Date().toISOString());
     return { erbij, totaal: nieuw.length, nieuweCode: !online };
   });
@@ -158,13 +181,16 @@ function bijwerken(code = mijnCode()){
 // Elke keer dat de lijst verandert: even wachten en dan opsturen.
 const vogelsOpslaan = bewaarWaarnemingen;
 let wachtOp = null;
+function stuurStraks(){
+  if (!mijnCode() || !codeAan()) return;
+  clearTimeout(wachtOp);
+  wachtOp = setTimeout(() => bijwerken().catch(() => {}), 1200);
+}
 bewaarWaarnemingen = function(lijst){
   const weg = new Set(lijst.map(w => w.id));
   leesWaarnemingen().forEach(w => { if (!weg.has(w.id)) onthoudWeg(w.id); });
   vogelsOpslaan(lijst);
-  if (!mijnCode() || !codeAan()) return;
-  clearTimeout(wachtOp);
-  wachtOp = setTimeout(() => bijwerken().catch(() => {}), 1200);
+  stuurStraks();
 };
 
 // ---- Het blok op de pagina (alleen op Mijn vogels) ----
@@ -182,7 +208,7 @@ function codeBlok(el){
     el.innerHTML = code ? `
       <h2>Mijn geheime code</h2>
       <p class="code-groot" aria-label="Je code">${esc(code)}</p>
-      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels en je eigen <a href="over-mij.html">Over mij</a>.
+      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels en je <a href="eigen-vogel.html">eigen vogel</a> en <a href="over-mij.html">Over mij</a>.
          Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
       <div class="knoppen"><button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
         <button class="knop klein blauw" type="button" id="code-uit">Code van deze computer halen</button></div>
@@ -220,8 +246,8 @@ function codeBlok(el){
     if (code){
       el.querySelector('#code-nu').addEventListener('click', () => { m('Even bijwerken…'); bijwerken().then(r => m(klaarTekst(r)), fout); });
       el.querySelector('#code-uit').addEventListener('click', () => {
-        // Over mij hoort bij de code: nog één keer opsturen en dan van deze computer halen.
-        bijwerken(code).then(() => { if (mijnCode() !== code) vergeetMij(code); }, () => {});
+        // Over mij en je eigen vogel horen bij de code: nog één keer opsturen en dan van deze computer halen.
+        bijwerken(code).then(() => { if (mijnCode() !== code){ vergeetMij(code); vergeetEigen(code); } }, () => {});
         localStorage.removeItem(CODE_OPSLAG); localStorage.removeItem(TIJD_OPSLAG);
         teken('De code is van deze computer gehaald. Je vogels staan er nog wel, en online ook.');
       });
@@ -256,8 +282,12 @@ function codeBlok(el){
       // Een nieuwe code krijgt de Over mij-pagina die je zonder code al had. Een code die al bestaat houdt zijn eigen pagina.
       const mij = nieuw && leesMij('');
       if (mij) bewaarMij(mij, code);
+      // Je eigen vogel gaat mee, behalve als er bij de code al een vogel hoort.
+      const eigen = !online?.eigen && !leesEigen(code) && leesEigen('');
+      if (eigen) zetEigen(eigen, code);
       return bijwerken(code).then(r => {
         if (mij) vergeetMij('');
+        if (eigen) vergeetEigen('');
         teken(nieuw ? 'Je code is klaar! Schrijf hem nu meteen op.' : 'Gelukt! ' + (r.erbij > 0 ? erbijTekst(r.erbij) : 'Je lijst was al compleet.'));
       });
     }).catch(e => { localStorage.removeItem(CODE_OPSLAG); teken(); fout(e); });
