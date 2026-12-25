@@ -54,7 +54,8 @@ const SEIZOENEN = [
       ['kluut','terug','Komt terug naar het ondiepe water aan de kust en zwaait zijn omhoog gebogen snavel heen en weer.'],
       ['fuut','extra','Futen dansen: ze schudden met hun kop en bieden elkaar waterplantjes aan.'],
       ['roerdomp','extra','Je ziet hem bijna nooit, maar je hoort hem "boemen" in het riet, als iemand die over een fles blaast.'],
-      ['geelgors','extra','Het gele mannetje gaat weer zingen, bovenin een heg of struik langs de akker.']
+      ['geelgors','extra','Het gele mannetje gaat weer zingen, bovenin een heg of struik langs de akker.'],
+      ['rouwkwikstaart','trek','Lijkt op een witte kwikstaart, maar het mannetje heeft een pikzwarte rug. Kijk eind maart langs de kust.']
     ]
   },
   { // april
@@ -72,7 +73,8 @@ const SEIZOENEN = [
       ['hop','trek','Heel zeldzaam! Soms verdwaalt er een op weg naar het noorden. Hij kan zijn oranje kuif openzetten als een waaier.'],
       ['cettis-zanger','extra','Zeldzaam en hij verstopt zich goed. Maar in april knalt zijn liedje ineens uit de struiken langs de sloot.'],
       ['europese-kanarie','extra','Heel zeldzaam! Rond Venlo zingt het gele mannetje nu vanaf een boomtop, het klinkt als rinkelend glas.'],
-      ['tapuit','trek','Op weg naar het noorden. Zoek op dijken en kale akkers naar een vogeltje met een witte stuit dat steeds met zijn staart wipt.']
+      ['tapuit','trek','Op weg naar het noorden. Zoek op dijken en kale akkers naar een vogeltje met een witte stuit dat steeds met zijn staart wipt.'],
+      ['rouwkwikstaart','trek','Begin april trekt hij nog langs de kust. Zoek tussen de witte kwikstaarten naar eentje met een zwarte rug.']
     ]
   },
   { // mei

@@ -423,6 +423,7 @@ const FEITEN = {
   'waterpieper': {cm: 17.5, gram: 22, ei: 5, broed: 15, nest: 'laag', eet: ['insecten'], oud: 9, trek: 'trekt'},
   'oeverpieper': {cm: 16.75, gram: 24, ei: 5, broed: 15, nest: 'nis', eet: ['insecten'], oud: 11, trek: 'deels'},
   'grote-gele-kwikstaart': {cm: 18.5, gram: 17.9, ei: 5, broed: 13, nest: 'nis', eet: ['insecten'], oud: 8, trek: 'deels'},
+  'rouwkwikstaart': {cm: 18, ei: 5, broed: 13, nest: 'nis', eet: ['insecten'], trek: 'deels'},
   'beflijster': {cm: 23.5, gram: 108, ei: 4, broed: 13, nest: 'laag', eet: ['insecten', 'fruit', 'wormen'], oud: 9, trek: 'trekt'},
   'nachtegaal': {cm: 16.5, gram: 20, ei: 4.5, broed: 13, nest: 'laag', eet: ['insecten', 'fruit'], oud: 11, trek: 'ver'},
   'paapje': {cm: 12.5, gram: 16.6, ei: 5.5, broed: 13, nest: 'laag', eet: ['insecten', 'zaden'], oud: 7, trek: 'ver'},

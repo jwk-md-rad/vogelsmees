@@ -232,6 +232,7 @@ const GEKKE_WEETJES = {
   'waterpieper': 'In de zomer broedt de waterpieper hoog in de bergen, zoals in de Alpen, boven de bomen. In de winter komt hij naar het lage Nederland!',
   'oeverpieper': 'De oeverpieper woont bijna alleen langs zee. Hij eet piepkleine kreeftjes, slakjes en vliegjes uit het aangespoelde wier.',
   'grote-gele-kwikstaart': 'Hoewel hij "gele" kwikstaart heet, heet hij in het Engels "grey wagtail": grijze kwikstaart. Kijk maar naar zijn rug!',
+  'rouwkwikstaart': 'In Engeland slapen rouwkwikstaarten in de winter met heel veel bij elkaar in bomen midden in de stad, want daar is het warmer. Soms wel met 4000 tegelijk!',
   'beflijster': 'De beflijster broedt in de bergen, zoals in Schotland, Noorwegen en de Alpen. In Nederland zie je hem alleen even als hij op reis is.',
   'nachtegaal': 'Mannetjes die \'s nachts zingen hebben nog geen vrouwtje. De vrouwtjes vliegen \'s nachts terug uit Afrika, en kiezen dan het mannetje met het mooiste nachtlied!',
   'paapje': 'Het paapje doet in zijn liedje vaak andere vogels na. Zo kun je in een paapjesliedje soms een stukje van een heel andere vogel horen!',
