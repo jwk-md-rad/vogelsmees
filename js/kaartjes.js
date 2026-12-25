@@ -42,7 +42,7 @@ function vogelKaartje(v, gezien, opties = {}){
     <button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(v.naam.toLowerCase())}">${plaatje(v)}</button>
     <div class="sticker-tekst">
       ${dagLint(v)}${label}
-      <div class="kop-rij"><h3>${v.naam}</h3><span class="groep-stip" title="${GROEPEN[v.groep]}">${icoon(v.groep)}</span></div>
+      <div class="kop-rij"><h3>${v.naam}</h3><span class="groep-stip">${icoon(v.groep)}${GROEPEN[v.groep]}</span></div>
       <p class="kort">${tekst}</p>
       ${tekst.length > 135 ? `<button type="button" class="lees-meer" data-open="${v.id}">Lees verder</button>` : ''}
       <span class="waar">${icoon('kaart')}<span>${v.waar}</span></span>
