@@ -157,18 +157,31 @@ const groteKaart = (function () {
     el.scrollTop = 0;
     if (el.open) el.focus();
   }
-  return function open(id, lijst){
+  return function open(id, lijst, knop){
     const v = ALLE_VOGELS.find(x => x.id === id); if (!v) return;
     if (!el) maak();
     reeks = lijst && lijst.indexOf(v) >= 0 ? lijst : [v]; plek = reeks.indexOf(v);
-    teken(0); document.documentElement.classList.add('vast');
-    if (!el.open) el.showModal();
-    el.focus();
+    function toon(){
+      teken(0); document.documentElement.classList.add('vast');
+      if (!el.open) el.showModal();
+      el.focus();
+    }
+    // De foto groeit van het kaartje naar de grote kaart (alleen in browsers die dat kunnen).
+    const vak = knop && knop.closest('.sticker, .vandaag'), klein = vak && vak.querySelector('.plaatje img');
+    if (el.open || !klein || !klein.naturalWidth || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return toon();
+    const wortel = document.documentElement; let groot = null;
+    klein.style.viewTransitionName = 'kaartfoto'; wortel.classList.add('van-kaartje');
+    const t = document.startViewTransition(() => {
+      klein.style.viewTransitionName = ''; toon();
+      groot = el.querySelector('.grote-foto'); groot.style.viewTransitionName = 'kaartfoto';
+    });
+    const klaar = () => { klein.style.viewTransitionName = ''; if (groot) groot.style.viewTransitionName = ''; wortel.classList.remove('van-kaartje'); };
+    t.finished.then(klaar, klaar);
   };
 })();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-open]'); if (!b) return;
-  e.preventDefault(); groteKaart(b.dataset.open, kaartReeks);
+  e.preventDefault(); groteKaart(b.dataset.open, kaartReeks, b);
 });
 
 // ---- Feest: het ei komt uit! ----
