@@ -46,3 +46,7 @@ Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op 
 
 - `js/eigen-vogel.js`: tekeningen (SVG), de lijst `SPULLEN` en wanneer je iets verdient (`doel`, zoals `['groep', 10, 'tuin']`).
 - Verdiende spullen worden altijd uitgerekend uit Mijn vogels. Bewaard wordt alleen wat de vogel aan heeft en zijn naam (`js/code.js`, veld `eigen`, op slot mee met de geheime code).
+
+## Levende versiering
+- `js/decor.js`: de drie werelden in het welkomstblok. Kies er een met `data-wereld="polder"`, `"bos"` of `"kust"` op `<section class="welkom">`. Seizoen en moment van de dag gaan vanzelf; tik op de zon om het avond of nacht te maken. Ook de onderwaterwereld onderaan.
+- `js/leven.js`: vogeltjes op de draad, de uil in het menu, titels met losse letters en veertjes bij een tik. Puur versiering.

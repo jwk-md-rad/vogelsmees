@@ -198,6 +198,7 @@ const SEIZOENEN = [
   const el = document.getElementById('nu-te-zien');
   if (!el) return;
   const m = new Date().getMonth();
+  if (typeof SEIZOEN_VAN_MAAND !== 'undefined') el.classList.add(SEIZOEN_VAN_MAAND[m]);
   const vogels = SEIZOENEN[m].vogels.map(([id]) => ALLE_VOGELS.find(v => v.id === id)).filter(Boolean).slice(0, 6);
   el.innerHTML = `
     <h2>Nu te zien in ${MAANDNAMEN[m]}</h2>
