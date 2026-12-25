@@ -3,7 +3,7 @@
 // sneeuw in de winter, bloesem in de lente, vallende blaadjes in de herfst, sterren als het donker is.
 // Safari 16: alles in functies, nooit functies in een los blok { }.
 
-const icoon = (naam, extra = '') => `<svg class="ico ${extra}" aria-hidden="true"><use href="img/iconen.svg?v=39#${naam}"/></svg>`;
+const icoon = (naam, extra = '') => `<svg class="ico ${extra}" aria-hidden="true"><use href="img/iconen.svg?v=40#${naam}"/></svg>`;
 
 const SEIZOEN_VAN_MAAND = ['winter', 'winter', 'lente', 'lente', 'lente', 'zomer', 'zomer', 'zomer', 'herfst', 'herfst', 'herfst', 'winter'];
 // Ongeveer hoe laat de zon in Nederland opkomt en ondergaat (kloktijd), per maand.
@@ -19,6 +19,9 @@ function dagdeel(d = new Date()){
 
 // ---- Tekeningen ----
 // Alles is getekend in één stijl: dikke inktlijn, een lichte kant (class licht) en een schaduwkant (class schaduw).
+// Dit zijn de platte tekeningen. Staat de 3D-look aan (zie js/decor-3d.js), dan neemt die sommige tekeningen over: D3 is dan niet leeg.
+const IN3D = typeof D3 !== 'undefined' && D3 ? D3 : {};
+const bolMaken = IN3D.bollig || (html => html);
 const INKT = '#1a1b2e';
 
 // Klein bol vogeltje, kijkt naar rechts. Zit op de draad, op blokken, op het hek en op het ijs.
@@ -34,7 +37,7 @@ const VOGELTJES = {
 };
 function vogeltje(soort, extra = ''){
   const k = VOGELTJES[soort], v = k.vleugel || k.rug;
-  return `<svg class="vogeltje" viewBox="-2 -2 74 62" aria-hidden="true"><g stroke="${INKT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  return bolMaken(`<svg class="vogeltje" viewBox="-2 -2 74 62" aria-hidden="true"><g stroke="${INKT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path class="pootjes" d="M29 48V57M38 48V57" fill="none" stroke="#e08a2c" stroke-width="3.500"/>
     <path d="M18 32 1 42 6 51 24 44z" fill="${v}"/>
     <path d="M13 31C13 16 24 5 37 5 48 5 55 13 55 23 55 39 45 50 32 50 20 50 13 42 13 31z" fill="${k.rug}"/>
@@ -46,30 +49,30 @@ function vogeltje(soort, extra = ''){
     <path d="M54 18 ${k.lang ? 71 : 65} 23 54 28z" fill="${k.snavel}" stroke-width="2.500"/>
     <circle cx="45.500" cy="18" r="4" fill="${INKT}" stroke="none"/><circle class="glim" cx="47" cy="16.500" r="1.500" fill="#fff" stroke="none"/>
     <path class="vlerkje" d="M14 29C20 20 35 22 37 31 34 42 21 42 14 29z" fill="${v}"/>${k.veer ? `<path class="vlerkje" d="M20 33C25 37 30 36 34 31" fill="none" stroke="${k.veer}" stroke-width="4"/>` : ''}
-    ${extra}</g></svg>`;
+    ${extra}</g></svg>`);
 }
 
-const WOLK = '<path d="M30 78a24 24 0 0 1 2-47 36 36 0 0 1 66-9 27 27 0 0 1 43 15 21 21 0 0 1-3 41z"/><path class="wolk-dal" d="M20 73c30-9 52 6 72-6 18 9 38 2 57-3a20 20 0 0 1-11 14H30a22 22 0 0 1-10-5z"/>';
+const WOLK = IN3D.WOLK || '<path d="M30 78a24 24 0 0 1 2-47 36 36 0 0 1 66-9 27 27 0 0 1 43 15 21 21 0 0 1-3 41z"/><path class="wolk-dal" d="M20 73c30-9 52 6 72-6 18 9 38 2 57-3a20 20 0 0 1-11 14H30a22 22 0 0 1-10-5z"/>';
 const GANS = '<g class="gans"><path class="vlerk" d="M-15-5C-9-7-4-5 0 0 4-5 9-7 15-5" /></g>';
 
 const plek = (x, y, s, binnen, kl = '') => `<g transform="translate(${x} ${y}) scale(${s})"${kl ? ` class="${kl}"` : ''}>${binnen}</g>`;
-const boom = (x, y, s) => plek(x, y, s, `<path class="stam lijn" d="M-6 0-4-34H4L6 0z"/><path class="kruin lijn" d="M-28-34a19 19 0 0 1-6-35 25 25 0 0 1 24-31 27 27 0 0 1 38 14 21 21 0 0 1 6 40 19 19 0 0 1-24 14 22 22 0 0 1-38-2z"/>
+const boom = IN3D.boom || ((x, y, s) => plek(x, y, s, `<path class="stam lijn" d="M-6 0-4-34H4L6 0z"/><path class="kruin lijn" d="M-28-34a19 19 0 0 1-6-35 25 25 0 0 1 24-31 27 27 0 0 1 38 14 21 21 0 0 1 6 40 19 19 0 0 1-24 14 22 22 0 0 1-38-2z"/>
   <path class="schaduw" d="M34-60a21 21 0 0 1 0 14 19 19 0 0 1-24 14 22 22 0 0 1-38-2c22 4 48 0 62-26z"/><path class="licht" d="M-24-72a16 16 0 0 1 14-19c-2 8-6 14-14 19z"/>
   <path class="alleen-winter" fill="#fff" d="M-33-69a25 25 0 0 1 23-31 27 27 0 0 1 38 14 21 21 0 0 1 10 12c-8-6-13 5-22-1-10 9-19-4-27 3-8-5-15 4-22 3z"/>
-  <g class="alleen-herfst" fill="#ffc42e"><circle cx="-14" cy="-56" r="4"/><circle cx="12" cy="-74" r="4"/><circle cx="16" cy="-46" r="4"/></g><g class="alleen-lente" fill="#fff"><circle cx="-16" cy="-58" r="4"/><circle cx="8" cy="-78" r="4"/><circle cx="18" cy="-52" r="4"/><circle cx="-2" cy="-44" r="3"/></g>`);
-const spar = (x, y, s) => plek(x, y, s, `<path class="stam lijn" d="M-5 0V-16H5V0z"/><path class="naald lijn" d="M0-128 20-94H11L30-62H18L40-14H-40L-18-62H-30L-11-94H-20z"/><path class="schaduw" d="M0-128 20-94H11L30-62H18L40-14H8C14-50 8-90 0-128z"/>
-  <path class="alleen-winter" fill="#fff" d="M0-128 20-94C13-98 10-88 3-94-4-86-10-97-20-94zM-26-68-30-62H-18C-10-58-6-68 2-62 10-56 16-66 30-62L24-72C12-70 4-76-4-70-12-74-18-66-26-68zM-34-26-40-14C-28-20-24-10-14-16-4-8 4-20 14-14 24-8 28-20 40-14L34-26C22-22 14-30 2-26-10-22-20-30-34-26z"/>`);
-const huis = (x, y, s, dak = '#e0463a') => plek(x, y, s, `<path class="lijn" d="M16-62V-82H28V-52z" fill="#a9613f"/><g class="rook"><circle cx="22" cy="-90" r="6"/><circle cx="22" cy="-90" r="6"/><circle cx="22" cy="-90" r="6"/></g>
+  <g class="alleen-herfst" fill="#ffc42e"><circle cx="-14" cy="-56" r="4"/><circle cx="12" cy="-74" r="4"/><circle cx="16" cy="-46" r="4"/></g><g class="alleen-lente" fill="#fff"><circle cx="-16" cy="-58" r="4"/><circle cx="8" cy="-78" r="4"/><circle cx="18" cy="-52" r="4"/><circle cx="-2" cy="-44" r="3"/></g>`));
+const spar = IN3D.spar || ((x, y, s) => plek(x, y, s, `<path class="stam lijn" d="M-5 0V-16H5V0z"/><path class="naald lijn" d="M0-128 20-94H11L30-62H18L40-14H-40L-18-62H-30L-11-94H-20z"/><path class="schaduw" d="M0-128 20-94H11L30-62H18L40-14H8C14-50 8-90 0-128z"/>
+  <path class="alleen-winter" fill="#fff" d="M0-128 20-94C13-98 10-88 3-94-4-86-10-97-20-94zM-26-68-30-62H-18C-10-58-6-68 2-62 10-56 16-66 30-62L24-72C12-70 4-76-4-70-12-74-18-66-26-68zM-34-26-40-14C-28-20-24-10-14-16-4-8 4-20 14-14 24-8 28-20 40-14L34-26C22-22 14-30 2-26-10-22-20-30-34-26z"/>`));
+const huis = IN3D.huis || ((x, y, s, dak = '#e0463a') => plek(x, y, s, `<path class="lijn" d="M16-62V-82H28V-52z" fill="#a9613f"/><g class="rook"><circle cx="22" cy="-90" r="6"/><circle cx="22" cy="-90" r="6"/><circle cx="22" cy="-90" r="6"/></g>
   <path class="lijn" d="M-38 0V-34L0-66 38-34V0z" fill="#fff6e6"/><path class="schaduw" d="M10 0V-58L38-34V0z"/><path class="lijn" d="M-48-28-38-42 0-74 38-42 48-28 40-26 0-59-40-26z" fill="${dak}"/><path class="alleen-winter" fill="#fff" d="M-46-30-38-42 0-74 38-42 46-30C36-36 30-34 24-43 14-42 8-58 0-60-8-57-16-44-26-43-32-35-38-36-46-30z"/>
-  <path class="raam lijn" d="M-27-28H-9V-12H-27zM12-28H30V-12H12z"/><path class="lijn" d="M-6 0V-22H8V0z" fill="#0a74da"/><path d="M-18-28V-12M21-28V-12" stroke="${INKT}" stroke-width="2"/>`);
+  <path class="raam lijn" d="M-27-28H-9V-12H-27zM12-28H30V-12H12z"/><path class="lijn" d="M-6 0V-22H8V0z" fill="#0a74da"/><path d="M-18-28V-12M21-28V-12" stroke="${INKT}" stroke-width="2"/>`));
 const WIEK = `<path d="M0 0V-88" stroke="${INKT}" stroke-width="5"/><path d="M2-20H20V-86H2z" fill="#fffaf0" stroke="${INKT}" stroke-width="2.500"/><path d="M11-20V-86M2-36H20M2-53H20M2-70H20" stroke="${INKT}" stroke-width="1.500"/>`;
-const molen = (x, y, s) => plek(x, y, s, `<path class="lijn" d="M-34 0-20-118H20L34 0z" fill="#b5673f"/><path class="schaduw" d="M4-118H20L34 0H10z"/><path d="M-24-20h9M-19-34h9M-21-74h8M-14-92h9M-12-106h8" stroke="#8a4a2b" stroke-width="3" stroke-linecap="round"/>
+const molen = IN3D.molen || ((x, y, s) => plek(x, y, s, `<path class="lijn" d="M-34 0-20-118H20L34 0z" fill="#b5673f"/><path class="schaduw" d="M4-118H20L34 0H10z"/><path d="M-24-20h9M-19-34h9M-21-74h8M-14-92h9M-12-106h8" stroke="#8a4a2b" stroke-width="3" stroke-linecap="round"/>
   <path class="lijn" d="M-10 0V-20a10 10 0 0 1 20 0V0z" fill="#0a74da"/><path class="raam lijn" d="M-7-78H7V-62H-7z"/><path d="M-44-46 M-40-40-36-54M-22-40-22-54M22-40 22-54M40-40 36-54M0-40V-54" stroke="${INKT}" stroke-width="3"/><path class="lijn" d="M-46-46H46V-38H-46z" fill="#ffcc00"/><path d="M-40-54H40" stroke="${INKT}" stroke-width="3"/>
-  <path class="lijn" d="M-26-114C-26-150 24-152 30-114z" fill="#32518f"/><path class="alleen-winter" fill="#fff" d="M-25-122C-20-150 20-150 27-124 18-130 12-120 2-126-8-120-16-130-25-122z"/><g transform="translate(-2 -126)"><g class="wieken">${[0, 90, 180, 270].map(h => `<g transform="rotate(${h})">${WIEK}</g>`).join('')}<circle r="7" fill="#e0263a" stroke="${INKT}" stroke-width="3"/></g></g>`, 'tik molen');
-const toren = (x, y, s) => plek(x, y, s, `<path class="straal" d="M0-168-300-215V-110z"/><path class="straal" d="M0-168 300-215V-110z"/><path class="lijn" d="M-26 0-15-146H15L26 0z" fill="#fff"/><path class="lijn" d="M-23.500-34-21-68H21L23.500-34zM-18.500-102-16-136H16L18.500-102z" fill="#e0263a"/><path class="schaduw" d="M4-146H15L26 0H8z"/>
-  <path class="raam lijn" d="M-5-90a5 5 0 0 1 10 0V-78H-5z"/><path class="lijn" d="M-8 0V-20a8 8 0 0 1 16 0V0z" fill="#0a74da"/><path class="lamp lijn" d="M-12-154V-180H12V-154z"/><path class="lijn" d="M-22-154H22V-145H-22z" fill="#32518f"/><path class="lijn" d="M-17-179 0-200 17-179z" fill="#e0263a"/><circle class="lijn" cy="-203" r="4" fill="#ffcc00"/>`, 'tik toren');
+  <path class="lijn" d="M-26-114C-26-150 24-152 30-114z" fill="#32518f"/><path class="alleen-winter" fill="#fff" d="M-25-122C-20-150 20-150 27-124 18-130 12-120 2-126-8-120-16-130-25-122z"/><g transform="translate(-2 -126)"><g class="wieken">${[0, 90, 180, 270].map(h => `<g transform="rotate(${h})">${WIEK}</g>`).join('')}<circle r="7" fill="#e0263a" stroke="${INKT}" stroke-width="3"/></g></g>`, 'tik molen'));
+const toren = IN3D.toren || ((x, y, s) => plek(x, y, s, `<path class="straal" d="M0-168-300-215V-110z"/><path class="straal" d="M0-168 300-215V-110z"/><path class="lijn" d="M-26 0-15-146H15L26 0z" fill="#fff"/><path class="lijn" d="M-23.500-34-21-68H21L23.500-34zM-18.500-102-16-136H16L18.500-102z" fill="#e0263a"/><path class="schaduw" d="M4-146H15L26 0H8z"/>
+  <path class="raam lijn" d="M-5-90a5 5 0 0 1 10 0V-78H-5z"/><path class="lijn" d="M-8 0V-20a8 8 0 0 1 16 0V0z" fill="#0a74da"/><path class="lamp lijn" d="M-12-154V-180H12V-154z"/><path class="lijn" d="M-22-154H22V-145H-22z" fill="#32518f"/><path class="lijn" d="M-17-179 0-200 17-179z" fill="#e0263a"/><circle class="lijn" cy="-203" r="4" fill="#ffcc00"/>`, 'tik toren'));
 const reiger = (x, y, s) => plek(x, y, s, `<path d="M-4 2V-34M8 2V-34" stroke="#c98a3a" stroke-width="4" stroke-linecap="round"/><path class="lijn" d="M-38-30C-26-60 12-66 26-46 20-28-8-24-38-30z" fill="#8fa6bf"/><g class="reiger-nek"><path d="M20-46C34-62 6-76 18-98" fill="none" stroke="${INKT}" stroke-width="16" stroke-linecap="round"/><path d="M20-46C34-62 6-76 18-98" fill="none" stroke="#eef3f8" stroke-width="10" stroke-linecap="round"/><path class="lijn" d="M24-108 58-97 24-93z" fill="#ffb300"/><path class="lijn" d="M10-104C14-114 30-112 32-101 28-92 12-92 10-104z" fill="#eef3f8"/><path d="M26-108C16-114 8-106-8-94" fill="none" stroke="${INKT}" stroke-width="4.500" stroke-linecap="round"/><circle cx="25" cy="-102" r="2" fill="${INKT}"/></g><path class="lijn" d="M-40-28C-24-52 0-54 12-44 4-30-14-26-40-28z" fill="#5f7a9b"/>`);
-const riet = (x, h, kant, y = 330) => `<g class="riet" style="animation-delay:${-(x % 7) * .4}s"><path d="M${x} ${y}C${x} ${y - h * .6} ${x + kant * 2} ${y - h * .8} ${x + kant * 6} ${y - h}M${x} ${y}C${x + kant * 4} ${y - h * .4} ${x + kant * 14} ${y - h * .6} ${x + kant * 22} ${y - h * .62}"/><path class="pluim-rand" d="M${x + kant * 4} ${y - h + 22}L${x + kant * 7} ${y - h - 8}"/><path class="pluim" d="M${x + kant * 4} ${y - h + 22}L${x + kant * 7} ${y - h - 8}"/></g>`;
+const riet = IN3D.riet || ((x, h, kant, y = 330) => `<g class="riet" style="animation-delay:${-(x % 7) * .4}s"><path d="M${x} ${y}C${x} ${y - h * .6} ${x + kant * 2} ${y - h * .8} ${x + kant * 6} ${y - h}M${x} ${y}C${x + kant * 4} ${y - h * .4} ${x + kant * 14} ${y - h * .6} ${x + kant * 22} ${y - h * .62}"/><path class="pluim-rand" d="M${x + kant * 4} ${y - h + 22}L${x + kant * 7} ${y - h - 8}"/><path class="pluim" d="M${x + kant * 4} ${y - h + 22}L${x + kant * 7} ${y - h - 8}"/></g>`);
 const pol = (x, y, s = 1) => `<path class="pol" transform="translate(${x} ${y}) scale(${s})" d="M-14 2C-14-8-18-14-24-18-14-16-9-12-7-6-7-16-6-24 0-32 3-22 4-14 4-6 7-13 12-18 21-20 15-13 13-6 13 2z"/>`;
 const tulp = (x, y, k) => `<g class="wuif" transform="translate(${x} ${y})"><path d="M0 0V-26M0-6C-8-8-11-14-11-20-5-18-1-14 0-6" fill="#4fae4a" stroke="${INKT}" stroke-width="2.500" stroke-linejoin="round"/><path d="M-9-42-4-37 0-44 4-37 9-42C11-30 7-24 0-24S-11-30-9-42z" fill="${k}" stroke="${INKT}" stroke-width="2.500" stroke-linejoin="round"/></g>`;
 const bloem = (x, y, k) => `<g transform="translate(${x} ${y})"><path d="M0 0V-20" stroke="#3f8f43" stroke-width="4"/><g stroke="${INKT}" stroke-width="2">${[0, 72, 144, 216, 288].map(h => `<circle r="5.500" transform="translate(0 -24) rotate(${h}) translate(0 -7)" fill="${k}"/>`).join('')}<circle cy="-24" r="4.500" fill="#ffcc00"/></g></g>`;
@@ -86,7 +89,7 @@ const VIS = '<path d="M0 0C10-12 28-12 38-2L50-12V12L38 2C28 12 10 12 0 0z"/>';
 
 const glijder = (soort, sjaal) => vogeltje(soort, `<path d="M36 37C42 41 50 39 55 32L57 37C52 44 42 46 35 42z" fill="${sjaal}" stroke-width="2.500"/><path class="sjaal" d="M37 39 22 34 20 42 35 45z" fill="${sjaal}" stroke-width="2.500"/><path d="M20 57H46C49 57 50 55 50 53" fill="none" stroke-width="3.500"/>`);
 
-const bank = (d) => `<path class="oever lijn-dun" d="${d}V362H-10V300z"/><path class="oever-rand" d="${d}"/>`;
+const bank = IN3D.bank || (d => `<path class="oever lijn-dun" d="${d}V362H-10V300z"/><path class="oever-rand" d="${d}"/>`);
 
 // Drie werelden: de polder, het bos en de kust. Elke pagina kiest er één met data-wereld="..." op het welkomstblok.
 const WERELDEN = {
@@ -126,6 +129,8 @@ const WERELDEN = {
     schip: SCHIP,
   },
 };
+
+if (IN3D.plat) Object.keys(WERELDEN).forEach(n => { IN3D.plat[n] = Object.assign({}, WERELDEN[n]); Object.assign(WERELDEN[n], IN3D.werelden[n]); });
 
 function decorTekening(wereld){
   const w = WERELDEN[wereld];
@@ -182,7 +187,8 @@ function zetSeizoen(blok, maand, deel){
   document.querySelectorAll('.welkom').forEach(blok => {
     const d = document.createElement('div');
     d.className = 'decor'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = decorTekening(WERELDEN[blok.dataset.wereld] ? blok.dataset.wereld : 'polder');
+    d.innerHTML = bolMaken(decorTekening(WERELDEN[blok.dataset.wereld] ? blok.dataset.wereld : 'polder'));
+    if (IN3D.klaar) IN3D.klaar(d);
     blok.insertBefore(d, blok.firstChild);
     // Zeldzame vogels: altijd een geheimzinnige nacht, met noorderlicht.
     zetSeizoen(blok, nu.getMonth(), blok.dataset.dagdeel || dagdeel(nu));
@@ -248,13 +254,13 @@ function zetSeizoen(blok, maand, deel){
   if (voet){
     const school = (n, kl) => `<svg class="school ${kl}" viewBox="0 0 240 90" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<g transform="translate(${(i * 71) % 180} ${20 + (i * 43) % 56}) scale(${.6 + (i % 3) * .16})">${VIS}<circle cx="10" cy="-2" r="2.500" class="visoog"/></g>`).join('')}</svg>`;
     const wier = (x, h) => `<path class="wier" style="animation-delay:-${x % 5}s" d="M${x} 90C${x - 14} ${90 - h * .3} ${x + 14} ${90 - h * .6} ${x} ${90 - h}C${x + 22} ${90 - h * .5} ${x + 2} ${90 - h * .3} ${x + 12} 90z"/>`;
-    voet.insertAdjacentHTML('afterbegin', `<div class="voet-golf" aria-hidden="true">
+    voet.insertAdjacentHTML('afterbegin', bolMaken(`<div class="voet-golf" aria-hidden="true">
       <svg class="voet-water achter" viewBox="0 0 1440 34" preserveAspectRatio="none"><path d="${golfje(-120, 1560, 14, 160, 16)}V34H-120z"/></svg>
       <div class="voet-fuut"><svg viewBox="-4 -48 80 62"><path d="M2-2C6 14 56 16 72-6 60-4 52-10 40-10 32-10 28-14 26-20L25-32A9 9 0 0 0 9-34C10-26 12-24 12-18 10-12 2-10 2-2z" fill="#8a5a3c" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M12-18C10-12 4-9 4-3 16 4 30-4 26-20z" fill="#fff"/><path d="M9-34-3-29 10-26z" fill="#ff8a8a" stroke="${INKT}" stroke-width="2" stroke-linejoin="round"/><path d="M12-38 22-46 25-34z" fill="${INKT}"/><path d="M14-24C20-20 26-22 27-30L22-28z" fill="#d9722e"/><circle cx="16" cy="-32" r="2.200" fill="#e0263a"/></svg></div>
       <svg class="voet-water" viewBox="0 0 1440 34" preserveAspectRatio="none"><path d="${golfje(-120, 1560, 16, 120, 14)}V34H-120z"/></svg></div>
       <div class="zee" aria-hidden="true"><div class="zeelicht"></div>${school(9, 'geel')}${school(6, 'rood')}${Array.from({ length: 9 }, (_, i) => `<i class="bel" style="left:${(i * 37 + 9) % 96}%;--m:${8 + i % 4 * 5}px;animation-delay:-${i * 1.3}s;animation-duration:${7 + i % 3 * 2}s"></i>`).join('')}
       <svg class="zeebodem" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice">${[[60, 70], [84, 50], [300, 58], [322, 78], [345, 44], [860, 74], [884, 52], [1120, 66], [1144, 82]].map(r => wier(...r)).join('')}<path d="M0 74C160 52 300 78 480 70 680 62 820 82 980 70 1080 62 1140 66 1200 72V90H0z" fill="#ffdf8a" stroke="${INKT}" stroke-width="4"/>
-      <path d="M180-18 184-8 195-8 186-1 190 10 180 3 170 10 174-1 165-8 176-8z" transform="translate(0 78)" fill="#ff9440" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M0 0C-18-4-18-22 0-28 18-22 18-4 0 0zM0-2V-26M0-2-9-22M0-2 9-22" transform="translate(620 82)" fill="#ffb3a1" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/></svg></div>`);
+      <path d="M180-18 184-8 195-8 186-1 190 10 180 3 170 10 174-1 165-8 176-8z" transform="translate(0 78)" fill="#ff9440" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M0 0C-18-4-18-22 0-28 18-22 18-4 0 0zM0-2V-26M0-2-9-22M0-2 9-22" transform="translate(620 82)" fill="#ffb3a1" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/></svg></div>`));
   }
 
   if (voet && window.IntersectionObserver) new IntersectionObserver(l => voet.classList.toggle('stil', !l[l.length - 1].isIntersecting), { rootMargin: '120px' }).observe(voet);
