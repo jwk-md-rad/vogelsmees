@@ -50,3 +50,4 @@ Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op 
 ## Levende versiering
 - `js/decor.js`: de drie werelden in het welkomstblok. Kies er een met `data-wereld="polder"`, `"bos"` of `"kust"` op `<section class="welkom">`. Seizoen en moment van de dag gaan vanzelf; tik op de zon om het avond of nacht te maken. Ook de onderwaterwereld onderaan.
 - `js/leven.js`: vogeltjes op de draad, de uil in het menu, titels met losse letters en veertjes bij een tik. Puur versiering.
+- `js/decor-3d.js`: de 3D-look van alle achtergronden. **Terug naar de platte tekeningen:** zet bovenaan `ACHTERGROND = 'plat'` en hoog overal het `?v=`-nummer op. Vergelijken kan met `?achtergrond=plat` of `?achtergrond=3d` achter het adres.

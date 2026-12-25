@@ -178,7 +178,9 @@ const EV_PLEKKEN = {
     <path d="M-60 262 50 150 160 262z" fill="#855a55"/><g fill="#ffcc00" stroke-width="4"><circle cx="226" cy="50" r="8"/><circle cx="372" cy="96" r="7"/><circle cx="208" cy="96" r="5"/></g><path d="M-10 256C120 242 290 246 410 256V330H-10z" fill="#4a3a44"/><path d="M-10 292C30 280 60 300 96 290M310 296C340 284 370 300 410 288" stroke="#ff8a1c" stroke-width="9" fill="none"/>`
 };
 function eigenPlekSVG(id){
-  return `<svg class="ev-plek" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g stroke="${EV_INKT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${EV_PLEKKEN[id] || EV_PLEKKEN.tuin}</g></svg>`;
+  // In de 3D-look (js/decor-3d.js) worden de vlakken bol; anders blijft de tekening zoals hij is.
+  const bol = typeof bolMaken === 'function' ? bolMaken : (h => h);
+  return bol(`<svg class="ev-plek" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g stroke="${EV_INKT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${EV_PLEKKEN[id] || EV_PLEKKEN.tuin}</g></svg>`);
 }
 
 // ---- De spullen ----

@@ -66,14 +66,14 @@
   if (menu){
     uil = document.createElement('button');
     uil.type = 'button'; uil.className = 'uil'; uil.setAttribute('aria-label', 'Zeg oehoe tegen de uil');
-    uil.innerHTML = `<span class="uil-roep" aria-hidden="true">Oehoe!</span><svg viewBox="0 0 200 176" aria-hidden="true"><g stroke="${INKT}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    uil.innerHTML = (typeof bolMaken === 'function' ? bolMaken : h => h)(`<span class="uil-roep" aria-hidden="true">Oehoe!</span><svg viewBox="0 0 200 176" aria-hidden="true"><g stroke="${INKT}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
       <path d="M-20 150C40 136 110 146 204 132L206 146C120 160 50 154-20 170z" fill="#8a5a3c"/><path d="M150 138C164 126 170 112 186 106M170 122 160 108" fill="none" stroke-width="6"/><path d="M186 106c10-10 18-6 20 0-6 8-14 8-20 0zM160 108c-12-4-14-14-10-18 10 0 14 8 10 18z" fill="#7ccf63" stroke-width="3"/>
       <g class="uil-lijf"><path d="M42 40C40 26 38 18 34 8 48 10 58 16 66 22 82 16 98 16 114 22 122 16 132 10 146 8 142 18 140 26 138 40 148 62 150 96 138 122 128 142 110 150 90 150S52 142 42 122C30 96 32 62 42 40z" fill="#c98d5a"/>
       <path d="M62 92C62 78 118 78 118 92 122 122 112 142 90 142S58 122 62 92z" fill="#ffe9c9" stroke="none"/><path d="M76 98l6 6 6-6M92 98l6 6 6-6M68 112l6 6 6-6M84 112l6 6 6-6M100 112l6 6 6-6M76 126l6 6 6-6M92 126l6 6 6-6" fill="none" stroke="#b5733f" stroke-width="3.500"/>
       <path d="M40 74C28 96 32 122 50 132 56 112 54 88 40 74zM140 74C152 96 148 122 130 132 124 112 126 88 140 74z" fill="#9b6236"/>
       <g class="uil-ogen"><circle cx="66" cy="58" r="24" fill="#fff6e6"/><circle cx="114" cy="58" r="24" fill="#fff6e6"/><g class="pupil"><circle cx="66" cy="58" r="13" fill="#ffb300" stroke-width="3"/><circle cx="66" cy="58" r="6.500" fill="${INKT}" stroke="none"/><circle cx="69" cy="55" r="2.500" fill="#fff" stroke="none"/></g><g class="pupil"><circle cx="114" cy="58" r="13" fill="#ffb300" stroke-width="3"/><circle cx="114" cy="58" r="6.500" fill="${INKT}" stroke="none"/><circle cx="117" cy="55" r="2.500" fill="#fff" stroke="none"/></g></g>
       <g class="uil-dicht" fill="#c98d5a"><circle cx="66" cy="58" r="24"/><circle cx="114" cy="58" r="24"/><path d="M52 62q14 12 28 0M100 62q14 12 28 0" fill="none"/></g>
-      <path d="M90 64 81 76 90 90 99 76z" fill="#ffb300" stroke-width="3.500"/><path d="M70 150v-8M80 152v-8M102 152v-8M112 150v-8" stroke="#ffb300" stroke-width="7"/></g></g></svg>`;
+      <path d="M90 64 81 76 90 90 99 76z" fill="#ffb300" stroke-width="3.500"/><path d="M70 150v-8M80 152v-8M102 152v-8M112 150v-8" stroke="#ffb300" stroke-width="7"/></g></g></svg>`);
     menu.appendChild(uil);
     ogen = [].slice.call(uil.querySelectorAll('.pupil'));
     uil.addEventListener('click', () => { uil.classList.remove('roept'); void uil.offsetWidth; uil.classList.add('roept'); });
