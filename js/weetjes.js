@@ -282,7 +282,8 @@ const GEKKE_WEETJES = {
   'ross-meeuw': 'Ross\' meeuw is genoemd naar de poolreiziger James Clark Ross. Lang wist niemand waar deze meeuw broedde. Pas in 1905 werden zijn broedplekken ontdekt, in het noorden van Siberië.',
   'ivoormeeuw': 'De ivoormeeuw loopt ijsberen achterna. Hij eet de restjes op van hun prooi. En dat is niet alles: hij eet ook ijsberenpoep!',
   'koningseider': 'Het vrouwtje van de koningseider wordt in het Engels soms "queen eider" genoemd: de koninginne-eider. Zij is bruin en doet haar nest vol met haar eigen zachte veertjes.',
-  'roze-pelikaan': 'Pelikanen vissen samen. Ze zwemmen in de vorm van een hoefijzer en steken tegelijk hun snavel in het water. Zo kunnen de vissen niet weg! Eén pelikaan eet ongeveer een kilo vis per dag.'
+  'roze-pelikaan': 'Pelikanen vissen samen. Ze zwemmen in de vorm van een hoefijzer en steken tegelijk hun snavel in het water. Zo kunnen de vissen niet weg! Eén pelikaan eet ongeveer een kilo vis per dag.',
+  'maskergors': 'De maskergors van Breukelen werd ontdekt door iemand van 16 jaar die er langs fietste! Daarna is hij al meer dan 450 keer doorgegeven op waarneming.nl. Normaal zit deze vogel in de winter in China.'
 };
 
 function weetjeKnop(v){
