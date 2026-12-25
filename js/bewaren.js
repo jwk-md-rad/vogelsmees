@@ -42,14 +42,24 @@ function nieuweWaarnemingen(binnen){
 }
 
 // ---- Bestand ----
-function bewaarBestand(){
+// In de app op het beginscherm is er geen gewone download: daar kies je via het deelmenu waar het bestandje heen gaat.
+// Geeft true (bewaard), of false als je het deelmenu weer dichtdoet.
+async function bewaarBestand(){
   const inhoud = { soort: BEWAAR_SOORT, versie: 1, gemaakt: vandaagTekst(), waarnemingen: leesWaarnemingen() };
   const blob = new Blob([JSON.stringify(inhoud, null, 1)], { type: 'application/json' });
+  if (inApp() && navigator.canShare){
+    const bestand = new File([blob], `mijn-vogels-${vandaagTekst()}.json`, { type: 'application/json' });
+    if (navigator.canShare({ files: [bestand] })){
+      try { await navigator.share({ files: [bestand] }); return true; }
+      catch (fout) { if (fout.name === 'AbortError') return false; }
+    }
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `mijn-vogels-${vandaagTekst()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  return true;
 }
 
 function leesBestand(bestand){
@@ -110,11 +120,11 @@ function bewaarBlok(el, vraagEl){
     <p class="bewaar-melding" id="bewaar-melding" role="status"></p>`;
   const melding = t => { el.querySelector('#bewaar-melding').innerHTML = t; };
 
-  el.querySelector('#bewaar-bestand').addEventListener('click', () => {
+  el.querySelector('#bewaar-bestand').addEventListener('click', async () => {
     const n = leesWaarnemingen().length;
     if (!n){ melding('Je lijst is nog leeg. Zet eerst een vogel erin!'); return; }
-    bewaarBestand();
-    melding(`Gelukt! Het bestandje staat bij je downloads. Er staan ${n} ${n === 1 ? 'vogel' : 'vogels'} in.`);
+    if (!await bewaarBestand()) return;
+    melding(`Gelukt! ${inApp() ? 'Het bestandje is bewaard.' : 'Het bestandje staat bij je downloads.'} Er staan ${n} ${n === 1 ? 'vogel' : 'vogels'} in.`);
   });
 
   el.querySelector('#terug-bestand').addEventListener('change', e => {

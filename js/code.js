@@ -208,20 +208,21 @@ function codeBlok(el){
     el.innerHTML = code ? `
       <h2>Mijn geheime code</h2>
       <p class="code-groot" aria-label="Je code">${esc(code)}</p>
-      <p>Schrijf hem op! Typ hem op een andere computer in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels en je <a href="eigen-vogel.html">eigen vogel</a> en <a href="over-mij.html">Over mij</a>.
+      <p>Schrijf hem op! Typ hem op een andere computer of telefoon in bij <b>Mijn vogels</b>, dan zie je daar ook al je vogels en je <a href="eigen-vogel.html">eigen vogel</a> en <a href="over-mij.html">Over mij</a>.
          Vertel hem niet aan anderen: met de code kan je lijst veranderd worden.</p>
-      <div class="knoppen"><button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
+      <div class="knoppen"><button class="knop klein" type="button" id="code-kopieer">Kopieer mijn code</button>
+        <button class="knop klein blauw" type="button" id="code-nu">Nu bijwerken</button>
         <button class="knop klein blauw" type="button" id="code-uit">Code van deze computer halen</button></div>
       <details class="code-zelf" id="code-ander"><summary>Een andere code intypen</summary>
         <form id="code-form">
           <span>Heb je op een andere computer al een code gemaakt? Typ hem hier in. De vogels van deze computer gaan dan mee naar die code.</span>
           <label class="code-vak"><span class="verborgen">Je code</span><input id="code-in" placeholder="bijvoorbeeld blauwe-mees-zingt-417" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-          <button class="knop klein blauw" type="submit">Gebruik deze code</button>
+          <div class="knoppen"><button class="knop klein wit-knop" type="button" id="code-plak">Plak mijn code</button><button class="knop klein blauw" type="submit">Gebruik deze code</button></div>
         </form>
       </details>
       <p class="bewaar-melding" id="code-melding" role="status">${melding}</p>` : `
       <h2>Mijn geheime code</h2>
-      <p>Met een geheime code zie je je vogels op elke computer. Je hoeft geen account te maken.</p>
+      <p>Met een geheime code zie je je vogels op elke computer en telefoon. Je hoeft geen account te maken.</p>
       <div class="bewaar-stappen">
         <div class="bewaar-stap">
           <b>Ik heb nog geen code</b>
@@ -238,12 +239,16 @@ function codeBlok(el){
         <form class="bewaar-stap" id="code-form">
           <b>Ik heb al een code</b>
           <label class="code-vak"><span class="verborgen">Je code</span><input id="code-in" placeholder="bijvoorbeeld blauwe-mees-zingt-417" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-          <button class="knop blauw" type="submit">Gebruik mijn code</button>
+          <div class="knoppen"><button class="knop klein wit-knop" type="button" id="code-plak">Plak mijn code</button><button class="knop klein blauw" type="submit">Gebruik mijn code</button></div>
         </form>
       </div>
       <p class="bewaar-melding" id="code-melding" role="status">${melding}</p>`;
     const m = t => { el.querySelector('#code-melding').innerHTML = t; };
     if (code){
+      el.querySelector('#code-kopieer').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(code); m('Gekopieerd! In de app op je beginscherm kan je hem plakken.'); }
+        catch { m('Kopiëren lukt hier niet. Schrijf hem op en typ hem over.'); }
+      });
       el.querySelector('#code-nu').addEventListener('click', () => { m('Even bijwerken…'); bijwerken().then(r => m(klaarTekst(r)), fout); });
       el.querySelector('#code-uit').addEventListener('click', () => {
         // Over mij en je eigen vogel horen bij de code: nog één keer opsturen en dan van deze computer halen.
@@ -260,6 +265,17 @@ function codeBlok(el){
         start(code, true, true);
       });
     }
+    // Plakken: de iPhone vraagt zelf nog even of het mag. Lijkt het op een code, dan gaan we meteen door.
+    el.querySelector('#code-plak').addEventListener('click', async () => {
+      const vak = el.querySelector('#code-in');
+      let tekst = '';
+      try { tekst = await navigator.clipboard.readText(); }
+      catch { vak.focus(); m('Plakken lukte niet. Hou je vinger op het vakje en kies <b>Plak</b>, of typ je code.'); return; }
+      const geplakt = netteCode(tekst);
+      if (geplakt.length > 80 || !/^([a-z]+-){2,}.*\d/.test(geplakt)){ vak.focus(); m('Er is nog geen code gekopieerd. Tik eerst in Safari op <b>Kopieer mijn code</b>, of typ hem hier.'); return; }
+      vak.value = geplakt;
+      el.querySelector('#code-form').requestSubmit();
+    });
     el.querySelector('#code-form').addEventListener('submit', e => {
         e.preventDefault();
         const code = netteCode(el.querySelector('#code-in').value);
@@ -289,6 +305,7 @@ function codeBlok(el){
         if (mij) vergeetMij('');
         if (eigen) vergeetEigen('');
         teken(nieuw ? 'Je code is klaar! Schrijf hem nu meteen op.' : 'Gelukt! ' + (r.erbij > 0 ? erbijTekst(r.erbij) : 'Je lijst was al compleet.'));
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' }); // het blok werd korter: laat zien dat het gelukt is
       });
     }).catch(e => { localStorage.removeItem(CODE_OPSLAG); teken(); fout(e); });
   }
@@ -302,6 +319,14 @@ function codeBlok(el){
   }
   if (mijnCode()) bijwerken().then(r => { if (r && r.erbij > 0) teken('Bijgewerkt van je andere computer! ' + erbijTekst(r.erbij)); }, () => {});
 }
+
+// Een app op het beginscherm blijft soms dagen open staan zonder te laden. Kom je terug, dan halen we de lijst weer op.
+let laatstBijgewerkt = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !mijnCode() || Date.now() - laatstBijgewerkt < 120000) return;
+  laatstBijgewerkt = Date.now();
+  bijwerken().catch(() => {});
+});
 
 // Op pagina's zonder het blok (zoals Mijn kaart) toch even bijwerken.
 if (!document.getElementById('code-blok') && mijnCode()) bijwerken().catch(() => {});

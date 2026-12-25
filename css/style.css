@@ -819,34 +819,18 @@ footer a{color:#fff}
 .ev-ding b{overflow-wrap:anywhere;hyphens:auto}
 .ev-ruit{font-size:13px;line-height:1;letter-spacing:2px;color:var(--rood)}
 
-/* ---- Topspot ---- */
-.menu a:nth-child(12){--m:#cfdcec}
-@media(max-width:760px){ /* elf knoppen: zes boven, vijf onder */
-  .menu{grid-template-columns:repeat(30,1fr)}
-  .menu a:nth-child(n){grid-column:span 5}
-  .menu a:nth-child(n+7){grid-column:span 6}
+/* ---- Vogelspot als app op het beginscherm ---- */
+.app-reclame{display:flex;align-items:center;gap:22px}
+.app-reclame img{border-radius:22px;border:4px solid var(--inkt);box-shadow:0 5px 0 var(--inkt);flex:none}
+.blok.app-reclame h2{margin:0 0 8px}.app-reclame p{margin:0 0 12px}
+.blok.app-start{margin-bottom:34px}
+.app-start p{margin:0 0 14px;max-width:44em}
+.app-stappen{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:stap}
+.app-stappen li{counter-increment:stap;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:3px solid var(--inkt);border-radius:18px;padding:12px 14px;font-weight:700}
+.app-stappen li::before{content:counter(stap);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:22px/1 var(--titel);background:var(--geel);border:3px solid var(--inkt)}
+.app-stappen svg{width:1.5em;height:1.5em;vertical-align:-.4em;margin:0 .1em}
+.app-stappen small{display:block;font-size:14.5px;font-weight:600}
+@media(max-width:520px){.app-reclame{align-items:flex-start;gap:14px}.app-reclame img{width:68px;height:68px;border-radius:16px}}
+@media(display-mode:standalone){
+  html{background:var(--blauw)} /* de rand rond de pagina heeft dan dezelfde kleur als de bovenbalk */
 }
-.top-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700}
-.top-pin .pin-rondje{display:grid;place-items:center;background:#fff;font:400 20px/1 var(--titel)}
-.top-pin.top-3 .pin-rondje{background:var(--geel)}
-.top-lijst{list-style:none;margin:0;padding:0}
-.top-lijst>li{padding:14px 0;border-bottom:3px dashed var(--zacht)}
-.top-lijst>li:last-child{border-bottom:0}
-.top-rij{display:flex;align-items:center;gap:14px;width:100%;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.top-rij:hover b{color:var(--blauw-donker);text-decoration:underline}
-.top-nr{flex:none;display:grid;place-items:center;width:46px;height:46px;border:3px solid var(--inkt);border-radius:50%;background:#fff;font:400 18px/1 var(--titel)}
-.top-lijst>li:nth-child(-n+3) .top-nr{background:var(--geel)}
-.top-naam{flex:1;min-width:0}
-.top-naam b{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
-.top-aantal{flex:none;text-align:center;font-weight:800;font-size:14px;line-height:1.1}
-.top-aantal strong{display:block;font:400 26px/1 var(--titel);color:var(--blauw-donker)}
-.top-lijst details{margin:8px 0 0 60px}
-.top-lijst summary{cursor:pointer;font-weight:800;color:var(--blauw-donker);padding:6px 0}
-.top-soorten{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.top-soorten>*{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:3px 12px;font:700 15px/1.2 var(--tekst);color:var(--inkt);background:#fff;border:2.5px solid var(--inkt);border-radius:99px}
-.top-soorten button{padding-left:4px;cursor:pointer}
-.top-soorten button:hover{background:var(--zacht)}
-.top-soorten .nieuw{background:#fff0b0}
-.top-soorten img.mini,.top-soorten svg{width:30px;height:30px;border-radius:50%}
-.top-bron{margin:22px 0 0;font-size:15px}
-@media(max-width:760px){.top-lijst details{margin-left:0}}
