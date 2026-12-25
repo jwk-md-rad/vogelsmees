@@ -21,6 +21,8 @@ function leesWaarnemingen(){ try { return JSON.parse(localStorage.getItem(OPSLAG
 function bewaarWaarnemingen(lijst){ try { localStorage.setItem(OPSLAG, JSON.stringify(lijst)); } catch {} }
 function gezieneSoorten(){ return new Set(leesWaarnemingen().map(w => w.vogel)); }
 
+// Geopend als app vanaf het beginscherm? Zo'n app heeft op de iPhone een eigen opslag, los van Safari.
+const inApp = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 // Zonder accenten en hoofdletters, zodat "cettis" ook Cetti's zanger vindt.
