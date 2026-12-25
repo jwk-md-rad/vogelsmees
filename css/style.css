@@ -205,6 +205,9 @@ h2{font-size:clamp(22px,2.8vw,30px);margin:44px 0 18px}
 .vandaag-tekst{padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .vandaag-tekst p{margin:0}.vandaag-tekst h2{margin:0;font-size:clamp(22px,2.4vw,28px);-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
 .lint{background:var(--rood);color:#fff;font-weight:900;font-size:14px;padding:4px 24px 4px 12px;margin-left:-20px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
+.sticker .lint,.gk .lint{align-self:flex-start}
+.sticker .lint{margin-left:-15px;padding-left:15px}
+.gk .lint{margin-left:-28px;padding-left:28px}
 @media(max-width:520px){.vandaag{grid-template-columns:minmax(0,1fr)}.vandaag-foto{border-right:0;border-bottom:4px solid var(--inkt);min-height:0;aspect-ratio:3/2}}
 .nu-te-zien{background:#fff4c2}
 .nu-rij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-bottom:18px}
@@ -347,6 +350,7 @@ a.tag:hover{background:var(--geel)}
   .gk{grid-template-columns:minmax(0,1fr);min-height:0}
   .grote-foto{border-right:0;border-bottom:5px solid var(--inkt);min-height:0;aspect-ratio:4/3}
   .gk-tekst{padding:20px 18px 28px}
+  .gk .lint{margin-left:-18px;padding-left:18px}
 }
 
 /* ---- Feest: een ei dat uitkomt ---- */

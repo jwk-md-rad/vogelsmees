@@ -26,6 +26,13 @@ document.addEventListener('error', e => {
   bak.firstChild.classList.add('nood'); img.replaceWith(bak.firstChild);
 }, true);
 
+// ---- Vogel van de dag: elke dag een andere uit de Top 100 ----
+function vogelVanDeDag(){
+  const n = new Date(), dag = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
+  return VOGELS[(dag * 37) % VOGELS.length];
+}
+function dagLint(v){ return v === vogelVanDeDag() ? '<span class="lint">Vogel van de dag</span>' : ''; }
+
 // ---- Eén kaartje ----
 function vogelKaartje(v, gezien, opties = {}){
   const zag = gezien.has(v.id), tekst = opties.tekst || v.weetje;
@@ -34,7 +41,7 @@ function vogelKaartje(v, gezien, opties = {}){
     ${zag ? '<span class="stempel">GEZIEN</span>' : ''}
     <button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(v.naam.toLowerCase())}">${plaatje(v)}</button>
     <div class="sticker-tekst">
-      ${label}
+      ${dagLint(v)}${label}
       <div class="kop-rij"><h3>${v.naam}</h3><span class="groep-stip" title="${GROEPEN[v.groep]}">${icoon(v.groep)}</span></div>
       <p class="kort">${tekst}</p>
       ${tekst.length > 135 ? `<button type="button" class="lees-meer" data-open="${v.id}">Lees verder</button>` : ''}
@@ -135,7 +142,7 @@ const groteKaart = (function () {
     el.innerHTML = `<div class="gk groep-${v.groep}${v.niveau ? ' zeldzaam niveau-' + v.niveau : ''} ${kant > 0 ? 'van-rechts' : kant < 0 ? 'van-links' : ''}">
       <div class="grote-foto">${v.foto ? `<img src="${fotoMaat(v, 960)}" data-vol="${v.foto.src}" data-soort="${v.id}" alt="${esc(v.naam)}" style="background-image:url('${v.foto.src.replace(/'/g, '%27')}')">` : vogelSVG(v)}</div>
       <div class="gk-tekst">
-        ${v.niveau ? `<span class="label-zeldzaam"><span class="ruitjes" aria-hidden="true">${'◆'.repeat(v.niveau)}</span> ${NIVEAUS[v.niveau]}</span>` : ''}
+        ${dagLint(v)}${v.niveau ? `<span class="label-zeldzaam"><span class="ruitjes" aria-hidden="true">${'◆'.repeat(v.niveau)}</span> ${NIVEAUS[v.niveau]}</span>` : ''}
         <h2>${v.naam}</h2><i class="latijn">${esc(v.latijn || '')}</i>
         <div class="gk-tags"><span class="tag">${icoon(v.groep)} ${GROEPEN[v.groep]}</span>${f ? `<a class="tag" href="soorten.html?familie=${f.latijn}">Familie: ${esc(f.naam)}</a>` : ''}</div>
         <p>${v.weetje}</p>
