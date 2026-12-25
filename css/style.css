@@ -245,10 +245,9 @@ em .letter::after{background-image:linear-gradient(#fff27a,#ffd21a 47%,#ffb800 4
 @keyframes zwaai{from{transform:rotate(-8deg)}to{transform:rotate(13deg)}}
 @keyframes wiebel{50%{transform:translateY(-7px) rotate(1.5deg)}}
 @keyframes hup{30%{transform:translateY(-46px) rotate(-9deg) scale(1.04,1.08)}65%{transform:translateY(0) scale(1.12,.84)}}
-.wolkje{position:relative;order:1;background:var(--kaart);color:var(--inkt);border:4px solid var(--inkt);border-radius:20px;padding:11px 15px;font-weight:800;font-size:16px;line-height:1.28;text-align:center;margin-bottom:14px;box-shadow:4px 4px 0 var(--inkt)}
-.wolkje::before,.wolkje::after{content:"";position:absolute;left:56%;border:solid transparent}
-.wolkje::before{top:100%;border-width:20px 0 0 22px;border-top-color:var(--inkt)}
-.wolkje::after{top:calc(100% - 3px);left:calc(56% + 5px);border-width:14px 0 0 14px;border-top-color:var(--kaart)}
+.wolkje{position:relative;order:1;background:var(--kaart);color:var(--inkt);border:4px solid var(--inkt);border-radius:20px;padding:11px 15px;font-weight:800;font-size:16px;line-height:1.28;text-align:center;align-self:flex-start;margin-bottom:-6px;z-index:1;box-shadow:4px 4px 0 var(--inkt)}
+/* het puntje wijst naar de snavel: de koolmees kijkt naar links */
+.wolkje::after{content:"";position:absolute;top:100%;left:14px;width:46px;height:54px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 54'%3E%3Cpath d='M16 0 6 48 42 0' fill='%23fff' stroke='%231a1b2e' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .noot{position:absolute;top:42%;z-index:3;font:900 34px/1 var(--tekst);color:var(--geel);-webkit-text-stroke:5px var(--inkt);paint-order:stroke fill;opacity:0;animation:noot 1.8s ease-out;pointer-events:none}
 @keyframes noot{15%{opacity:1}to{opacity:0;transform:translate(26px,-130px) rotate(24deg)}}
 @media(max-width:760px){
@@ -259,11 +258,10 @@ em .letter::after{background-image:linear-gradient(#fff27a,#ffd21a 47%,#ffb800 4
   .welkom h1{-webkit-text-stroke-width:9px;text-shadow:0 5px 0 var(--inkt);font-size:clamp(30px,9.6vw,44px)}
   .welkom p{font-size:17px;margin:14px 0}
   .welkom>div:not(.decor):not(.mees),.welkom[data-wereld="bos"]>div:not(.decor):not(.mees){padding-bottom:84px;align-self:stretch}
-  .mees{flex-direction:row;align-items:center;justify-content:flex-end;gap:16px;margin:0 -6px -12px 0}
+  .mees{flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:12px;margin:0 -6px -12px 0}
   .mees>svg{width:46%;max-width:180px;flex:none}
-  .wolkje{margin:0 0 60px;font-size:15px}
-  .wolkje::before{top:auto;bottom:12px;left:100%;border-width:20px 0 0 20px;border-color:transparent transparent transparent var(--inkt);border-width:9px 0 9px 15px}
-  .wolkje::after{top:auto;bottom:15px;left:calc(100% - 2px);border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--kaart)}
+  .wolkje{align-self:flex-end;margin:0 0 calc(min(25.6%,100px) - 25px);font-size:15px}
+  .wolkje::after{top:auto;bottom:8px;left:100%;width:24px;height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath d='M0 3 21 16 0 23' fill='%23fff' stroke='%231a1b2e' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E")}
   .hemellicht{width:58px;height:58px;right:5%;top:12px}.hemel{top:42px;right:calc(5% + 29px)}
   .hemellicht,.nacht .hemellicht{box-shadow:0 0 0 7px rgba(255,240,150,.4)}.schemer .hemellicht{top:34px}.schemer .hemel{top:64px}
   .welkom h1{padding-right:44px}
