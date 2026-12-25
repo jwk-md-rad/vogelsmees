@@ -2,11 +2,13 @@
 // De gegevens staan in topspot/1.json t/m 12.json. Die maakt tools/topspot.mjs.
 // Safari 16: alles in functies, nooit functies in een los blok { }.
 (function () {
-  const TOON = 20, DICHTBIJ_KM = 30;
+  const TOON = 50, DICHTBIJ_KM = 30;
   const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   const $ = id => document.getElementById(id);
   const kaart = maakKaart($('kaart'));
   const laag = L.layerGroup().addTo(kaart);
+  const zoomKlas = () => $('kaart').classList.toggle('ver', kaart.getZoom() < 9);
+  kaart.on('zoomend', zoomKlas); zoomKlas();
   let maand = new Date().getMonth() + 1, gegevens = null, ik = null, lijst = [], pinnen = [];
 
   // Onze eigen vogels herkennen, op de wetenschappelijke naam en anders op de Nederlandse.
@@ -34,7 +36,7 @@
 
     $('intro').textContent = gegevens.plekken.length ? `Waar kun je in ${naam} het best gaan vogelen? Op deze plekken zagen vogelaars in eerdere jaren de meeste soorten.` : '';
     $('top-blok').hidden = !lijst.length;
-    $('top-kop').textContent = ik ? `Dichtbij in ${naam}` : `Topspots in ${naam}`;
+    $('top-kop').textContent = ik ? `Dichtbij in ${naam}` : `Top ${lijst.length} in ${naam}`;
     $('top-lijst').innerHTML = lijst.map((p, i) => {
       const nieuw = nieuwOp(p, gezien);
       const extra = [ik ? `${Math.round(afstand(p))} km hiervandaan` : '', nieuw ? `${nieuw} die jij nog niet zag` : ''].filter(Boolean).join(' · ');
@@ -43,7 +45,7 @@
     }).join('');
 
     $('top-melding').textContent = ik && !lijst.length ? `Binnen ${DICHTBIJ_KM} km staat geen topspot. Kijk bij Heel Nederland.` : '';
-    if (lijst.length) kaart.fitBounds(L.latLngBounds(lijst.map(p => [p.lat, p.lng]).concat(ik ? [ik] : [])), { padding: [50, 50], maxZoom: 12 });
+    if (lijst.length) kaart.fitBounds(L.latLngBounds(lijst.map(p => [p.lat, p.lng]).concat(ik ? [ik] : [])), { paddingTopLeft: [28, 64], paddingBottomRight: [28, 12], maxZoom: 12 });
     else if (ik) kaart.setView(ik, 10);
   }
 
@@ -59,7 +61,7 @@
   function laad(m){
     maand = m;
     $('maanden').innerHTML = MAANDEN.map((n, i) => `<button type="button" data-maand="${i + 1}" aria-label="${n}" aria-pressed="${i + 1 === m}">${i === 2 ? 'mrt' : n.slice(0, 3)}</button>`).join('');
-    fetch(`topspot/${m}.json?v=50`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    fetch(`topspot/${m}.json?v=51`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       if (m !== maand) return; // intussen een andere maand gekozen
       gegevens = d;
       $('top-bron').innerHTML = `Geteld: soorten met minstens 3 meldingen in deze maand, in ${d.jaren[0]} tot en met ${d.jaren[1]}. Gele vogels zag jij nog niet. Een speldje staat ongeveer goed, tot een paar kilometer ernaast. Waar veel mensen kijken, worden ook meer vogels gemeld. Bron: <a href="https://doi.org/10.15468/5nilie" target="_blank" rel="noopener">Observation.org</a> (<a href="https://waarneming.nl" target="_blank" rel="noopener">waarneming.nl</a>) via GBIF, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.nl" target="_blank" rel="noopener">CC BY-NC 4.0</a>.`;
