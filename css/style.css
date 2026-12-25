@@ -102,9 +102,11 @@ main>h1{font-size:clamp(30px,5vw,48px)}
 .welkom h1.letters{-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 7px 0 rgba(26,27,46,.28))}
 .letters>span{display:block;isolation:isolate}
 .woord{display:inline-block;white-space:nowrap}
-.letter{position:relative;display:inline-block;padding:.04em 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-image:linear-gradient(#fff 48%,#cdeaff 49%,#8ecbf7);animation:letter .55s var(--veer) backwards;transition:translate .25s var(--veer)}
-em .letter{background-image:linear-gradient(#fff27a,#ffd21a 47%,#ffb800 48%,#ff9a1f)}
-.letter::before{content:attr(data-l);position:absolute;inset:0;padding:inherit;z-index:-1;-webkit-text-fill-color:var(--inkt);-webkit-text-stroke:.2em var(--inkt);stroke-linejoin:round;text-shadow:0 .05em 0 var(--inkt),0 .1em 0 var(--inkt)}
+/* rand (::before) en kleur (::after) apart: een letter die beweegt legt anders zijn eigen rand over zijn kleur */
+.letter{position:relative;display:inline-block;padding:.04em 0;-webkit-text-fill-color:transparent;animation:letter .55s var(--veer) backwards;transition:translate .25s var(--veer)}
+.letter::after{content:attr(data-l);position:absolute;inset:0;padding:inherit;z-index:1;pointer-events:none;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-image:linear-gradient(#fff 48%,#cdeaff 49%,#8ecbf7)}
+em .letter::after{background-image:linear-gradient(#fff27a,#ffd21a 47%,#ffb800 48%,#ff9a1f)}
+.letter::before{content:attr(data-l);position:absolute;inset:0 0 -8px;padding:inherit;z-index:-1;-webkit-text-fill-color:var(--inkt);-webkit-text-stroke:.2em var(--inkt);stroke-linejoin:round;text-shadow:0 .05em 0 var(--inkt),0 .1em 0 var(--inkt)}
 .letter:hover{translate:0 -6px}
 @keyframes letter{from{opacity:0;transform:translateY(-46px) rotate(-16deg) scale(1.5)}}
 .welkom:not(.schemer):not(.nacht)>div:not(.decor):not(.mees)>p:not(.teller-zeldzaam),.welkom:not(.schemer):not(.nacht) #hallo p{text-shadow:0 0 7px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
