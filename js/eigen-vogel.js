@@ -244,6 +244,14 @@ const SPULLEN = [
   { soort: 'plek', id: 'nacht', naam: 'Nacht', doel: ['uilen', 1] },
   { soort: 'plek', id: 'ruimte', naam: 'Ruimte', doel: ['soorten', 150] }
 ];
+// Super en mega zeldzame vogels zie je bijna nooit. Die pakken verdien je daarom ook met een gewoon doel
+// (wens Jakob, 25 dec 2026). Wie de vogel echt ziet, krijgt het pak natuurlijk ook.
+const EV_MAKKELIJKER = {
+  'roze-pelikaan': ['groep', 8, 'water'], koningseider: ['groep', 12, 'water'], korhoen: ['groep', 8, 'weide'], 'ross-meeuw': ['groep', 6, 'kust'],
+  lammergier: ['groep', 5, 'roof'], scharrelaar: ['groep', 12, 'bos'], 'roze-spreeuw': ['groep', 12, 'tuin'], sneeuwuil: ['seizoen', 10, 'winter'], 'rode-rotslijster': ['soorten', 30],
+  roodkeelnachtegaal: ['groep', 16, 'tuin'], haakbek: ['seizoen', 20, 'winter'], rotskruiper: ['soorten', 60]
+};
+SPULLEN.forEach(s => { if (s.soort === 'pak' && EV_MAKKELIJKER[s.id]){ s.doel = EV_MAKKELIJKER[s.id]; s.ofVogel = s.id; } });
 const evSleutel = s => s.soort + ':' + s.id;
 
 // ---- Verdienen ----
@@ -264,8 +272,10 @@ function eigenTelling(lijst){
     dagen: () => new Set(lijst.map(w => w.datum)).size
   };
 }
-function eigenDoelTekst([wat, n, welke]){
-  if (wat === 'vogel') return `Zie een ${ALLE_VOGELS.find(v => v.id === welke).naam.toLowerCase()}`;
+const evEen = id => { const n = ALLE_VOGELS.find(v => v.id === id).naam; return 'een ' + (n.startsWith('Ross') ? n : n.toLowerCase()); };
+function eigenDoelTekst(s){ return evDoelTekst(s.doel) + (s.ofVogel ? `, of ${evEen(s.ofVogel)}` : ''); }
+function evDoelTekst([wat, n, welke]){
+  if (wat === 'vogel') return `Zie ${evEen(welke)}`;
   if (wat === 'groep') return `Zie ${n} verschillende ${EV_GROEP[welke]}`;
   if (wat === 'zeldzaam') return n === 1 ? 'Zie een zeldzame vogel' : `Zie ${n} verschillende zeldzame vogels`;
   if (wat === 'uilen') return n === 1 ? 'Zie een uil' : `Zie ${n} verschillende uilen`;
@@ -280,7 +290,7 @@ function eigenSpullen(lijst = leesWaarnemingen()){
   return SPULLEN.map(s => {
     if (!s.doel) return Object.assign({ stand: 0, nodig: 0, verdiend: true }, s);
     const stand = t[s.doel[0]](s.doel[2]), nodig = s.doel[1];
-    return Object.assign({ stand: Math.min(stand, nodig), nodig, verdiend: stand >= nodig }, s);
+    return Object.assign({ stand: Math.min(stand, nodig), nodig, verdiend: stand >= nodig || !!(s.ofVogel && t.vogel(s.ofVogel)) }, s);
   });
 }
 // Wat verdien je met deze nieuwe lijst, dat je met de oude nog niet had?
