@@ -58,6 +58,6 @@ Zo'n app heeft op de iPhone een eigen opslag, los van Safari. Vogels gaan mee me
 - `js/decor-3d.js`: de 3D-look van alle achtergronden. **Terug naar de platte tekeningen:** zet bovenaan `ACHTERGROND = 'plat'` en hoog overal het `?v=`-nummer op. Vergelijken kan met `?achtergrond=plat` of `?achtergrond=3d` achter het adres.
 
 ## Topspot
-`topspot.html` toont de plekken waar de afgelopen 48 uur de meeste soorten zijn gemeld (bron: eBird).
-`.github/workflows/topspot.yml` draait elke 3 uur `tools/topspot.mjs` en zet het resultaat op de tak `topspot-data`.
-Nodig: het geheim `EBIRD_KEY` in de repo-instellingen, en `main` als standaardtak (geplande workflows draaien alleen vanaf de standaardtak).
+`topspot.html` toont per maand de plekken waar in eerdere jaren de meeste soorten zijn gemeld.
+De bestanden in `topspot/` maakt `tools/topspot.mjs` uit de gegevens van Observation.org (waarneming.nl) bij GBIF
+(https://doi.org/10.15468/5nilie, CC BY-NC 4.0). Eén keer per jaar opnieuw draaien met nieuwe jaren is genoeg.

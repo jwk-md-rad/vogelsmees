@@ -74,8 +74,12 @@ for (const maand of maanden) {
   const over = [];
   for (const p of plekken) if (!over.some(q => km(p, q) < MIN_KM)) over.push(p);
 
-  const keys = [...new Set(over.flatMap(p => p.soorten))], nr = new Map(keys.map((k, i) => [k, i]));
-  const soorten = (await samen(keys, soortNaam)).map(s => [s.naam, s.latijn]);
-  await writeFile(`topspot/${maand}.json`, JSON.stringify({ maand, jaren: JAREN, soorten, plekken: over.map(p => ({ ...p, soorten: p.soorten.map(k => nr.get(k)) })) }));
+  // Kruisingen ('Anser anser x Branta canadensis') zijn geen soort, dus die gaan eruit.
+  const keys = [...new Set(over.flatMap(p => p.soorten))], info = await samen(keys, soortNaam);
+  const echt = keys.map((k, i) => [k, info[i]]).filter(x => !x[1].latijn.includes(' x ')), nr = new Map(echt.map(([k], i) => [k, i]));
+  const soorten = echt.map(([, s]) => [s.naam[0].toUpperCase() + s.naam.slice(1), s.latijn]);
+  over.forEach(p => { p.soorten = p.soorten.filter(k => nr.has(k)).map(k => nr.get(k)); });
+  over.sort((a, b) => b.soorten.length - a.soorten.length);
+  await writeFile(`topspot/${maand}.json`, JSON.stringify({ maand, jaren: JAREN, soorten, plekken: over }));
   console.log(maand, over.length, 'plekken;', over.slice(0, 6).map(p => `${p.naam} (${p.soorten.length})`).join(', '));
 }
