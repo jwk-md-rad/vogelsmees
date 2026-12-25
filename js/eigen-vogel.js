@@ -174,6 +174,14 @@ const EV_PLEKKEN = {
   kasteel: `<rect width="400" height="320" fill="#ffd3e6" stroke="none"/>${evZon()}${evWolk(150, 22, .9)}<path d="M-10 216C100 190 300 190 410 216V330H-10z" fill="#a9dd6c"/>
     <path d="M36 252V120H52V134H68V120H84V134H100V120H116V252zM284 252V120H300V134H316V120H332V134H348V120H364V252z" fill="#c3c9da"/><path d="M8 252V84H60V252zM340 252V84H392V252z" fill="#d9deea"/><path d="M0 84 34 26 68 84zM332 84 366 26 400 84z" fill="#6a5fd0"/><path d="M34 26V2L58 10 34 18M366 26V2L390 10 366 18" fill="#e0263a"/><path d="M26 130V112A8 8 0 0 1 42 112V130zM358 130V112A8 8 0 0 1 374 112V130z" fill="#33333f"/><path d="M116 252V172H284V252z" fill="#c3c9da"/><path d="M116 172V156H134V172H152V156H170V172H188V156H212V172H230V156H248V172H266V156H284V172z" fill="#c3c9da"/>
     <path d="M-10 256C120 240 290 244 410 256V330H-10z" fill="#7cc84f"/>${evBloem(28, 284, '#ff5f7e')}${evBloem(368, 280, '#fff')}`,
+  regenboog: `<rect width="400" height="320" fill="#a8e2ff" stroke="none"/><g fill="none" stroke-width="17">${['#ff4d5e', '#ff9a3c', '#ffdf3d', '#5fd068', '#3fa8f7', '#8a5cf0'].map((k, i) => `<path d="M${14 + i * 16} 262C${14 + i * 16} ${-50 + i * 20} ${386 - i * 16} ${-50 + i * 20} ${386 - i * 16} 262" stroke="${k}"/>`).join('')}</g>
+    <path d="M-10 236C100 216 300 216 410 236V330H-10z" fill="#8fdc6a"/><path d="M-6 250a24 24 0 0 1 22-36 32 32 0 0 1 60-6 26 26 0 0 1 36 20 18 18 0 0 1-6 26zM294 254a18 18 0 0 1-2-26 26 26 0 0 1 34-20 32 32 0 0 1 60 6 24 24 0 0 1 22 40z" fill="#fff"/><path d="M-10 272C120 256 290 260 410 272V330H-10z" fill="#74c95e"/>${evBloem(30, 290, '#ff5f7e')}${evBloem(366, 288, '#ffcc00')}`,
+  boerderij: `<rect width="400" height="320" fill="#a8e2ff" stroke="none"/>${evZon()}${evWolk(190, 24, .9)}<path d="M-10 206C100 180 300 186 410 206V330H-10z" fill="#ffd968"/><path d="M20 226 50 200M70 222 96 196M300 214 330 198M350 222 380 202" stroke="#d9a52e" stroke-width="4"/>
+    <path d="M14 256V146L66 98 118 146V256z" fill="#d9402f"/><path d="M4 152 66 92 128 152" fill="none" stroke="#fff" stroke-width="9"/><path d="M40 256V186H92V256z" fill="#fff"/><path d="M40 186 92 256M92 186 40 256"/><rect x="54" y="132" width="24" height="24" fill="#ffe9a8"/><path d="M318 256V132H374V256z" fill="#c3c9da"/><path d="M314 134C314 92 378 92 378 134z" fill="#8b95ad"/><path d="M318 170H374M318 208H374" stroke-width="4"/>
+    <path d="M-10 254C120 240 290 244 410 254V330H-10z" fill="#74c95e"/><path d="M-10 284H76M324 284H410M10 268V304M54 268V304M344 268V304M388 268V304" stroke="#fff" stroke-width="10"/>`,
+  nest: `<rect width="400" height="320" fill="#bdebff" stroke="none"/>${evZon()}${evWolk(150, 26, .9)}<path d="M-10 60C40 70 70 40 60-10M410 150C370 150 350 120 362 96" fill="none" stroke="#7a5236" stroke-width="12"/><g fill="#5fbf5a"><path d="M20 70C34 40 66 44 74 62 60 84 34 86 20 70zM60 24C76 0 104 6 110 22 96 40 74 42 60 24zM330 124C326 100 346 86 362 92 366 112 350 128 330 124z"/></g>
+    <path d="M34 214C26 170 44 134 66 134S108 170 100 214z" fill="#fff"/><path d="M300 214C292 170 310 134 332 134S374 170 366 214z" fill="#ffe0b5"/><g fill="#a9713f" stroke="none" opacity=".55"><circle cx="58" cy="164" r="5"/><circle cx="78" cy="178" r="5"/><circle cx="54" cy="190" r="4"/><circle cx="324" cy="166" r="5"/><circle cx="344" cy="184" r="5"/></g>
+    <path d="M-20 206C80 236 320 236 420 206V330H-20z" fill="#a9713f"/><path d="M-10 230C60 252 120 236 180 256M410 226C340 254 280 236 214 258M-10 268C60 262 110 292 170 280M410 270C350 262 300 294 236 284M20 300C80 290 120 310 160 306M380 304C330 292 280 312 250 306M20 214 4 190M378 214 396 192M120 228 108 206M282 228 296 208" stroke="#6e4522" stroke-width="6" fill="none"/>`,
   vulkaan: `<rect width="400" height="320" fill="#ff9a6a" stroke="none"/><path d="M0 0H400V70C300 100 100 100 0 70z" fill="#ff7a5a" stroke="none"/><path d="M250 74C230 40 262 30 262 8 290-14 326-8 330 16 366 16 366 56 336 62 326 84 270 90 250 74z" fill="#6b5a68"/><path d="M150 262 262 92 276 104 290 92 304 104 318 92 440 262z" fill="#6a4a4a"/><path d="M262 92 276 104 290 92 304 104 318 92 332 116C322 150 336 160 326 190 314 206 306 180 308 160 296 150 294 170 292 184 280 196 274 170 278 150 262 146 256 130 246 116z" fill="#ffcc00"/>
     <path d="M-60 262 50 150 160 262z" fill="#855a55"/><g fill="#ffcc00" stroke-width="4"><circle cx="226" cy="50" r="8"/><circle cx="372" cy="96" r="7"/><circle cx="208" cy="96" r="5"/></g><path d="M-10 256C120 242 290 246 410 256V330H-10z" fill="#4a3a44"/><path d="M-10 292C30 280 60 300 96 290M310 296C340 284 370 300 410 288" stroke="#ff8a1c" stroke-width="9" fill="none"/>`
 };
@@ -314,6 +322,42 @@ const SPULLEN = [
   { soort: 'vleugel', id: 'schatkaart', naam: 'Schatkaart', doel: ['plekken', 8], kader: '232 24 104 118',
     teken: '<path d="M240 36C254 24 262 46 278 36S304 24 326 38L322 116C306 106 296 124 280 114S256 124 244 112Z" fill="#f6dca0"/><path d="M254 98C262 80 274 96 282 80S290 62 298 62" stroke="#7a4a2a" stroke-dasharray="7 9" fill="none"/><path d="M298 50 312 66M312 50 298 66" stroke="#e0263a" stroke-width="7"/><path d="M256 60 264 48 272 60Z" fill="#4fb03a" stroke-width="4"/>' },
 
+  // Een vol rijtje eitjes op Mijn vogels: elk rijtje heeft zijn eigen cadeau (wens Jakob, 25 dec 2026).
+  { soort: 'hoofd', id: 'nestje', naam: 'Nestje', doel: ['rijtje', 5, 1],
+    teken: '<ellipse cx="118" cy="14" rx="19" ry="25" transform="rotate(-10 118 14)" fill="#bfe8ff"/><ellipse cx="182" cy="14" rx="19" ry="25" transform="rotate(10 182 14)" fill="#ffd9a8"/><ellipse cx="150" cy="8" rx="20" ry="27" fill="#fff"/><g fill="#1a1b2e" stroke="none" opacity=".35"><circle cx="143" cy="0" r="3"/><circle cx="156" cy="8" r="3"/><circle cx="114" cy="6" r="3"/><circle cx="186" cy="6" r="3"/></g><path d="M66 26C96 38 204 38 234 26 234 62 204 76 150 76S66 62 66 26Z" fill="#a9713f"/><path d="M78 42C104 54 130 50 150 58M222 42C196 54 176 48 158 60M96 62C120 60 140 72 162 68M60 34 44 24M238 36 256 28M88 34 104 44M200 36 184 46" stroke="#6e4522" stroke-width="5" fill="none"/>' },
+  { soort: 'vleugel', id: 'paasei', naam: 'Versierd ei', doel: ['rijtje', 5, 2], kader: '224 -4 112 144',
+    teken: '<path d="M280 6C304 6 324 48 324 80S304 130 280 130 236 112 236 80 256 6 280 6Z" fill="#ffcc00"/><path d="M243 48 256 60 268 46 280 60 292 46 304 60 317 48C322 58 324 70 324 80L238 80C236 70 238 58 243 48Z" fill="#ff5fa8" stroke-width="4"/><path d="M237 92H323" stroke="#0a74da" stroke-width="9"/><g fill="#fff" stroke-width="3"><circle cx="258" cy="110" r="6"/><circle cx="280" cy="114" r="6"/><circle cx="302" cy="110" r="6"/></g><path d="M266 32C268 26 272 22 276 20" stroke="#fff" fill="none"/>' },
+  { soort: 'ogen', id: 'eitjesbril', naam: 'Eitjesbril', doel: ['rijtje', 5, 3],
+    teken: '<path d="M96 104 78 98M204 104 222 98M145 104H155" fill="none"/>' + [120, 180].map(x => `<path transform="translate(0 -5)" d="M${x} 70C${x + 18} 70 ${x + 27} 98 ${x + 27} 112S${x + 15} 138 ${x} 138 ${x - 27} 126 ${x - 27} 112 ${x - 18} 70 ${x} 70Z" fill="#ffe45c" fill-opacity=".3" stroke-width="13"/><path transform="translate(0 -5)" d="M${x} 70C${x + 18} 70 ${x + 27} 98 ${x + 27} 112S${x + 15} 138 ${x} 138 ${x - 27} 126 ${x - 27} 112 ${x - 18} 70 ${x} 70Z" fill="none" stroke="#ff8a1c" stroke-width="5"/>`).join('') },
+  { soort: 'vleugel', id: 'lolly', naam: 'Lolly', doel: ['rijtje', 5, 4],
+    teken: '<path d="M270 152 288 60" stroke-width="13"/><path d="M271 149 288 60" stroke="#fff" stroke-width="5"/><circle cx="292" cy="22" r="42" fill="#ff7fb0"/><path d="M292 22C292 12 306 14 306 26 306 42 282 42 278 24 276 2 304-4 316 12 328 34 310 56 288 52" fill="none" stroke="#fff" stroke-width="7"/>' },
+  { soort: 'hoofd', id: 'propellerpet', naam: 'Propellerpet', doel: ['rijtje', 5, 5],
+    teken: '<path d="M150-16V-34" stroke-width="8"/><path d="M150-34C130-54 96-50 88-38 104-24 132-24 150-34ZM150-34C170-14 204-18 212-30 196-44 168-44 150-34Z" fill="#ffcc00"/><circle cx="150" cy="-34" r="7" fill="#e0263a"/><path d="M88 62C84 6 116-16 150-16S216 6 212 62Z" fill="#0a74da"/><path d="M122 62C120 20 134-10 150-16 166-10 180 20 178 62Z" fill="#e0263a"/><path d="M76 62C110 52 190 52 224 62 226 74 218 78 210 76 174 68 126 68 90 76 82 78 74 74 76 62Z" fill="#ffcc00"/>' },
+  { soort: 'nek', id: 'fluitje', naam: 'Fluitje', doel: ['rijtje', 5, 6], kader: '62 146 176 110',
+    teken: '<path d="M76 158C94 194 128 204 146 210M224 158C206 194 172 204 154 210" stroke="#e0263a" stroke-width="7" fill="none"/><path d="M118 210H184V228H164C164 248 150 254 138 252 122 250 114 238 114 226 114 218 114 214 118 210Z" fill="#ffcc00"/><circle cx="138" cy="231" r="9" fill="#fff" stroke-width="4"/><path d="M164 210V220" stroke-width="7"/>' },
+  { soort: 'vleugel', id: 'windmolentje', naam: 'Windmolentje', doel: ['rijtje', 5, 8],
+    teken: '<path d="M272 152 286 20" stroke-width="12"/><path d="M273 149 286 24" stroke="#fff" stroke-width="4"/><g stroke-width="5"><path d="M286 14C286-14 300-34 322-32 322-10 308 8 286 14Z" fill="#e0263a"/><path d="M286 14C314 14 334 28 332 50 310 50 292 36 286 14Z" fill="#ffcc00"/><path d="M286 14C286 42 272 62 250 60 250 38 264 20 286 14Z" fill="#0a74da"/><path d="M286 14C258 14 238 0 240-22 262-22 280-8 286 14Z" fill="#3fc474"/></g><circle cx="286" cy="14" r="8" fill="#fff" stroke-width="4"/>' },
+  { soort: 'nek', id: 'clownskraag', naam: 'Clownskraag', doel: ['rijtje', 5, 9],
+    teken: [[78, 168, '#ffcc00'], [222, 168, '#ffcc00'], [98, 184, '#e0263a'], [202, 184, '#e0263a'], [123, 193, '#0a74da'], [177, 193, '#0a74da'], [150, 197, '#3fc474']].map(([x, y, k]) => `<circle cx="${x}" cy="${y}" r="19" fill="${k}"/>`).join('') + '<path d="M78 152C110 174 190 174 222 152L226 166C190 190 110 190 74 166Z" fill="#fff"/>' },
+  { soort: 'nek', id: 'zwemband', naam: 'Zwemband', doel: ['rijtje', 5, 10], kader: '34 186 232 100',
+    teken: '<path d="M56 214C84 196 216 196 244 214 262 226 262 252 240 262 200 280 100 280 60 262 38 252 38 226 56 214Z" fill="#fff"/><path d="M84 203 78 268 112 274 114 200ZM216 203 222 268 188 274 186 200ZM136 199H164V276H136Z" fill="#ff5f5f" stroke-width="5"/><path d="M58 226C62 220 68 218 74 216" stroke="#bfe3ff" fill="none"/>' },
+  { soort: 'hoofd', id: 'konijnenoren', naam: 'Konijnenoren', doel: ['rijtje', 5, 11],
+    teken: '<path d="M118 46C92 20 84-40 108-48 134-48 142 10 138 44ZM182 46C208 20 216-40 192-48 166-48 158 10 162 44Z" fill="#fff"/><path d="M121 32C106 10 100-26 110-32 122-30 128 8 127 32ZM179 32C194 10 200-26 190-32 178-30 172 8 173 32Z" fill="#ffb3cf" stroke="none"/><path d="M80 72C92 26 208 26 220 72" fill="none" stroke-width="16"/><path d="M80 72C92 26 208 26 220 72" fill="none" stroke="#ff5fa8" stroke-width="6"/>' },
+  { soort: 'ogen', id: 'pixelbril', naam: 'Pixelbril', doel: ['rijtje', 5, 12],
+    teken: '<path d="M76 88H224V100H214V112H204V124H166V112H156V100H144V112H134V124H96V112H86V100H76Z" fill="#33333f"/><path d="M100 98H110V108H120V118H110V108H100ZM170 98H180V108H190V118H180V108H170Z" fill="#fff" stroke="none"/>' },
+  { soort: 'vleugel', id: 'trompet', naam: 'Trompet', doel: ['rijtje', 5, 13], kader: '222 -14 118 164',
+    teken: '<path d="M262 146 280 72" stroke-width="20"/><path d="M262 144 281 66" stroke="#ffcc00" stroke-width="9"/><path d="M270 74C284 60 284 30 270 8 292-10 322-2 332 16 312 26 298 48 292 80Z" fill="#ffcc00"/><path d="M270 8C284-10 326-4 332 16 312 24 284 22 270 8Z" fill="#ff9a3c"/><path d="M272 104 300 111M268 120 296 127" stroke-width="15"/><path d="M274 104 300 111M270 120 296 127" stroke="#fff3b0" stroke-width="5"/>' },
+  { soort: 'ogen', id: 'bloemenbril', naam: 'Bloemenbril', doel: ['rijtje', 5, 14],
+    teken: '<path d="M96 104 78 98M204 104 222 98" fill="none"/>' + [[121, '#ff7fb0'], [179, '#7fc8ff']].map(([x, k]) => [0, 60, 120, 180, 240, 300].map(h => `<circle cx="${(x + 23 * Math.cos(h * Math.PI / 180)).toFixed(1)}" cy="${(108 + 23 * Math.sin(h * Math.PI / 180)).toFixed(1)}" r="10" fill="${k}" stroke-width="4"/>`).join('') + `<circle cx="${x}" cy="108" r="19" fill="#fff"/><circle cx="${x + (x < 150 ? 3 : -3)}" cy="109" r="10" fill="${EV_INKT}" stroke="none"/><circle cx="${x + (x < 150 ? 7 : 1)}" cy="104" r="3.8" fill="#fff" stroke="none"/>`).join('') },
+  { soort: 'nek', id: 'eitjesketting', naam: 'Eitjesketting', doel: ['rijtje', 5, 16],
+    teken: '<path d="M76 160C96 214 204 214 224 160" stroke="#7a5236" fill="none"/>' + [[82, 178, 28, '#bfe8ff'], [104, 198, 16, '#ffcc00'], [134, 208, 5, '#ffb3cf'], [166, 208, -5, '#b9efc0'], [196, 198, -16, '#ffcc00'], [218, 178, -28, '#bfe8ff']].map(([x, y, h, k]) => `<g transform="translate(${x} ${y}) rotate(${h})"><path d="M0-15C8-15 13-2 13 5S7 17 0 17-13 12-13 5-8-15 0-15Z" fill="${k}" stroke-width="4"/><path d="M-5-3C-4-6-3-8-1-9" stroke="#fff" stroke-width="4" fill="none"/></g>`).join('') },
+  { soort: 'hoofd', id: 'grote-strik', naam: 'Grote strik', doel: ['rijtje', 5, 17],
+    teken: '<path d="M150 22C126-14 84-24 76-8 68 12 70 44 82 56 98 62 130 48 150 28ZM150 22C174-14 216-24 224-8 232 12 230 44 218 56 202 62 170 48 150 28Z" fill="#e0263a"/><g fill="#fff" stroke="none"><circle cx="94" cy="6" r="6"/><circle cx="92" cy="34" r="6"/><circle cx="116" cy="20" r="6"/><circle cx="206" cy="6" r="6"/><circle cx="208" cy="34" r="6"/><circle cx="184" cy="20" r="6"/></g><rect x="134" y="4" width="32" height="42" rx="13" fill="#ff6a78"/>' },
+  { soort: 'hoofd', id: 'hanenkam', naam: 'Hanenkam', doel: ['rijtje', 5, 18],
+    teken: '<path d="M96 60C84 44 78 26 82 8L102 26C100 6 106-14 116-26L130 2C134-20 142-38 150-46 158-38 166-20 170 2L184-26C194-14 200 6 198 26L218 8C222 26 216 44 204 60 190 46 170 40 150 40S110 46 96 60Z" fill="#3fc474"/><path d="M118 36C116 20 118 8 120 0M150 30V-18M182 36C184 20 182 8 180 0" stroke="#b9ffcf" fill="none"/>' },
+  { soort: 'vleugel', id: 'ganzenveer', naam: 'Ganzenveer', doel: ['rijtje', 5, 19],
+    teken: '<path d="M268 152C274 120 282 90 292 60" fill="none" stroke-width="9"/><path d="M280 104C248 60 270-10 322-34 340 20 326 80 280 104Z" fill="#fff"/><path d="M282 96C288 50 302 10 318-22M286 72 266 56M292 46 274 28M288 70 314 56M298 34 322 22" stroke="#7fb4dc" stroke-width="4" fill="none"/>' },
+
   { soort: 'plek', id: 'tuin', naam: 'Tuin' },
   { soort: 'plek', id: 'water', naam: 'Plas', doel: ['groep', 5, 'water'] },
   { soort: 'plek', id: 'weide', naam: 'Weiland', doel: ['groep', 5, 'weide'] },
@@ -328,7 +372,10 @@ const SPULLEN = [
   { soort: 'plek', id: 'jungle', naam: 'Jungle', doel: ['groep', 15, 'bos'] },
   { soort: 'plek', id: 'onderwater', naam: 'Onder water', doel: ['groep', 20, 'water'] },
   { soort: 'plek', id: 'vulkaan', naam: 'Vulkaan', doel: ['zeldzaam', 5] },
-  { soort: 'plek', id: 'kasteel', naam: 'Kasteel', doel: ['soorten', 90] }
+  { soort: 'plek', id: 'kasteel', naam: 'Kasteel', doel: ['soorten', 90] },
+  { soort: 'plek', id: 'regenboog', naam: 'Regenboog', doel: ['rijtje', 5, 7] },
+  { soort: 'plek', id: 'boerderij', naam: 'Boerderij', doel: ['rijtje', 5, 15] },
+  { soort: 'plek', id: 'nest', naam: 'Reuzennest', doel: ['rijtje', 5, 20] }
 ];
 // Super en mega zeldzame vogels zie je bijna nooit. Die pakken verdien je daarom ook met een gewoon doel
 // (wens Jakob, 25 dec 2026). Wie de vogel echt ziet, krijgt het pak natuurlijk ook.
@@ -345,6 +392,10 @@ const EV_GROEP = { tuin: 'tuinvogels', bos: 'bosvogels', water: 'watervogels', w
 const evSeizoen = datum => ['winter', 'lente', 'zomer', 'herfst'][Math.floor(Number(datum.slice(5, 7)) % 12 / 3)];
 const evIsUil = v => { const f = familieVan(v); return !!f && (f.latijn === 'Strigidae' || f.latijn === 'Tytonidae'); };
 
+// De eitjes op Mijn vogels liggen in vaste rijtjes van 5, op elk scherm dezelfde vogels.
+const EV_RIJ = 5;
+const eiRijtje = nr => VOGELS.slice((nr - 1) * EV_RIJ, nr * EV_RIJ);
+
 function eigenTelling(lijst){
   const gezien = new Set(lijst.map(w => w.vogel)), soorten = ALLE_VOGELS.filter(v => gezien.has(v.id));
   return {
@@ -355,7 +406,8 @@ function eigenTelling(lijst){
     uilen: () => soorten.filter(evIsUil).length,
     seizoen: s => new Set(lijst.filter(w => evSeizoen(w.datum) === s).map(w => w.vogel)).size,
     plekken: () => new Set(lijst.map(w => w.plek.trim().toLowerCase()).filter(Boolean)).size,
-    dagen: () => new Set(lijst.map(w => w.datum)).size
+    dagen: () => new Set(lijst.map(w => w.datum)).size,
+    rijtje: nr => eiRijtje(nr).filter(v => gezien.has(v.id)).length
   };
 }
 const evEen = id => { const n = ALLE_VOGELS.find(v => v.id === id).naam; return 'een ' + (n.startsWith('Ross') ? n : n.toLowerCase()); };
@@ -367,6 +419,7 @@ function evDoelTekst([wat, n, welke]){
   if (wat === 'uilen') return n === 1 ? 'Zie een uil' : `Zie ${n} verschillende uilen`;
   if (wat === 'seizoen') return `Zie ${n} verschillende vogels in de ${welke}`;
   if (wat === 'plekken') return `Kijk op ${n} verschillende plekken`;
+  if (wat === 'rijtje') return `Maak rijtje ${welke} van je eitjes vol`;
   if (wat === 'dagen') return `Kijk op ${n} verschillende dagen`;
   return n === 1 ? 'Zie je eerste vogel' : `Zie ${n} verschillende vogels`;
 }
