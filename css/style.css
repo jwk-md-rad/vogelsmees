@@ -850,6 +850,11 @@ footer a{color:#fff}
 @media(max-width:760px){.top-maanden{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .top-pin .pin-rondje{display:grid;place-items:center;background:#fff;font:400 20px/1 var(--titel)}
 .top-pin.top-3 .pin-rondje{background:var(--geel)}
+/* Uitgezoomd liggen 50 plekken dicht op elkaar: dan kleine speldjes zonder aantal, en de top 3 iets groter. */
+.kaart.ver .top-pin .pin-rondje{transform:scale(.46);font-size:25px}
+.kaart.ver .top-pin.top-3 .pin-rondje{transform:scale(.7)}
+.kaart.ver .top-pin:hover .pin-rondje{transform:scale(.85)}
+.kaart.ver .top-pin .pin-aantal{display:none}
 .top-lijst{list-style:none;margin:0;padding:0}
 .top-lijst>li{padding:14px 0;border-bottom:3px dashed var(--zacht)}
 .top-lijst>li:last-child{border-bottom:0}
