@@ -252,7 +252,7 @@ const SPULLEN = [
   { soort: 'ogen', id: 'bioscoopbril', naam: '3D-bril', doel: ['dagen', 7],
     teken: '<path d="M80 86H220V108C220 126 204 132 188 132 170 132 162 122 150 114 138 122 130 132 112 132 96 132 80 126 80 108Z" fill="#fff"/><path d="M90 94H142V106C134 120 124 124 112 124 98 124 90 118 90 106Z" fill="#ff3d4f" fill-opacity=".8" stroke-width="4"/><path d="M210 94H158V106C166 120 176 124 188 124 202 124 210 118 210 106Z" fill="#2f8fff" fill-opacity=".8" stroke-width="4"/>' },
   { soort: 'ogen', id: 'skibril', naam: 'Skibril', doel: ['seizoen', 15, 'winter'],
-    teken: '<path d="M78 104H222" stroke-width="22"/><path d="M80 104H220" stroke="#ff9a3c" stroke-width="11"/><path d="M96 80H204C214 80 216 88 216 104S206 134 188 134C168 134 164 122 150 122S132 134 112 134C94 134 84 120 84 104S86 80 96 80Z" fill="#7a5cff" fill-opacity=".8"/><path d="M104 118 126 92M122 120 138 101" stroke="#fff" stroke-width="6"/>' },
+    teken: '<path d="M84 94H70V114H84ZM216 94H230V114H216Z" fill="#ff9a3c"/><path d="M96 80H204C214 80 216 88 216 104S206 134 188 134C168 134 164 122 150 122S132 134 112 134C94 134 84 120 84 104S86 80 96 80Z" fill="#8f74ff" fill-opacity=".42"/><path d="M94 106 108 88M98 118 104 110M196 124 206 111" stroke="#fff" stroke-width="5"/>' },
   { soort: 'ogen', id: 'monocle', naam: 'Deftig oogglas', doel: ['soorten', 40],
     teken: '<circle cx="176" cy="108" r="26" fill="#fff" fill-opacity=".1" stroke-width="13"/><circle cx="176" cy="108" r="26" fill="none" stroke="#ffcc00" stroke-width="5"/><path d="M199 122C214 142 206 164 216 184" stroke="#1a1b2e" stroke-width="4" fill="none"/>' },
 
