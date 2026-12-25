@@ -394,29 +394,29 @@ const evIsUil = v => { const f = familieVan(v); return !!f && (f.latijn === 'Str
 
 // De eitjes op Mijn vogels liggen in vaste rijtjes van 5, op elk scherm dezelfde vogels.
 const EV_RIJ = 5;
-// Lekker door elkaar gehusseld (wens Jakob, 25 dec 2026), minstens vier verschillende woonplekken in elk rijtje.
+// Lekker door elkaar gehusseld (wens Jakob, 25 dec 2026), met bijna overal vier of meer woonplekken in een rijtje. Rijtje 2, 5 en 7 zijn makkelijk: daar zitten bekende vogels in.
 // Eén regel is één rijtje. Niet meer veranderen: dan raakt iemand een verdiend cadeau kwijt.
 const EI_VOLGORDE = `
-  buizerd goudhaan kramsvogel canadese-gans ringmus
-  grote-bonte-specht grauwe-gans houtduif sperwer zwarte-mees
-  aalscholver tjiftjaf koolmees kuifeend grutto
-  slechtvalk huismus smient zanglijster boerenzwaluw
-  keep fazant dodaars spreeuw koekoek
-  krakeend tureluur blauwborst gaai torenvalk
-  veldleeuwerik scholekster groene-specht wilde-eend heggenmus
-  staartmees waterhoen huiszwaluw koperwiek zilvermeeuw
-  graspieper grauwe-vliegenvanger vink wulp putter
-  kleine-mantelmeeuw grote-zilverreiger roodborsttapuit sijs ijsvogel
-  ransuil ooievaar goudvink winterkoning brandgans
-  groenling kievit zwarte-kraai blauwe-reiger kerkuil
-  fitis bruine-kiekendief rietgors gele-kwikstaart fuut
-  tafeleend zwarte-roodstaart boomklever bonte-strandloper appelvink
-  steenuil bergeend ekster kleine-zilverreiger kokmeeuw
-  stadsduif boomkruiper knobbelzwaan merel bosuil
-  vuurgoudhaan roodborst nijlgans visdief kleine-karekiet
-  roek glanskop turkse-tortel meerkoet gekraagde-roodstaart
-  slobeend witte-kwikstaart pimpelmees zwartkop stormmeeuw
-  wintertaling gierzwaluw grote-lijster lepelaar kauw`.trim().split(/\s+/).map(id => VOGELS.find(v => v.id === id));
+  waterhoen winterkoning kievit steenuil krakeend
+  pimpelmees grauwe-gans spreeuw grote-zilverreiger kokmeeuw
+  roek sijs kramsvogel putter bergeend
+  graspieper slobeend fazant zwarte-kraai grote-lijster
+  merel knobbelzwaan koolmees blauwe-reiger grote-bonte-specht
+  scholekster gele-kwikstaart slechtvalk blauwborst vuurgoudhaan
+  vink aalscholver kauw meerkoet groenling
+  staartmees stormmeeuw ooievaar kuifeend koekoek
+  boomklever huismus grutto zwarte-mees fuut
+  glanskop stadsduif nijlgans ransuil fitis
+  canadese-gans appelvink zilvermeeuw zanglijster veldleeuwerik
+  tjiftjaf kleine-karekiet kerkuil zwarte-roodstaart buizerd
+  kleine-mantelmeeuw keep tureluur goudvink smient
+  tafeleend grauwe-vliegenvanger ekster lepelaar huiszwaluw
+  visdief kleine-zilverreiger groene-specht gierzwaluw gekraagde-roodstaart
+  turkse-tortel zwartkop rietgors sperwer dodaars
+  gaai houtduif wulp bosuil goudhaan
+  boerenzwaluw boomkruiper roodborst bruine-kiekendief bonte-strandloper
+  wintertaling witte-kwikstaart torenvalk heggenmus ijsvogel
+  koperwiek wilde-eend ringmus roodborsttapuit brandgans`.trim().split(/\s+/).map(id => VOGELS.find(v => v.id === id));
 const eiRijtje = nr => EI_VOLGORDE.slice((nr - 1) * EV_RIJ, nr * EV_RIJ);
 
 function eigenTelling(lijst){
