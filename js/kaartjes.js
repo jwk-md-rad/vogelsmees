@@ -193,7 +193,7 @@ function confetti(){
     if (t - begin < 3200) requestAnimationFrame(stap); else doek.remove();
   });
 }
-function feest(v, nummer, oudeRang, nieuweRang){
+function feest(v, nummer, oudeRang, nieuweRang, extra = ''){
   const d = document.createElement('dialog'); d.className = 'feest'; d.setAttribute('aria-label', 'Nieuwe soort!');
   const omhoog = nieuweRang.nr > oudeRang.nr;
   d.innerHTML = `<div class="feest-stralen" aria-hidden="true"></div>
@@ -203,7 +203,7 @@ function feest(v, nummer, oudeRang, nieuweRang){
     <div class="feest-tekst"><h2>Nieuwe soort!</h2><p class="feest-naam">${v.naam}</p>
       <p>${nummer === 1 ? 'Je allereerste vogel. Goed begin!' : `Dat is al soort nummer <b>${nummer}</b>.`}</p>
       ${omhoog ? `<p class="feest-rang">Nieuwe rang: <b>${nieuweRang.naam}</b></p>` : nieuweRang.volgende ? `<p>Nog ${nieuweRang.volgende.bij - nummer} en je bent <b>${nieuweRang.volgende.naam}</b>.</p>` : ''}
-      <button type="button" class="knop">Yes!</button></div>`;
+      ${extra}<button type="button" class="knop">Yes!</button></div>`;
   document.body.appendChild(d);
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('.knop')) d.close(); });
   d.addEventListener('close', () => d.remove());
