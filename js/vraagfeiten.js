@@ -476,7 +476,8 @@ const FEITEN = {
   'ross-meeuw': {cm: 30, ei: 2.5, broed: 21, nest: 'grond', eet: ['insecten', 'vis'], trek: 'trekt'},
   'ivoormeeuw': {cm: 41.5, gram: 562, ei: 1.5, broed: 25, nest: 'grond', eet: ['vis', 'aas'], oud: 6, trek: 'trekt'},
   'koningseider': {cm: 55, gram: 1807, ei: 4.5, broed: 23, nest: 'grond', eet: ['schelpen', 'insecten', 'planten'], oud: 6, trek: 'trekt'},
-  'roze-pelikaan': {cm: 157.5, gram: 10500, ei: 2, broed: 30, nest: 'grond', eet: ['vis'], oud: 51, trek: 'trekt'}
+  'roze-pelikaan': {cm: 157.5, gram: 10500, ei: 2, broed: 30, nest: 'grond', eet: ['vis'], oud: 51, trek: 'trekt'},
+  'maskergors': {cm: 15, ei: 4.5, nest: 'laag', eet: ['zaden', 'insecten'], trek: 'trekt'}
 };
 
 // Zo schrijf je op hoe een vogel klinkt. Het eerste woord laat de koolmees zien, de rest zijn andere manieren om het op te schrijven.

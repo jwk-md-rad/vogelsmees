@@ -246,7 +246,8 @@ const GELUIDEN = {
   "ross-meeuw": {"src": "geluiden/ross-meeuw.mp3", "door": "Sunny (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/396687"},
   "ivoormeeuw": {"src": "geluiden/ivoormeeuw.mp3", "door": "Claire Mazard (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/284132"},
   "koningseider": {"src": "geluiden/koningseider.mp3", "door": "Stein Ø. Nilsen (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/696420"},
-  "roze-pelikaan": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg.mp3", "door": "Marco Dragonetti", "licentie": "CC BY 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Great_White_Pelican_(Pelecanus_onocrotalus)_sounds.ogg"}
+  "roze-pelikaan": {"src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg/Great_White_Pelican_%28Pelecanus_onocrotalus%29_sounds.ogg.mp3", "door": "Marco Dragonetti", "licentie": "CC BY 4.0", "bron": "https://commons.wikimedia.org/wiki/File:Great_White_Pelican_(Pelecanus_onocrotalus)_sounds.ogg"},
+  "maskergors": {"src": "geluiden/maskergors.mp3", "door": "Dave Guo (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1016228"}
 };
 
 // Ronde luisterknop op de foto. Eén geluid tegelijk; na 30 seconden stopt hij vanzelf.
