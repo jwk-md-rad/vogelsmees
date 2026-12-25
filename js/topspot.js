@@ -58,7 +58,7 @@
 
   function laad(m){
     maand = m;
-    $('maanden').innerHTML = MAANDEN.map((n, i) => `<button type="button" data-maand="${i + 1}" aria-label="${n}" aria-pressed="${i + 1 === m}">${n.slice(0, 3)}</button>`).join('');
+    $('maanden').innerHTML = MAANDEN.map((n, i) => `<button type="button" data-maand="${i + 1}" aria-label="${n}" aria-pressed="${i + 1 === m}">${i === 2 ? 'mrt' : n.slice(0, 3)}</button>`).join('');
     fetch(`topspot/${m}.json?v=50`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       if (m !== maand) return; // intussen een andere maand gekozen
       gegevens = d;
