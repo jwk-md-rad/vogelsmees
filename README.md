@@ -56,3 +56,8 @@ Zo'n app heeft op de iPhone een eigen opslag, los van Safari. Vogels gaan mee me
 - `js/decor.js`: de drie werelden in het welkomstblok. Kies er een met `data-wereld="polder"`, `"bos"` of `"kust"` op `<section class="welkom">`. Seizoen en moment van de dag gaan vanzelf; tik op de zon om het avond of nacht te maken. Ook de onderwaterwereld onderaan.
 - `js/leven.js`: vogeltjes op de draad, de uil in het menu, titels met losse letters en veertjes bij een tik. Puur versiering.
 - `js/decor-3d.js`: de 3D-look van alle achtergronden. **Terug naar de platte tekeningen:** zet bovenaan `ACHTERGROND = 'plat'` en hoog overal het `?v=`-nummer op. Vergelijken kan met `?achtergrond=plat` of `?achtergrond=3d` achter het adres.
+
+## Topspot
+`topspot.html` toont per maand de plekken waar in eerdere jaren de meeste soorten zijn gemeld.
+De bestanden in `topspot/` maakt `tools/topspot.mjs` uit de gegevens van Observation.org (waarneming.nl) bij GBIF
+(https://doi.org/10.15468/5nilie, CC BY-NC 4.0). Eén keer per jaar opnieuw draaien met nieuwe jaren is genoeg.
