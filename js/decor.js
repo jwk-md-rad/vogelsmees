@@ -3,7 +3,7 @@
 // sneeuw in de winter, bloesem in de lente, vallende blaadjes in de herfst, sterren als het donker is.
 // Safari 16: alles in functies, nooit functies in een los blok { }.
 
-const icoon = (naam, extra = '') => `<svg class="ico ${extra}" aria-hidden="true"><use href="img/iconen.svg?v=32#${naam}"/></svg>`;
+const icoon = (naam, extra = '') => `<svg class="ico ${extra}" aria-hidden="true"><use href="img/iconen.svg?v=33#${naam}"/></svg>`;
 
 const SEIZOEN_VAN_MAAND = ['winter', 'winter', 'lente', 'lente', 'lente', 'zomer', 'zomer', 'zomer', 'herfst', 'herfst', 'herfst', 'winter'];
 // Ongeveer hoe laat de zon in Nederland opkomt en ondergaat (kloktijd), per maand.
