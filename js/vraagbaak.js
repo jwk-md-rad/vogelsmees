@@ -386,13 +386,82 @@ const vraagbaak = (function () {
     return { t: best.length === 1 ? `Bedoel je ${de(v)}? ${zin(inGek ? gek : v.weetje)}` : `Misschien bedoel je ${best.map(de).join(' of ')}?`, vogels: best };
   }
 
+  // ---- Welke vogel zingt "tie-tuu"? ----
+  // Iedereen schrijft een liedje anders op. Daarom maken we er eerst een soort klankschrift van: "Tie-tuuu", "ti tu" en "tie duu" worden allemaal "titu".
+  const klank = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).map(w => w
+    .replace(/oe/g, 'O').replace(/ie|y/g, 'i').replace(/[ao]u/g, 'W').replace(/tsj|sj/g, 'tj').replace(/x/g, 'ks').replace(/ch/g, 'g').replace(/[cq]/g, 'k')
+    .replace(/d/g, 't').replace(/v/g, 'f').replace(/z/g, 's').replace(/(.)\1+/g, '$1').replace(/([aeiouOW])h$/, '$1')).join('');
+  // "titutitutitu" is drie keer "titu".
+  function stukje(s){
+    for (let n = 2; n * 2 <= s.length; n++) if (s.length % n === 0 && s.slice(0, n).repeat(s.length / n) === s) return { s: s.slice(0, n), keer: s.length / n };
+    // Halverwege gestopt: "tie-tuu, tie-tuu, tie".
+    for (let n = 3; n * 2 < s.length; n++) if (s.slice(0, n).repeat(Math.ceil(s.length / n)).slice(0, s.length) === s) return { s: s.slice(0, n), keer: Math.floor(s.length / n) };
+    return { s, keer: 1 };
+  }
+  // Hoe vaak een stukje herhaald wordt, telt niet altijd even precies mee.
+  const kort = s => s.replace(/(.{2,}?)\1+/g, '$1');
+  const KLANKLIJST = [];
+  Object.keys(KLANKEN).forEach(id => {
+    const v = ALLE_VOGELS.find(x => x.id === id);
+    if (v) KLANKEN[id].forEach(t => { const k = klank(t); KLANKLIJST.push({ v, s: stukje(k).s, kort: kort(k) }); });
+  });
+  function klankZoeken(tekst, streng){
+    const k = klank(tekst); if (k.length < 2) return [];
+    const { s, keer } = stukje(k), uniek = l => l.map(x => x.v).filter((v, i, a) => a.indexOf(v) === i);
+    if (streng && s.length < 4 && keer < 2) return [];
+    let l = uniek(KLANKLIJST.filter(x => x.s === s));
+    // "Tuu-tie, tuu-tie": hetzelfde liedje, maar halverwege begonnen.
+    if (!l.length && keer > 1) l = uniek(KLANKLIJST.filter(x => x.s.length === s.length && (x.s + x.s).includes(s)));
+    if (!l.length && !streng){
+      const kk = kort(k);
+      l = uniek(KLANKLIJST.filter(x => x.kort === kk));
+      if (!l.length){
+        const d = KLANKLIJST.map(x => ({ v: x.v, d: Math.min(afstand(s, x.s), afstand(kk, x.kort)), n: Math.min(s.length, x.s.length) })).filter(x => x.d <= (x.n > 7 ? 2 : x.n > 3 ? 1 : 0)).sort((a, b) => a.d - b.d);
+        l = uniek(d.filter(x => x.d === d[0].d));
+      }
+    }
+    return l;
+  }
+  // Woorden om de klank heen: "welke vogel zingt er in de tuin ...".
+  const OMHEEN = new Set((Array.from(STOP).join(' ') + ' zingt zing zingen zong roept roep roepen riep zegt zei fluit fluiten floot klinkt klinken klonk maakt maken geluid geluiden geluidje liedje lied zang hoor hoorde horen gehoord hoort steeds telkens vaak net zoiets ongeveer beetje buiten vandaag vanochtend vanmorgen ochtend ochtends avond avonds nacht nachts s t n tuin bos park boom water riet onze mijn is weet weten weetje').split(' '));
+  function klankVraag(vraag){
+    const q = plat(vraag);
+    const wie = /\b(welke?|wat voor( een)?|wat is dat voor( een)?) (\w+ )?(vogels?|vogeltjes?|dier)\b|\bwie\b|\bvan (welke|wie)\b|\b(ik|we) (hoor|hoorde|horen|hoorden)\b|\b(hoor|hoorde) ik\b|\bgehoord\b|\bwat (zingt|roept|fluit)\b/.test(q);
+    const doet = /\b(zingt?|zingen|zong|roept?|roepen|riep|zegt|zei|fluit|fluiten|floot|doet|gaat|klinkt|klonk|maakt|geluid|geluidje|liedje|lied|zang|hoor|hoorde|horen|hoort|gehoord)\b/.test(q);
+    const m = String(vraag).match(/(?:^|[\s:(])['"“”„‘’`´«»]+([^\s'"“”„‘’`´«»].*?)['"“”„‘’`´«»]+(?=$|[\s?.!,;)])/);
+    const kaal = String(vraag).replace(/['’`´]/g, ' ').split(/\s+/).filter(w => plat(w))
+      .filter((w, i, a) => !OMHEEN.has(plat(w)) || [a[i - 1], a[i + 1]].some(x => x && plat(x) === plat(w))); // "hoe hoe" is wel een klank
+    const tekst = m && wie ? m[1] : kaal.join(' ');
+    if (!tekst) return null;
+    const vraagt = wie && doet || !!(m && wie);
+    // Alleen "tie-tuu tie-tuu" typen mag ook, maar een vogelnaam is dan gewoon een vogelnaam.
+    if (!vraagt && (vindVogels(q).vogels.length || wat(q) || kaal.length < q.split(' ').length && !/-/.test(tekst))) return null;
+    const lijktKlank = !!m || stukje(klank(tekst)).keer > 1 && !/ .* .* .* .* .* .* .* .* /.test(tekst) || /[a-z]-[a-z]/i.test(tekst);
+    let l = klankZoeken(tekst, !vraagt || !lijktKlank);
+    // Eén los woord na "welke vogel roept" mag ook kort zijn: "kwak", "tjak".
+    if (!l.length && vraagt && kaal.length === 1 && !/^(wit|tik|pink|tak)$/i.test(plat(tekst))) l = klankZoeken(tekst + ' ' + tekst, true);
+    if (!l.length && vraagt){
+      // Staan er nog andere woorden bij? Zoek dan het langste stukje dat precies klopt.
+      for (let n = kaal.length - 1; n > 0 && !l.length; n--) for (let i = 0; i + n <= kaal.length && !l.length; i++) l = klankZoeken(kaal.slice(i, i + n).join(' '), true);
+    }
+    if (!l.length){
+      if (!vraagt || !lijktKlank || vindVogels(q).vogels.length) return null;
+      return { t: 'Hmm, dat liedje herken ik niet. Je kunt het ook anders opschrijven, zoals "tie-tuu" of "tjif-tjaf". Of luister bij een vogel op deze site of je hetzelfde hoort!', weetniet: true };
+    }
+    if (l.length > 1) return { t: `Dat kan ${opsomming(l.slice(0, 4).map(de)).replace(' en ', ' of ')} zijn. Tik ze aan en luister welke het is!`, vogels: l.slice(0, 4), kies: 'geluid' };
+    const v = l[0], heeft = typeof GELUIDEN !== 'undefined' && GELUIDEN[v.id];
+    return Object.assign({ t: `Dat klinkt als ${de(v)}! Zijn geluid schrijf je ongeveer zo: "${KLANKEN[v.id][0]}".${heeft ? ' Tik op de luidspreker en luister of het klopt.' : ''}`, vogels: [v], over: v, soort: 'geluid' }, heeft ? { geluid: v } : {});
+  }
+
   // ---- Antwoord geven ----
-  const VOORBEELDEN = ['Komt de ijsvogel in de stad voor?', 'Wat eet een buizerd?', 'Wie is groter, de roek of de kauw?', 'Hoeveel eieren legt een koolmees?', 'Welke vogels eten vis?', 'Hoe klinkt een bosuil?', 'Waarom zingen vogels?', 'Welke uilen zijn er?', 'Wat is de kleinste vogel?', 'Welke vogels zie ik in de winter?', 'Is de zeearend zeldzaam?', 'Wat is het verschil tussen de matkop en de glanskop?'];
+  const VOORBEELDEN = ['Komt de ijsvogel in de stad voor?', 'Wat eet een buizerd?', 'Wie is groter, de roek of de kauw?', 'Hoeveel eieren legt een koolmees?', 'Welke vogels eten vis?', 'Hoe klinkt een bosuil?', 'Welke vogel zingt tie-tuu, tie-tuu?', 'Waarom zingen vogels?', 'Welke uilen zijn er?', 'Wat is de kleinste vogel?', 'Welke vogels zie ik in de winter?', 'Is de zeearend zeldzaam?', 'Wat is het verschil tussen de matkop en de glanskop?'];
   let vorige = null; // de laatste vogel, voor "en wat eet hij?"
 
   function antwoord(vraag){
     const q = plat(vraag);
     if (!q) return { t: 'Typ een vraag over vogels, dan zoek ik het voor je op!' };
+    const zang = klankVraag(vraag);
+    if (zang){ if (zang.over) vorige = zang.over; return zang; }
     const { vogels, groepen, rest, gegokt } = vindVogels(q);
     const klaar = r => { if (r.vogels && r.vogels.length === 1) vorige = r.vogels[0]; return r; };
     const over = (v, soort) => { vorige = v; const r = OVER[soort || 'alles'](v, rest); return Object.assign({ vogels: [v], over: v, soort: soort || 'alles' }, r, gegokt ? { t: `Ik denk dat je ${de(v)} bedoelt. ${r.t}` } : {}); };
