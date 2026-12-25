@@ -818,3 +818,35 @@ footer a{color:#fff}
 .ev-ding.zeldzaam .ev-plaat{background:var(--folie)}
 .ev-ding b{overflow-wrap:anywhere;hyphens:auto}
 .ev-ruit{font-size:13px;line-height:1;letter-spacing:2px;color:var(--rood)}
+
+/* ---- Topspot ---- */
+.menu a:nth-child(12){--m:#cfdcec}
+@media(max-width:760px){ /* elf knoppen: zes boven, vijf onder */
+  .menu{grid-template-columns:repeat(30,1fr)}
+  .menu a:nth-child(n){grid-column:span 5}
+  .menu a:nth-child(n+7){grid-column:span 6}
+}
+.top-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700}
+.top-pin .pin-rondje{display:grid;place-items:center;background:#fff;font:400 20px/1 var(--titel)}
+.top-pin.top-3 .pin-rondje{background:var(--geel)}
+.top-lijst{list-style:none;margin:0;padding:0}
+.top-lijst>li{padding:14px 0;border-bottom:3px dashed var(--zacht)}
+.top-lijst>li:last-child{border-bottom:0}
+.top-rij{display:flex;align-items:center;gap:14px;width:100%;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.top-rij:hover b{color:var(--blauw-donker);text-decoration:underline}
+.top-nr{flex:none;display:grid;place-items:center;width:46px;height:46px;border:3px solid var(--inkt);border-radius:50%;background:#fff;font:400 18px/1 var(--titel)}
+.top-lijst>li:nth-child(-n+3) .top-nr{background:var(--geel)}
+.top-naam{flex:1;min-width:0}
+.top-naam b{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.top-aantal{flex:none;text-align:center;font-weight:800;font-size:14px;line-height:1.1}
+.top-aantal strong{display:block;font:400 26px/1 var(--titel);color:var(--blauw-donker)}
+.top-lijst details{margin:8px 0 0 60px}
+.top-lijst summary{cursor:pointer;font-weight:800;color:var(--blauw-donker);padding:6px 0}
+.top-soorten{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.top-soorten>*{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:3px 12px;font:700 15px/1.2 var(--tekst);color:var(--inkt);background:#fff;border:2.5px solid var(--inkt);border-radius:99px}
+.top-soorten button{padding-left:4px;cursor:pointer}
+.top-soorten button:hover{background:var(--zacht)}
+.top-soorten .nieuw{background:#fff0b0}
+.top-soorten img.mini,.top-soorten svg{width:30px;height:30px;border-radius:50%}
+.top-bron{margin:22px 0 0;font-size:15px}
+@media(max-width:760px){.top-lijst details{margin-left:0}}

@@ -51,3 +51,8 @@ Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op 
 - `js/decor.js`: de drie werelden in het welkomstblok. Kies er een met `data-wereld="polder"`, `"bos"` of `"kust"` op `<section class="welkom">`. Seizoen en moment van de dag gaan vanzelf; tik op de zon om het avond of nacht te maken. Ook de onderwaterwereld onderaan.
 - `js/leven.js`: vogeltjes op de draad, de uil in het menu, titels met losse letters en veertjes bij een tik. Puur versiering.
 - `js/decor-3d.js`: de 3D-look van alle achtergronden. **Terug naar de platte tekeningen:** zet bovenaan `ACHTERGROND = 'plat'` en hoog overal het `?v=`-nummer op. Vergelijken kan met `?achtergrond=plat` of `?achtergrond=3d` achter het adres.
+
+## Topspot
+`topspot.html` toont de plekken waar de afgelopen 48 uur de meeste soorten zijn gemeld (bron: eBird).
+`.github/workflows/topspot.yml` draait elke 3 uur `tools/topspot.mjs` en zet het resultaat op de tak `topspot-data`.
+Nodig: het geheim `EBIRD_KEY` in de repo-instellingen, en `main` als standaardtak (geplande workflows draaien alleen vanaf de standaardtak).
