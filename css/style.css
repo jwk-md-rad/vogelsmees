@@ -879,12 +879,12 @@ footer a{color:#fff}
 
 /* Lager scherm (laptop): menu smaller, zodat de onderste knoppen niet half onder de rand vallen */
 @media(min-width:761px) and (max-height:860px){
-  .menu{gap:1px;padding-top:24px;padding-bottom:10px}
+  .menu{gap:4px;padding-top:24px;padding-bottom:10px}
   .menu a{padding:5px 10px;font-size:15px}
   .menu .ico{width:32px;height:32px;padding:4px;margin:-3px 0}
 }
 @media(min-width:761px) and (max-height:700px){
-  .menu{gap:0;padding-top:18px;padding-bottom:4px}
-  .menu a{padding:2px 10px}
+  .menu{gap:4px;padding-top:18px;padding-bottom:4px}
+  .menu a{padding:3px 10px}
   .menu .ico{width:30px;height:30px}
 }
