@@ -65,6 +65,7 @@ button{font:inherit;color:inherit}
 .menu a:hover .ico{transform:rotate(-12deg) scale(1.2)}
 .menu a[aria-current]{background:var(--geel);border-color:var(--inkt);box-shadow:4px 4px 0 var(--inkt)}
 .menu a[aria-current] .ico{background:#fff}
+.menu a[aria-current]:hover .ico{transform:none} /* de knop van deze pagina kantelt niet, want dan steekt het icoon over de rand */
 .menu a[aria-current]{background:linear-gradient(#ffdd4a 48%,#ffcc00 49%)}
 .kort-label{display:none}
 main{padding:34px clamp(16px,3.5vw,44px) 56px;max-width:1240px;width:100%}
@@ -886,5 +887,5 @@ footer a{color:#fff}
 @media(min-width:761px) and (max-height:700px){
   .menu{gap:4px;padding-top:18px;padding-bottom:4px}
   .menu a{padding:3px 10px}
-  .menu .ico{width:30px;height:30px}
+  .menu .ico{width:28px;height:28px;margin:-2px 0} /* past met schaduw binnen de rand van de gele knop */
 }
