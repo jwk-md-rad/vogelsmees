@@ -26,6 +26,35 @@ function legePin(){
   return L.divIcon({ className: 'pin', html: '<div class="pin-rondje pin-leeg">?</div>', iconSize: [52, 62], iconAnchor: [26, 60] });
 }
 
+// Zelfde naam is dezelfde plek ("Kromslootpark" en "kromslootpark " ook).
+const plekSleutel = plek => schoon(plek).trim().replace(/\s+/g, ' ');
+
+// Zet alle vogels met dezelfde plaatsnaam op dezelfde plek op de kaart, ook als ze nog geen speldje hadden.
+// Met `voorbeeld` (id van een waarneming) gaat iedereen naar dat speldje; anders wint de plek waar de meeste vogels staan, en bij gelijk de nieuwste.
+// Verandert de lijst zelf en geeft terug hoeveel vogels er verhuisd zijn.
+function zelfdePlek(lijst, voorbeeld){
+  const groepen = new Map(); let verhuisd = 0;
+  lijst.forEach(w => { const s = plekSleutel(w.plek); if (s){ if (!groepen.has(s)) groepen.set(s, []); groepen.get(s).push(w); } });
+  groepen.forEach(ws => {
+    const met = ws.filter(w => typeof w.lat === 'number'); if (!met.length) return;
+    let doel = met.find(w => w.id === voorbeeld);
+    if (!doel){
+      const plek = w => w.lat + ',' + w.lng, aantal = new Map();
+      met.forEach(w => aantal.set(plek(w), (aantal.get(plek(w)) || 0) + 1));
+      doel = met.reduce((a, b) => { const n = aantal.get(plek(b)) - aantal.get(plek(a)); return n > 0 || (n === 0 && (b.beter || 0) >= (a.beter || 0)) ? b : a; });
+    }
+    ws.forEach(w => { if (w.lat !== doel.lat || w.lng !== doel.lng){ w.lat = doel.lat; w.lng = doel.lng; w.beter = Date.now(); verhuisd++; } });
+  });
+  return verhuisd;
+}
+// Hetzelfde voor de bewaarde lijst. De eerste keer blijft er een kopie van de oude lijst op dit apparaat staan.
+function maakPlekkenGelijk(){
+  const lijst = leesWaarnemingen(), oud = JSON.stringify(lijst);
+  if (!zelfdePlek(lijst)) return;
+  try { if (!localStorage.getItem('vogelspot-voor-zelfde-plek')) localStorage.setItem('vogelspot-voor-zelfde-plek', oud); } catch {}
+  bewaarWaarnemingen(lijst);
+}
+
 // Laatste plek met coördinaten, om de kaart daar te beginnen.
 function laatstePlek(){
   const met = leesWaarnemingen().filter(w => typeof w.lat === 'number');
