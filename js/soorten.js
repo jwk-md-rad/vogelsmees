@@ -179,3 +179,11 @@ const EXTRA_INFO = {
 };
 VOGELS.forEach(v => { const x = EXTRA_INFO[v.id]; if (x) { v.groep = x.groep; v.latijn = x.latijn; if (!v.foto && x.foto) v.foto = x.foto; } });
 VOGELS.push(...NIEUWE_VOGELS.filter(n => !VOGELS.some(v => v.id === n.id)));
+
+// Vogels uit de Top 100 die hier niet het hele jaar zijn (bij de andere lijsten staat dat al in "wanneer"). Maanden: 0 = januari.
+const WINTERGAST = ['keep', 'kramsvogel', 'koperwiek', 'smient'];
+const ZOMERGAST = {
+  'zwartkop': [3, 4, 5, 6, 7, 8, 9], 'tjiftjaf': [2, 3, 4, 5, 6, 7, 8, 9], 'fitis': [3, 4, 5, 6, 7, 8], 'gekraagde-roodstaart': [3, 4, 5, 6, 7, 8], 'grauwe-vliegenvanger': [4, 5, 6, 7, 8],
+  'koekoek': [3, 4, 5, 6, 7], 'lepelaar': [1, 2, 3, 4, 5, 6, 7, 8, 9], 'kleine-karekiet': [3, 4, 5, 6, 7, 8], 'blauwborst': [2, 3, 4, 5, 6, 7, 8], 'boerenzwaluw': [3, 4, 5, 6, 7, 8], 'huiszwaluw': [3, 4, 5, 6, 7, 8],
+  'gierzwaluw': [3, 4, 5, 6, 7], 'grutto': [1, 2, 3, 4, 5, 6, 7], 'kleine-mantelmeeuw': [2, 3, 4, 5, 6, 7, 8, 9], 'visdief': [3, 4, 5, 6, 7, 8], 'gele-kwikstaart': [3, 4, 5, 6, 7, 8], 'bruine-kiekendief': [2, 3, 4, 5, 6, 7, 8]
+};

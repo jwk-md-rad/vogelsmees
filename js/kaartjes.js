@@ -29,7 +29,11 @@ document.addEventListener('error', e => {
 // ---- Vogel van de dag: elke dag een andere uit de Top 100 ----
 function vogelVanDeDag(){
   const n = new Date(), dag = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
-  return VOGELS[(dag * 37) % VOGELS.length];
+  // Alleen vogels die er in deze maand ook echt zijn.
+  const hier = v => WINTERGAST.includes(v.id) ? [9, 10, 11, 0, 1, 2].includes(n.getMonth()) : !ZOMERGAST[v.id] || ZOMERGAST[v.id].includes(n.getMonth());
+  let i = (dag * 37) % VOGELS.length;
+  while (!hier(VOGELS[i])) i = (i + 11) % VOGELS.length;
+  return VOGELS[i];
 }
 function dagLint(v){ return v === vogelVanDeDag() ? '<span class="lint">Vogel van de dag</span>' : ''; }
 
@@ -181,17 +185,20 @@ const groteKaart = (function () {
 })();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-open]'); if (!b) return;
-  e.preventDefault(); groteKaart(b.dataset.open, kaartReeks, b);
+  // Staat de vogel in een eigen lijst (data-reeks)? Dan blader je door die lijst.
+  const bak = b.closest('[data-reeks]');
+  const reeks = bak ? [...new Set([...bak.querySelectorAll('[data-open]')].map(x => x.dataset.open))].map(id => ALLE_VOGELS.find(v => v.id === id)).filter(Boolean) : kaartReeks;
+  e.preventDefault(); groteKaart(b.dataset.open, reeks, b);
 });
 
 // ---- Feest: het ei komt uit! ----
-function confetti(){
+function confetti(goud){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const doek = document.createElement('canvas'); doek.className = 'confetti';
   const b = doek.width = innerWidth, h = doek.height = innerHeight, c = doek.getContext('2d');
   (document.querySelector('dialog[open]') || document.body).appendChild(doek);
-  const kleuren = ['#ffcc00', '#0a74da', '#e0263a', '#7ed957', '#ff9a3c', '#ffffff'];
-  const stukjes = Array.from({ length: 130 }, (_, i) => ({ x: b / 2, y: h * .45, vx: (Math.random() - .5) * Math.min(b, 900) / 32, vy: -Math.random() * 17 - 4, r: 5 + Math.random() * 7, d: Math.random() * 6, s: (Math.random() - .5) * .3, k: kleuren[i % 6], veer: i % 3 === 0 }));
+  const kleuren = goud ? ['#ffcc00', '#fff3a0', '#ffab00', '#ffffff', '#ffe066', '#c98b00'] : ['#ffcc00', '#0a74da', '#e0263a', '#7ed957', '#ff9a3c', '#ffffff'];
+  const stukjes = Array.from({ length: goud ? 240 : 130 }, (_, i) => ({ x: b / 2, y: h * .45, vx: (Math.random() - .5) * Math.min(b, 900) / 32, vy: -Math.random() * 17 - 4, r: 5 + Math.random() * 7, d: Math.random() * 6, s: (Math.random() - .5) * .3, k: kleuren[i % 6], veer: i % 3 === 0 }));
   const begin = performance.now(); let vorige = begin;
   requestAnimationFrame(function stap(t){
     const f = Math.min(3, (t - vorige) / 16.7); vorige = t;
@@ -207,13 +214,13 @@ function confetti(){
   });
 }
 function feest(v, nummer, oudeRang, nieuweRang, extra = ''){
-  const d = document.createElement('dialog'); d.className = 'feest'; d.setAttribute('aria-label', 'Nieuwe soort!');
+  const d = document.createElement('dialog'); d.className = 'feest' + (v.niveau ? ' feest-zeldzaam niveau-' + v.niveau : ''); d.setAttribute('aria-label', 'Nieuwe soort!');
   const omhoog = nieuweRang.nr > oudeRang.nr;
   d.innerHTML = `<div class="feest-stralen" aria-hidden="true"></div>
     <div class="uitkomen" aria-hidden="true"><div class="feest-foto">${miniFoto(v, 500).replace('loading="lazy"', '')}</div>
       <svg class="schaal boven" viewBox="0 0 160 210"><path d="M80 5C36 5 8 78 8 122L30 106 52 126 74 104 96 126 118 104 138 124 152 118C150 74 122 5 80 5z"/><path class="vlek" d="M54 56q8-8 14 0t-6 12q-10-2-8-12zM96 38q8-4 10 4t-8 6zM104 80q9-3 10 5t-10 6z"/></svg>
       <svg class="schaal onder" viewBox="0 0 160 210"><path d="M8 122L30 106 52 126 74 104 96 126 118 104 138 124 152 118C154 172 122 205 80 205S6 172 8 122z"/><path class="vlek" d="M40 150q8-8 14 0t-6 12q-10-2-8-12zM104 160q10-6 14 3t-10 9z"/></svg></div>
-    <div class="feest-tekst"><h2>Nieuwe soort!</h2><p class="feest-naam">${v.naam}</p>
+    <div class="feest-tekst">${v.niveau ? `<div class="feest-ruiten" aria-hidden="true">${'<i>◆</i>'.repeat(v.niveau)}</div><h2>${NIVEAUS[v.niveau]}!</h2>` : '<h2>Nieuwe soort!</h2>'}<p class="feest-naam">${v.naam}</p>
       <p>${nummer === 1 ? 'Je allereerste vogel. Goed begin!' : `Dat is al soort nummer <b>${nummer}</b>.`}</p>
       ${omhoog ? `<p class="feest-rang">Nieuwe rang: <b>${nieuweRang.naam}</b></p>` : nieuweRang.volgende ? `<p>Nog ${nieuweRang.volgende.bij - nummer} en je bent <b>${nieuweRang.volgende.naam}</b>.</p>` : ''}
       ${extra}<button type="button" class="knop">Yes!</button></div>`;
@@ -221,7 +228,7 @@ function feest(v, nummer, oudeRang, nieuweRang, extra = ''){
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('.knop')) d.close(); });
   d.addEventListener('close', () => d.remove());
   d.showModal();
-  setTimeout(() => { if (d.open) confetti(); }, 1150);
+  setTimeout(() => { if (d.open) confetti(v.niveau); }, 1150);
 }
 function briefje(tekst, tijd = 4200){
   document.querySelectorAll('.briefje').forEach(b => b.remove());
