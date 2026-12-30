@@ -889,3 +889,43 @@ footer a{color:#fff}
   .menu a{padding:3px 10px}
   .menu .ico{width:28px;height:28px;margin:-2px 0} /* past met schaduw binnen de rand van de gele knop */
 }
+
+/* ---- Vogel kiezen door te typen, aantal, verbeteren (30 dec 2026) ---- */
+.formulier>div>label{font-weight:800}
+.kies-vogel,.kies-aantal{display:grid;gap:5px}
+.kies-vak{position:relative}
+.kies-foto b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:3px solid var(--inkt);background:var(--geel);font:400 22px/1 var(--titel)}
+.kies-lijst{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:1200;min-width:min(290px,76vw);max-height:330px;overflow:auto;background:#fff;border:3px solid var(--inkt);border-radius:16px;box-shadow:5px 5px 0 var(--inkt);padding:6px}
+.kies-lijst p{margin:4px 8px 6px;font-weight:800;font-size:15px;opacity:.85}
+.kies-optie{display:flex;align-items:center;gap:10px;padding:5px 8px;min-height:46px;border-radius:11px;cursor:pointer}
+.kies-optie:hover,.kies-optie[aria-selected="true"]{background:var(--geel)}
+.kies-optie .mini,.kies-optie svg{width:40px;height:40px;border-radius:50%;border:2px solid var(--inkt);flex:none}
+.aantal-rij{display:flex;gap:8px}
+.aantal-rij input{text-align:center;min-width:0;flex:1;-moz-appearance:textfield}
+.aantal-rij input::-webkit-inner-spin-button{appearance:none;margin:0}
+.aantal-rij button{flex:none;width:50px;min-height:50px;border:3px solid var(--inkt);border-radius:14px;background:var(--geel);color:var(--inkt);font:900 26px/1 var(--tekst);cursor:pointer}
+.formulier label small,.kies-plek small{font-weight:700;font-size:14px;opacity:.85}
+.formulier .kies-notitie{display:block}.formulier .kies-notitie input{margin-top:5px}
+.kies-notitie{grid-column:span 1}
+.kies-plek summary{font-weight:800;cursor:pointer;padding:8px 0;min-height:44px}
+.kies-plek .kies-kop{margin-bottom:8px}
+.formulier>.knoppen,.dubbel{grid-column:1/-1}
+.dubbel{background:#fff5cc;border:3px solid var(--inkt);border-radius:16px;padding:12px 16px}
+.dubbel p{margin:0 0 8px}
+.snel{margin-top:16px}
+.lijst-zoek{font:inherit;font-weight:700;font-size:17px;padding:10px 16px;border:3px solid var(--inkt);border-radius:99px;background:#fff;color:var(--inkt);min-height:48px;width:100%;max-width:460px;margin:10px 0 16px}
+.lijst-vogel small{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.keer{font-style:normal;background:var(--geel);border:2px solid var(--inkt);border-radius:99px;padding:0 8px;font-size:14px;white-space:nowrap}
+.weg.beter{color:var(--blauw-donker)}
+.uitje .lijst li{gap:4px}
+.meer-uitjes{margin-top:18px}
+#invullen,#mijn-lijst{scroll-margin-top:16px}
+@media(max-width:760px){#invullen,#mijn-lijst{scroll-margin-top:152px}#form input{scroll-margin-top:190px}}
+@media(min-width:761px){#form{grid-template-columns:repeat(6,1fr)}#form>.kies-vogel,#form>.kies-waar{grid-column:span 3}#form>label:not(.kies-waar),#form>.kies-aantal{grid-column:span 2}}
+.uitje .lijst{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.lijst-vogel{min-width:0}
+.pop a.weg{display:inline-block;margin-left:14px}
+/* Het feestje past ook op een klein scherm: de knop blijft altijd in beeld. */
+.feest{max-height:calc(100dvh - 20px);overflow:hidden auto}
+.feest-tekst>.knop:last-child{position:sticky;bottom:0;z-index:2}
+@media(max-height:740px){.feest{padding-block:14px 18px}.feest .uitkomen{zoom:.72}.feest-tekst{margin-top:10px;padding-block:12px 14px}.feest h2{font-size:23px}.feest p{font-size:16px;margin:4px 0}}

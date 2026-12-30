@@ -28,14 +28,7 @@ const vraagbaak = (function () {
     [w, kort].forEach(x => { uit.push(x + 'en'); if (/s$/.test(x)) uit.push(x.slice(0, -1) + 'zen'); if (/f$/.test(x)) uit.push(x.slice(0, -1) + 'ven'); });
     return uit;
   }
-  // Andere woorden die kinderen (en hun ouders) gebruiken.
-  const BIJNAMEN = {
-    'huismus': ['mus'], 'stadsduif': ['postduif', 'rotsduif'], 'winterkoning': ['winterkoninkje'], 'zwarte-kraai': ['kraai'], 'gaai': ['vlaamse gaai'], 'merel': ['zwarte lijster'],
-    'putter': ['distelvink'], 'visdief': ['visdiefje'], 'europese-kanarie': ['kanarie'], 'halsbandparkiet': ['parkiet', 'papegaai'], 'meerkoet': ['koet'],
-    'roodborst': ['roodborstje'], 'kleine-karekiet': ['karekiet'], 'cettis-zanger': ['cetti'], 'kokmeeuw': ['kapmeeuw'], 'knobbelzwaan': ['witte zwaan'],
-    'wilde-eend': ['woerd'], 'kraanvogel': ['kraan'], 'ooievaar': ['eiber'], 'roze-pelikaan': ['pelikaan'], 'zwarte-roodstaart': ['roodstaart'], 'torenvalk': ['biddende valk'],
-    'patrijs': ['patrijzen'], 'roek': ['roeken']
-  };
+  // Bijnamen staan in js/zoeken.js.
   const NAMEN = [];
   ALLE_VOGELS.forEach(v => {
     [v.naam].concat(BIJNAMEN[v.id] || []).forEach(naam => {
@@ -67,16 +60,7 @@ const vraagbaak = (function () {
     ['tuinvogel', 'tuinvogels', v => v.groep === 'tuin']
   ];
 
-  function afstand(a, b){
-    if (Math.abs(a.length - b.length) > 2) return 9;
-    let r = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++){
-      const n = [i];
-      for (let j = 1; j <= b.length; j++) n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      r = n;
-    }
-    return r[b.length];
-  }
+  const afstand = letterAfstand; // uit js/zoeken.js
   // Gewone woorden die geen verkeerd getypte vogel zijn.
   const GEWOON = new Set('vogel vogels waarom wanneer hoeveel hoelang welke andere eieren groot groter grootste klein kleiner kleinste winter zomer herfst lente voorjaar najaar water tuinen stad steden dorpen bomen boom zingen zingt vliegen vliegt slapen slaapt drinken komen komt leven leeft wonen woont zwemmen duiken snelste sneller zwaarste langste oudste mooiste nesten broeden broedt jongen kuikens kleur kleuren poten snavel staart vleugels verschil tussen nederland vandaag morgen buiten weiland trekken trekvogel zeldzaam familie geluid plaatje foto mannetje vrouwtje mannetjes vrouwtjes'.split(' '));
 
@@ -310,8 +294,10 @@ const vraagbaak = (function () {
         return { t: `${De(g)} is ${zwaar ? 'zwaarder' : 'groter'}: ${maat(g)}. ${De(kl)} is ${maat(kl)}.`.replace(/is (ongeveer [\d,]+ (gram|kilo))/g, 'weegt $1'), vogels: [a, b] };
       }
     }
+    // Wat is het verschil? Dan telt vooral hoe ze eruitzien. Lijken ze veel op elkaar, dan helpt hun liedje ook.
+    const kijk = v => [UITERLIJK[v.id], v.weetje].filter(Boolean).map(zin).join(' ');
     const maat = v => feit(v).cm ? ` (${Math.round(feit(v).cm)} centimeter)` : '';
-    return { t: `${De(a)}${maat(a)}: ${zin(a.weetje)}\n${De(b)}${maat(b)}: ${zin(b.weetje)}`, vogels: [a, b] };
+    return { t: `${De(a)}${maat(a)}: ${kijk(a)}\n${De(b)}${maat(b)}: ${kijk(b)}`, vogels: [a, b] };
   }
 
   // ---- Records en lijstjes ----
@@ -332,18 +318,22 @@ const vraagbaak = (function () {
   }
 
   const ETEN_WOORD = [['vis', /\b(vis|vissen|visjes)\b/], ['muizen', /\b(muis|muizen)\b/], ['insecten', /\b(insecten|vliegen|muggen|rupsen|spinnen|kevers|insect)\b/], ['zaden', /\b(zaden|zaadjes|zaad|pitten)\b/], ['fruit', /\b(bessen|fruit|appels|besjes)\b/], ['vogels', /\b(andere vogels|vogeltjes)\b/], ['aas', /\b(dode dieren|aas|botten)\b/], ['planten', /\b(gras|planten|waterplanten)\b/], ['schelpen', /\b(schelpen|schelpdieren|mossels|mosselen)\b/], ['wormen', /\b(wormen|worm|slakken|slakjes)\b/], ['kikkers', /\b(kikkers|kikker)\b/], ['noten', /\b(noten|eikels|nootjes)\b/]];
-  const KLEUREN = { rood: 'rode|oranjerode|oranjerood|knalrode|roodbruine?|rood', blauw: 'blauwe?|lichtblauwe|felblauwe?', geel: 'gele|geel|geelgroene?|knalgele?|goudgele|citroengele', groen: 'groene?|donkergroene', oranje: 'oranje|knaloranje|oranjerode', roze: 'roze|rozerode|roze-oranje', zwart: 'zwarte?', wit: 'witte|wit|spierwitte?', bruin: 'bruine?|donkerbruine|chocoladebruine?', grijs: 'grijze|grijs|lichtgrijze?', paars: 'paarse?|paars-bruine' };
+  const KLEUREN = { rood: 'rode|oranjerode|oranjerood|knalrode|roodbruine?|rood', blauw: 'blauwe?|lichtblauwe|felblauwe?', geel: 'gele|geel|oranjegele?|geelgroene?|knalgele?|goudgele|citroengele', groen: 'groene?|donkergroene', oranje: 'oranje|oranjegele?|knaloranje|oranjerode', roze: 'roze|rozerode|roze-oranje', zwart: 'zwarte?', wit: 'witte|wit|spierwitte?', bruin: 'bruine?|donkerbruine|chocoladebruine?', grijs: 'grijze|grijs|lichtgrijze?', paars: 'paarse?|paars-bruine' };
   const DEEL = { borst: 'borst|slabbetje|keeltje', buik: 'buik', kop: 'kop|gezichtje|petje|kapje|voorhoofd\\w*', snavel: 'snavel', poten: 'poten|pootjes', staart: 'staart', ogen: 'ogen|oog', vleugels: 'vleugels?|vleugelpunten' };
   function uiterlijkZoeken(q){
     const kl = Object.keys(KLEUREN).filter(k => new RegExp('\\b(' + KLEUREN[k] + ')\\b').test(q));
     const dl = Object.keys(DEEL).find(d => new RegExp('\\b(' + DEEL[d] + '|' + d + '(je|jes)?)\\b').test(q));
     if (!kl.length) return null;
+    // "Zwart met een gele snavel": geel hoort bij de snavel, zwart bij de hele vogel.
+    const bijDeel = dl ? kl.filter(k => new RegExp('\\b(' + KLEUREN[k] + ')( en \\w+)? (\\w+ )?(' + DEEL[dl] + '|' + dl + '(je|jes)?)\\b').test(q)) : [];
+    const los = bijDeel.length ? kl.filter(k => !bijDeel.includes(k)) : [];
     // Kleur en lichaamsdeel moeten vlak bij elkaar staan in de beschrijving.
     const alles = ALLE_VOGELS.filter(v => {
       const t = (v.weetje + ' ' + (UITERLIJK[v.id] || '')).toLowerCase();
-      return kl.every(k => dl ? new RegExp('(^|[^a-z])(' + KLEUREN[k] + ')[^a-z][^.,]{0,14}(' + DEEL[dl] + ')([^a-z]|$)').test(t) : new RegExp('(^|[^a-z])(' + KLEUREN[k] + ')([^a-z]|$)').test(t));
+      if (los.length && !los.every(k => new RegExp('(^|hij is |is |helemaal |bijna |heel )(helemaal |bijna |heel )?(' + KLEUREN[k] + ')([^a-z]|$)').test(t))) return false;
+      return (los.length ? bijDeel : kl).every(k => dl ? new RegExp('(^|[^a-z])(' + KLEUREN[k] + ')[^a-z][^.,]{0,14}(' + DEEL[dl] + ')([^a-z]|$)').test(t) : new RegExp('(^|[^a-z])(' + KLEUREN[k] + ')([^a-z]|$)').test(t));
     });
-    return { lijst: alles, wat: dl ? `${opsomming(kl)} aan hun ${dl} hebben` : `ergens ${opsomming(kl)} zijn` };
+    return { lijst: alles, wat: los.length ? `${opsomming(los)} zijn, met ${opsomming(bijDeel)} aan hun ${dl}` : dl ? `${opsomming(kl)} aan hun ${dl} hebben` : `ergens ${opsomming(kl)} zijn` };
   }
 
   function lijst(basis, q, groepNaam){
@@ -475,6 +465,12 @@ const vraagbaak = (function () {
 
     if (vogels.length === 1){
       const v = vogels[0], soort = wat(rest);
+      if (/\bbroedvogels?\b/.test(rest)){
+        const z = ([v.weetje, GEKKE_WEETJES[v.id] || ''].join(' ').match(/[^.!?]+[.!?]+/g) || []).map(t => t.trim()).find(t => /\bbroed(t|en)\b/.test(t));
+        vorige = v;
+        if (WINTERGAST.includes(v.id)) return { t: `${OVER.wanneer(v, '').t} Broeden doet hij vooral ergens anders.`, vogels: [v], over: v };
+        return { t: z ? `Dit weet ik erover: ${z}` : `Of ${de(v)} in Nederland broedt, staat niet in mijn boekje. ${OVER.waar(v, '').t}`, vogels: [v], over: v, weetniet: !z };
+      }
       if (!soort && rest.split(' ').filter(x => x.length > 3 && !STOP.has(x)).length){
         // Er wordt iets gevraagd wat hij niet kent. Eerlijk zeggen, en vertellen wat er wel is.
         const r = OVER.alles(v); vorige = v;

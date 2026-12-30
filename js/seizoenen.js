@@ -182,7 +182,7 @@ const SEIZOENEN = [
       ['koperwiek','winter','Eet bessen en wormen. Herken hem aan zijn witte wenkbrauw.'],
       ['kramsvogel','winter','Een grote lijster met een grijze kop. Komt in groepen.'],
       ['keep','winter','Zoekt beukennootjes onder beukenbomen, samen met vinken.'],
-      ['brandgans','winter','Zwart-witte ganzen met een wit gezicht. Er zijn er nu tienduizenden.'],
+      ['brandgans','winter','Zwart-witte ganzen met een wit gezicht. Er zijn er nu honderdduizenden.'],
       ['roodborst','extra','Zingt zelfs in de kou, en komt dichtbij als je in de tuin aan het werk bent.'],
       ['winterkoning','extra','Piepklein, maar zingt superhard. Kruipt als een muisje door de struiken.'],
       ['velduil','winter','Zeldzaam. Jaagt soms overdag laag boven ruige graslanden bij de kust.'],

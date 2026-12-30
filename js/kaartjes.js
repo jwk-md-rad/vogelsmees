@@ -149,7 +149,7 @@ const groteKaart = (function () {
         ${weetje ? `<div class="gk-weetje"><b>Wist je dat?</b> ${esc(weetje)}</div>` : ''}
         <p class="waar">${icoon('kaart')}<span><b>Waar:</b> ${v.waar}</span></p>
         ${v.wanneer ? `<p class="waar">${icoon('kalender')}<span><b>Wanneer:</b> ${v.wanneer}</span></p>` : ''}
-        ${keren.length ? `<div class="gk-gezien"><span class="stempel">GEZIEN</span><b>Jij zag hem ${keren.length === 1 ? 'één keer' : keren.length + ' keer'}</b><ul>${keren.slice(0, 4).map(w => `<li>${esc(w.plek)}, ${datumLang(w.datum)}</li>`).join('')}${keren.length > 4 ? `<li>en nog ${keren.length - 4} keer</li>` : ''}</ul></div>` : ''}
+        ${keren.length ? `<div class="gk-gezien"><span class="stempel">GEZIEN</span><b>Jij zag hem ${keren.length === 1 ? 'één keer' : keren.length + ' keer'}</b><ul>${keren.slice(0, 4).map(w => `<li>${esc(w.plek)}, ${datumLang(w.datum)}${w.aantal > 1 ? ` (${w.aantal} stuks)` : ''}${w.notitie ? `: ${esc(w.notitie)}` : ''}</li>`).join('')}${keren.length > 4 ? `<li>en nog ${keren.length - 4} keer</li>` : ''}</ul></div>` : ''}
         <div class="knoppen"><a class="knop" href="mijn-vogels.html?vogel=${v.id}">${keren.length ? 'Nog een keer gezien' : 'Ik zag hem!'}</a>${g}</div>
       </div></div>
       <button type="button" class="rond sluit" aria-label="Sluiten">${icoon('kruis')}</button>
@@ -223,8 +223,8 @@ function feest(v, nummer, oudeRang, nieuweRang, extra = ''){
   d.showModal();
   setTimeout(() => { if (d.open) confetti(); }, 1150);
 }
-function briefje(tekst){
+function briefje(tekst, tijd = 4200){
   document.querySelectorAll('.briefje').forEach(b => b.remove());
   const b = document.createElement('div'); b.className = 'briefje'; b.setAttribute('role', 'status'); b.innerHTML = tekst;
-  document.body.appendChild(b); setTimeout(() => b.remove(), 4200);
+  document.body.appendChild(b); setTimeout(() => b.remove(), tijd);
 }
