@@ -40,7 +40,7 @@ function dagLint(v){ return v === vogelVanDeDag() ? '<span class="lint">Vogel va
 // ---- Eén kaartje ----
 function vogelKaartje(v, gezien, opties = {}){
   const zag = gezien.has(v.id), tekst = opties.tekst || v.weetje;
-  const label = opties.label || (v.niveau ? `<span class="label-zeldzaam"><span class="ruitjes" aria-hidden="true">${'◆'.repeat(v.niveau)}</span> ${NIVEAUS[v.niveau]}</span>` : '');
+  const label = opties.label || zeldzaamLabel(v);
   return `<article class="sticker groep-${v.groep}${v.niveau ? ' zeldzaam niveau-' + v.niveau : ''}${zag ? ' gezien' : ''}" id="v-${v.id}">
     ${zag ? '<span class="stempel">GEZIEN</span>' : ''}
     <button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(v.naam.toLowerCase())}">${plaatje(v)}</button>
@@ -153,7 +153,7 @@ const groteKaart = (function () {
     el.innerHTML = `<div class="gk groep-${v.groep}${v.niveau ? ' zeldzaam niveau-' + v.niveau : ''} ${kant > 0 ? 'van-rechts' : kant < 0 ? 'van-links' : ''}">
       <div class="grote-foto">${v.foto ? `<img src="${fotoMaat(v, 960)}" data-vol="${v.foto.src}" data-soort="${v.id}" alt="${esc(v.naam)}" style="background-image:url('${v.foto.src.replace(/'/g, '%27')}')">` : vogelSVG(v)}</div>
       <div class="gk-tekst">
-        ${dagLint(v)}${v.niveau ? `<span class="label-zeldzaam"><span class="ruitjes" aria-hidden="true">${'◆'.repeat(v.niveau)}</span> ${NIVEAUS[v.niveau]}</span>` : ''}
+        ${dagLint(v)}${zeldzaamLabel(v)}
         <h2>${v.naam}</h2><i class="latijn">${esc(v.latijn || '')}</i>
         <div class="gk-tags"><span class="tag">${icoon(v.groep)} ${GROEPEN[v.groep]}</span>${f ? `<a class="tag" href="soorten.html?familie=${f.latijn}">Familie: ${esc(f.naam)}</a>` : ''}</div>
         <p>${v.weetje}</p>
