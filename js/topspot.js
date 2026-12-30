@@ -61,7 +61,7 @@
   function laad(m){
     maand = m;
     $('maanden').innerHTML = MAANDEN.map((n, i) => `<button type="button" data-maand="${i + 1}" aria-label="${n}" aria-pressed="${i + 1 === m}">${i === 2 ? 'mrt' : n.slice(0, 3)}</button>`).join('');
-    fetch(`topspot/${m}.json?v=53`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    fetch(`topspot/${m}.json?v=54`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       if (m !== maand) return; // intussen een andere maand gekozen
       gegevens = d;
       $('top-bron').innerHTML = `Geteld: soorten met minstens 3 meldingen in deze maand, in ${d.jaren[0]} tot en met ${d.jaren[1]}. Gele vogels zag jij nog niet. Een speldje staat ongeveer goed, tot een paar kilometer ernaast. Waar veel mensen kijken, worden ook meer vogels gemeld. Bron: <a href="https://doi.org/10.15468/5nilie" target="_blank" rel="noopener">Observation.org</a> (<a href="https://waarneming.nl" target="_blank" rel="noopener">waarneming.nl</a>) via GBIF, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.nl" target="_blank" rel="noopener">CC BY-NC 4.0</a>.`;

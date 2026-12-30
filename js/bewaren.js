@@ -17,6 +17,11 @@ function netteWaarneming(w){
                 vogel, plek: String(w.plek ?? '').trim().slice(0, 80), datum };
   const lat = Number(w.lat), lng = Number(w.lng);
   if (w.lat != null && w.lng != null && isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180){ uit.lat = lat; uit.lng = lng; }
+  // Mag erbij, hoeft niet: hoeveel het er waren, een notitie, en wanneer de waarneming verbeterd is.
+  const aantal = Math.floor(Number(w.aantal)), notitie = String(w.notitie ?? '').trim().slice(0, 200), beter = Number(w.beter);
+  if (aantal > 1) uit.aantal = Math.min(aantal, 99999);
+  if (notitie) uit.notitie = notitie;
+  if (beter > 0) uit.beter = beter;
   return uit;
 }
 
@@ -71,6 +76,13 @@ function leesBestand(bestand){
   });
 }
 
+// ---- Kort formaat voor de link en de geheime code: [vogel, plek, datum, lat, lng, id] en soms ook [aantal, notitie, beter] ----
+function naarRij(w, rond = g => g){
+  const rij = [w.vogel, w.plek, w.datum, typeof w.lat === 'number' ? rond(w.lat) : null, typeof w.lng === 'number' ? rond(w.lng) : null, w.id];
+  return w.aantal || w.notitie || w.beter ? rij.concat([w.aantal || 1, w.notitie || '', w.beter || 0]) : rij;
+}
+const uitRij = r => Array.isArray(r) ? { vogel: r[0], plek: r[1], datum: r[2], lat: r[3], lng: r[4], id: r[5], aantal: r[6], notitie: r[7], beter: r[8] } : null;
+
 // ---- Terugzet-link (kort gemaakt met deflate als de browser dat kan) ----
 const naarB64 = bytes => { let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const uitB64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -79,8 +91,7 @@ async function pers(bytes, richting){
   return new Uint8Array(await new Response(stroom).arrayBuffer());
 }
 async function maakCode(){
-  // Kort formaat: [vogel, plek, datum, lat, lng, id]
-  const rijen = leesWaarnemingen().map(w => [w.vogel, w.plek, w.datum, w.lat ?? null, w.lng ?? null, w.id]);
+  const rijen = leesWaarnemingen().map(w => naarRij(w));
   const bytes = new TextEncoder().encode(JSON.stringify(rijen));
   if (typeof CompressionStream === 'function') return 'z' + naarB64(await pers(bytes, 'in'));
   return 'j' + naarB64(bytes);
@@ -91,7 +102,7 @@ async function leesCode(code){
   else if (code[0] !== 'j') throw new Error('onbekende code');
   const rijen = JSON.parse(new TextDecoder().decode(bytes));
   if (!Array.isArray(rijen)) throw new Error('geen lijst');
-  return rijen.map(r => Array.isArray(r) ? { vogel: r[0], plek: r[1], datum: r[2], lat: r[3], lng: r[4], id: r[5] } : null);
+  return rijen.map(uitRij);
 }
 
 // ---- Het blok op de pagina ----

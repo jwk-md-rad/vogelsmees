@@ -104,6 +104,7 @@ const UITERLIJK = {
   'koolmees': 'Hij heeft een zwarte kop met witte wangen, een gele buik met een zwarte streep en een groene rug.',
   'pimpelmees': 'Hij heeft een blauw petje, een wit gezicht met een zwart streepje door zijn oog, blauwe vleugels en een gele buik.',
   'roodborst': 'Hij heeft een oranjerode borst en een oranjerood gezicht, een bruine rug en een witte buik. Mannetjes en vrouwtjes zien er hetzelfde uit.',
+  'merel': 'Het mannetje is helemaal zwart met een oranjegele snavel en een geel randje om zijn oog. Het vrouwtje is donkerbruin.',
   'huismus': 'Het mannetje heeft een grijs petje, een zwarte keel en een bruine rug. Het vrouwtje is lichtbruin zonder zwart.',
   'vink': 'Het mannetje heeft een roze-oranje borst en een blauwgrijze kop. Het vrouwtje is bruingroen. Allebei hebben ze witte strepen op de vleugels.',
   'ekster': 'Hij is zwart met wit en heeft een lange staart. In de zon glanzen zijn vleugels blauw en zijn staart groen.',

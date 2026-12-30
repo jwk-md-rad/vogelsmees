@@ -126,24 +126,34 @@ async function stuurOp(code, data){
 
 // ---- Samenvoegen ----
 // Alles van beide kanten bij elkaar, zonder dubbele en zonder wat ergens weggehaald is.
+// Staat een waarneming op allebei, dan wint de laatst verbeterde.
 function samen(hier, daar, weg){
-  const uit = [], ids = new Set(), sleutel = w => w.vogel + '|' + (w.plek || '').toLowerCase() + '|' + w.datum;
-  const opSleutel = new Map();
+  const opId = new Map(), sleutel = w => w.vogel + '|' + (w.plek || '').toLowerCase() + '|' + w.datum;
   for (const ruw of hier.concat(daar)){
     const w = typeof netteWaarneming === 'function' ? netteWaarneming(ruw) : ruw;
     if (!w || weg.has(w.id)) continue;
-    const oud = ids.has(w.id) ? uit.find(x => x.id === w.id) : opSleutel.get(sleutel(w));
-    if (oud){ if (typeof oud.lat !== 'number' && typeof w.lat === 'number'){ oud.lat = w.lat; oud.lng = w.lng; } continue; }
-    ids.add(w.id); opSleutel.set(sleutel(w), w); uit.push(w);
+    const oud = opId.get(w.id);
+    if (!oud || (w.beter || 0) > (oud.beter || 0)) opId.set(w.id, w);
+    else vulAan(oud, w);
   }
+  const uit = [], opSleutel = new Map();
+  opId.forEach(w => {
+    const oud = opSleutel.get(sleutel(w));
+    if (oud){ vulAan(oud, w); if ((w.aantal || 1) > (oud.aantal || 1)) oud.aantal = w.aantal; return; }
+    opSleutel.set(sleutel(w), w); uit.push(w);
+  });
   return uit;
+}
+function vulAan(oud, w){
+  if (typeof oud.lat !== 'number' && typeof w.lat === 'number'){ oud.lat = w.lat; oud.lng = w.lng; }
+  if (!oud.beter && !oud.notitie && w.notitie) oud.notitie = w.notitie;
 }
 const zelfde = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function voorOnline(lijst){
   const f = 10 ** CODE_INSTELLING.plekAfronden, rond = g => Math.round(g * f) / f;
-  return lijst.map(w => [w.vogel, w.plek, w.datum, typeof w.lat === 'number' ? rond(w.lat) : null, typeof w.lng === 'number' ? rond(w.lng) : null, w.id]);
+  return lijst.map(w => naarRij(w, rond));
 }
-const uitOnline = rijen => (rijen || []).map(r => Array.isArray(r) ? { vogel: r[0], plek: r[1], datum: r[2], lat: r[3], lng: r[4], id: r[5] } : null);
+const uitOnline = rijen => (rijen || []).map(uitRij);
 
 // Ophalen, samenvoegen, terugsturen. Geeft terug wat er gebeurd is.
 let bezig = null;
