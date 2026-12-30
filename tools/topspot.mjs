@@ -2,8 +2,9 @@
 // Bron: Observation.org (waarneming.nl) via GBIF, https://doi.org/10.15468/5nilie, CC BY-NC 4.0. Geen sleutel nodig.
 // Gebruik: node tools/topspot.mjs           (alle maanden, duurt ongeveer een kwartier)
 //          node tools/topspot.mjs 12 1      (alleen deze maanden)
+//          node tools/topspot.mjs aanvullen (alleen havik en kleine plevier erbij zetten)
 // Eén keer per jaar opnieuw draaien, met nieuwe JAREN, is genoeg.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const JAREN = [2021, 2025], KANDIDATEN = 450, TEGELIJK = 5;
 const MIN_MELDINGEN = 3;   // een soort telt mee vanaf 3 meldingen, zodat één vergissing of toevalstreffer niet telt
@@ -48,7 +49,32 @@ async function soortNaam(key){
   return namen.get(key);
 }
 
+// Havik en kleine plevier kregen bij Observation.org een nieuwe wetenschappelijke naam. GBIF kent die nog niet en zet ze alleen onder het geslacht,
+// zonder speciesKey. Van allebei die geslachten leeft er hier maar één soort, dus we tellen het geslacht. (Gezien op 30 dec 2026.)
+const ZONDER_KEY = [{ geslacht: 3242735, naam: 'Havik', latijn: 'Accipiter gentilis' }, { geslacht: 2480339, naam: 'Kleine plevier', latijn: 'Charadrius dubius' }];
+async function vulAan(d){
+  for (const s of ZONDER_KEY) {
+    if (d.soorten.some(x => x[1] === s.latijn)) continue;
+    const per = new Map();
+    for (const [naam, n] of tellingen(await haal(`${API}/occurrence/search?${BASIS}&month=${d.maand}&taxonKey=${s.geslacht}&facet=locality&facetLimit=6000`), 'LOCALITY')) {
+      const kort = naam.split(' - ').slice(0, 2).join(' - '); per.set(kort, (per.get(kort) || 0) + n);
+    }
+    const nr = d.soorten.push([s.naam, s.latijn]) - 1;
+    d.plekken.forEach(p => { if ((per.get(p.naam) || 0) >= MIN_MELDINGEN) p.soorten.push(nr); });
+  }
+  d.plekken.sort((a, b) => b.soorten.length - a.soorten.length);
+  return d;
+}
+
 await mkdir('topspot', { recursive: true });
+if (process.argv[2] === 'aanvullen') { // alleen de soorten uit ZONDER_KEY in de bestaande bestanden zetten
+  await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(async m => {
+    const d = await vulAan(JSON.parse(await readFile(`topspot/${m}.json`, 'utf8')));
+    await writeFile(`topspot/${m}.json`, JSON.stringify(d));
+    console.log(m, ZONDER_KEY.map(s => s.naam + ': ' + d.plekken.filter(p => p.soorten.includes(d.soorten.findIndex(x => x[1] === s.latijn))).length + ' plekken').join(', '));
+  }));
+  process.exit(0);
+}
 const maanden = process.argv.length > 2 ? process.argv.slice(2).map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 for (const maand of maanden) {
   const m = `${API}/occurrence/search?${BASIS}&month=${maand}`;
@@ -80,6 +106,6 @@ for (const maand of maanden) {
   const soorten = echt.map(([, s]) => [s.naam[0].toUpperCase() + s.naam.slice(1), s.latijn]);
   over.forEach(p => { p.soorten = p.soorten.filter(k => nr.has(k)).map(k => nr.get(k)); });
   over.sort((a, b) => b.soorten.length - a.soorten.length);
-  await writeFile(`topspot/${maand}.json`, JSON.stringify({ maand, jaren: JAREN, soorten, plekken: over }));
+  await writeFile(`topspot/${maand}.json`, JSON.stringify(await vulAan({ maand, jaren: JAREN, soorten, plekken: over })));
   console.log(maand, over.length, 'plekken;', over.slice(0, 6).map(p => `${p.naam} (${p.soorten.length})`).join(', '));
 }

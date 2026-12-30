@@ -132,6 +132,14 @@ const vraagbaak = (function () {
     if (/\b(nu|vandaag|deze maand|op dit moment)\b/.test(q)) return { maanden: [new Date().getMonth()], in: 'nu' };
     return null;
   }
+  // "Dit jaar", "vorig jaar" of "in 2025", voor je eigen lijst.
+  function zoekJaar(q){
+    const nu = new Date().getFullYear(), m = q.match(/\b(20\d\d)\b/);
+    if (m) return { jaar: m[1], in: 'in ' + m[1] };
+    if (/\bdit jaar\b/.test(q)) return { jaar: String(nu), in: 'dit jaar' };
+    if (/\b(vorig jaar|afgelopen jaar)\b/.test(q)) return { jaar: String(nu - 1), in: 'vorig jaar' };
+    return null;
+  }
   // Uit "April tot september" of "Voorjaar en najaar" halen we de maanden.
   function maandenVan(v){
     const t = plat(v.wanneer || '');
@@ -151,7 +159,7 @@ const vraagbaak = (function () {
   }
 
   // ---- Antwoorden over één vogel ----
-  const SOORT_ETEN = { insecten: 'insecten', vis: 'vis', zaden: 'zaden', fruit: 'bessen', planten: 'planten', muizen: 'muizen', vogels: 'andere vogels', aas: 'dode dieren', schelpen: 'schelpdieren', wormen: 'wormen', kikkers: 'kikkers', noten: 'eikels', afval: 'etensresten van mensen' };
+  const SOORT_ETEN = { insecten: 'insecten', vis: 'vis', zaden: 'zaden', fruit: 'bessen', planten: 'planten', muizen: 'muizen', vogels: 'andere vogels', aas: 'dode dieren', schelpen: 'schelpdieren', wormen: 'wormen', kikkers: 'kikkers', slangen: 'slangen en hagedissen', noten: 'eikels', afval: 'etensresten van mensen' };
   const NEST = {
     gat: 'in een gat, zoals een holle boom of een nestkast', nis: 'in een spleet of nisje, bijvoorbeeld tussen stenen of in een muur', hol: 'in een lange tunnel die hij in een steile zandwand graaft', konijn: 'in een gat in de grond, vaak een oud konijnenhol',
     grond: 'gewoon op de grond', laag: 'laag bij de grond, goed verstopt tussen de planten', open: 'als een kommetje in een struik of boom', takjes: 'van losse takjes in een boom', boom: 'van takken, hoog in een boom', oudnest: '',
@@ -185,17 +193,21 @@ const vraagbaak = (function () {
         return { t: `${ja ? 'Ja, dat kan!' : 'Dan is de kans klein.'} ${wanneer}` };
       }
       if (WINTERGAST.includes(v.id)) return { t: `${De(v)} is een wintergast. Je ziet hem hier vooral van oktober tot maart.` };
-      if (ZOMERGAST[v.id]) return { t: `${tijd ? (tijd.maanden.some(x => ZOMERGAST[v.id].includes(x)) ? 'Ja, dat kan! ' : 'Dan zijn ze bijna allemaal weg. ') : ''}${De(v)} is een zomergast. Je ziet hem hier van ${MAANDNAMEN[ZOMERGAST[v.id][0]]} tot en met ${MAANDNAMEN[ZOMERGAST[v.id][ZOMERGAST[v.id].length - 1]]}.` };
+      if (ZOMERGAST[v.id]) return { t: `${tijd ? (tijd.maanden.some(x => ZOMERGAST[v.id].includes(x)) ? 'Ja, dat kan! ' : 'Dan zijn ze bijna allemaal weg. ') : ''}${De(v)} is een zomergast. Je ziet hem hier van ${MAANDNAMEN[ZOMERGAST[v.id][0]]} tot en met ${MAANDNAMEN[ZOMERGAST[v.id][ZOMERGAST[v.id].length - 1]]}.${BLIJVERS[v.id] ? ' ' + BLIJVERS[v.id] : ''}` };
       if (wanneer) return { t: wanneer };
       return { t: `${De(v)} kun je het hele jaar zien.` };
     },
     trek(v){
+      if (v.id === 'kruisbek') return { t: 'De kruisbek zwerft rond. Hij vliegt naar plekken waar veel dennenappels en sparrenappels zijn.' };
+      if (v.niveau > 2 && feit(v).trek === 'blijft') return { t: 'Meestal blijft hij in zijn eigen land. Heel af en toe zwerft er één naar Nederland.' };
+      if (BLIJVERS[v.id]) return { t: `Ja, ${de(v)} is een trekvogel. ${OVER.wanneer(v, '').t}` };
       if (feit(v).trek) return { t: `${De(v)} ${{ blijft: 'is geen trekvogel. Hij blijft het hele jaar ongeveer op dezelfde plek.', deels: 'trekt soms wel en soms niet. Een deel vliegt in de winter weg, een ander deel blijft.', trekt: 'is een trekvogel. Hij vliegt elk jaar heen en weer.', ver: 'is een echte trekvogel. In onze winter zit hij heel ver weg, buiten Europa.' }[feit(v).trek]}${v.wanneer ? ' In Nederland zie je hem: ' + zin(kleineLetter(v.wanneer)) : ''}` };
       if (ZOMERGAST[v.id] || WINTERGAST.includes(v.id)) return { t: `Ja, ${de(v)} is een trekvogel. ` + OVER.wanneer(v, '').t };
       return OVER.wanneer(v, '');
     },
     eten(v){
       const e = feit(v).eet;
+      if (v.id === 'koekoek') return { t: 'De koekoek eet vooral rupsen, ook de harige die andere vogels laten liggen.' };
       if (!e) return weetNiet(v, 'het eten');
       return { t: e.length > 4 ? `${De(v)} is een alleseter. Op het menu staan ${opsomming(e.map(x => SOORT_ETEN[x]))}.` : `${De(v)} eet vooral ${opsomming(e.map(x => SOORT_ETEN[x]))}.` };
     },
@@ -203,6 +215,7 @@ const vraagbaak = (function () {
       const f = feit(v);
       if (v.id === 'kuifkoekoek') return { t: 'De kuifkoekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in het nest van een ekster of een andere kraaiachtige.' };
       if (v.id === 'koekoek') return { t: 'De koekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in de nesten van andere vogels, één per nest. Die zorgen dan voor het koekoeksjong.' };
+      if (v.id === 'slechtvalk') return { t: `${De(v)} legt meestal ${eitjes(f)}. In Nederland broedt hij op hoge torens en gebouwen, vaak in een nestkast. Na ongeveer ${f.broed} dagen broeden komen de jongen uit het ei.` };
       if (!f.ei && !f.nest) return weetNiet(v, 'het nest');
       const uit = [];
       if (f.ei) uit.push(`${De(v)} legt meestal ${eitjes(f)}.`);
@@ -237,8 +250,11 @@ const vraagbaak = (function () {
       if (v.meer) return { t: `${De(v)} staat niet bij de zeldzame vogels. Maar je moet wel op de goede plek zoeken: ${zin(kleineLetter(v.waar))}` };
       return { t: `Nee, ${de(v)} staat in de Top 100. Dat zijn de vogels die je het makkelijkst kunt zien. Zoek hier: ${zin(kleineLetter(v.waar))}` };
     },
-    gezien(v){
-      const k = leesWaarnemingen().filter(w => w.vogel === v.id).sort((a, b) => b.datum.localeCompare(a.datum));
+    gezien(v, q){
+      const jr = zoekJaar(q || ''), k = leesWaarnemingen().filter(w => w.vogel === v.id && (!jr || w.datum.startsWith(jr.jaar))).sort((a, b) => b.datum.localeCompare(a.datum));
+      if (jr && !k.length) return { t: `Nee, ${jr.in} heb je ${de(v)} nog niet opgeschreven.` };
+      if (k.length && /\b(eerst|eerste)\b/.test(q || '')){ const w = k[k.length - 1]; return { t: `Jij zag ${de(v)} ${jr ? jr.in + ' ' : ''}voor het eerst op ${datumLang(w.datum)}, bij ${w.plek}.` }; }
+      if (jr) return { t: `Ja! Jij zag ${de(v)} ${jr.in} ${k.length === 1 ? 'één keer' : k.length + ' keer'}. De laatste keer was op ${datumLang(k[0].datum)}, bij ${k[0].plek}.` };
       if (!k.length) return { t: `Nee, ${de(v)} staat nog niet bij jouw vogels. Zoek hier: ${zin(kleineLetter(v.waar))}` };
       return { t: `Ja! Jij zag ${de(v)} ${k.length === 1 ? 'één keer' : k.length + ' keer'}. De laatste keer was op ${datumLang(k[0].datum)}, bij ${k[0].plek}.` };
     },
@@ -251,7 +267,7 @@ const vraagbaak = (function () {
   };
   // De volgorde telt: wat het eerst past, wint.
   const WAT = [
-    ['gezien', /\b(heb ik|zag ik|ik al|al gezien|heb ik al)\b/],
+    ['gezien', /\b(heb ik|zag ik|ik al|al gezien|heb ik al|voor het eerst)\b/],
     ['geluid', /\b(geluid|geluiden|klinkt|klinken|zingt?|zingen|roept|roepen|liedje|luister|luisteren|horen|fluit|fluiten|zang|roep)\b/],
     ['nest', /\b(nest|nesten|nestje|nestkast|ei|eieren|eitjes?|broedt?|broeden|jongen|kuikens?|legt|leggen|baby s?|babys?)\b/],
     ['eten', /\b(lekker|eet|eten|voedsel|voer|voeren|lust|lusten|jaagt|jagen|prooi|vreet|snoept|drinkt)\b/],
@@ -307,6 +323,10 @@ const vraagbaak = (function () {
     const top = (k, om) => met(k).sort((x, y) => om * (feit(x)[k] - feit(y)[k]));
     const ei = met('ei').sort((x, y) => feit(y).ei - feit(x).ei);
     const r = (l, zegt) => l.length ? { t: `Van alle ${naam} op deze site is dat ${zegt(l[0])}${l[1] ? ` Daarna komt ${de(l[1])}.` : ''}`, vogels: kiesUit(l, 3) } : null;
+    const deel = q.match(/\b(langste|kortste|grootste|kleinste|langst) (\w+ )?(snavel|staart|poten|pootjes|nek|hals|vleugels?|kuif|tong|tenen)\b/);
+    if (deel && deel[3] === 'snavel' && /^l|^g/.test(deel[1])) return { t: 'Bij ons heeft de wulp een van de langste: wel 15 centimeter! Alleen de snavel van een pelikaan, ooievaar of lepelaar is langer.', vogels: ['wulp', 'ooievaar', 'lepelaar'].map(id => ALLE_VOGELS.find(v => v.id === id)) };
+    if (deel && /^po/.test(deel[3]) && /^l/.test(deel[1])) return { t: 'Voor zijn lijf heeft de steltkluut bij ons de langste poten. Alleen een flamingo wint nog van hem.', vogels: ['steltkluut'].map(id => ALLE_VOGELS.find(v => v.id === id)) };
+    if (deel) return { t: `Wie de ${deel[1]} ${deel[3]} heeft, staat niet in mijn boekje.`, weetniet: true };
     if (/\bsnelste\b/.test(q) && lijst.some(v => v.id === 'slechtvalk')) return { t: 'Dat is de slechtvalk! In een duikvlucht haalt hij meer dan 300 kilometer per uur. Geen enkel ander dier is zo snel.', vogels: [lijst.find(v => v.id === 'slechtvalk')] };
     if (/\b(meeste) (eieren|jongen|eitjes)\b/.test(q)) return r(ei, v => `${de(v)}: meestal ${eitjes(feit(v))}!`);
     if (/\b(zwaarste|zwaarst)\b/.test(q)) return r(top('gram', -1), v => `${de(v)}, met ${gewicht(feit(v).gram)}.`);
@@ -318,7 +338,7 @@ const vraagbaak = (function () {
     return null;
   }
 
-  const ETEN_WOORD = [['vis', /\b(vis|vissen|visjes)\b/], ['muizen', /\b(muis|muizen)\b/], ['insecten', /\b(insecten|vliegen|muggen|rupsen|spinnen|kevers|insect)\b/], ['zaden', /\b(zaden|zaadjes|zaad|pitten)\b/], ['fruit', /\b(bessen|fruit|appels|besjes)\b/], ['vogels', /\b(andere vogels|vogeltjes)\b/], ['aas', /\b(dode dieren|aas|botten)\b/], ['planten', /\b(gras|planten|waterplanten)\b/], ['schelpen', /\b(schelpen|schelpdieren|mossels|mosselen)\b/], ['wormen', /\b(wormen|worm|slakken|slakjes)\b/], ['kikkers', /\b(kikkers|kikker)\b/], ['noten', /\b(noten|eikels|nootjes)\b/]];
+  const ETEN_WOORD = [['vis', /\b(vis|vissen|visjes)\b/], ['muizen', /\b(muis|muizen)\b/], ['insecten', /\b(insecten|vliegen|muggen|rupsen|spinnen|kevers|insect)\b/], ['zaden', /\b(zaden|zaadjes|zaad|pitten)\b/], ['fruit', /\b(bessen|fruit|appels|besjes)\b/], ['vogels', /\b(andere vogels|vogeltjes)\b/], ['aas', /\b(dode dieren|aas|botten)\b/], ['planten', /\b(gras|planten|waterplanten)\b/], ['schelpen', /\b(schelpen|schelpdieren|mossels|mosselen)\b/], ['wormen', /\b(wormen|worm|slakken|slakjes)\b/], ['kikkers', /\b(kikkers|kikker)\b/], ['slangen', /\b(slang|slangen|hagedis|hagedissen)\b/], ['noten', /\b(noten|eikels|nootjes)\b/]];
   const KLEUREN = { rood: 'rode|oranjerode|oranjerood|knalrode|roodbruine?|rood', blauw: 'blauwe?|lichtblauwe|felblauwe?', geel: 'gele|geel|oranjegele?|geelgroene?|knalgele?|goudgele|citroengele', groen: 'groene?|donkergroene', oranje: 'oranje|oranjegele?|knaloranje|oranjerode', roze: 'roze|rozerode|roze-oranje', zwart: 'zwarte?', wit: 'witte|wit|spierwitte?', bruin: 'bruine?|donkerbruine|chocoladebruine?', grijs: 'grijze|grijs|lichtgrijze?', paars: 'paarse?|paars-bruine' };
   const DEEL = { borst: 'borst|slabbetje|keeltje', buik: 'buik', kop: 'kop|gezichtje|petje|kapje|voorhoofd\\w*', snavel: 'snavel', poten: 'poten|pootjes', staart: 'staart', ogen: 'ogen|oog', vleugels: 'vleugels?|vleugelpunten' };
   function uiterlijkZoeken(q){
@@ -339,6 +359,8 @@ const vraagbaak = (function () {
 
   function lijst(basis, q, groepNaam){
     let l = basis.slice(); const delen = [];
+    if (/\bwintergast(en)?\b/.test(q)) return { t: `Deze ${groepNaam} komen hier vooral in de winter:`, vogels: spreid(basis.filter(v => { const m = maandenVan(v); return WINTERGAST.includes(v.id) || !v.niveau && m && m.length < 9 && m.includes(0) && !m.includes(5); }), 9) };
+    if (/\bzomergast(en)?\b/.test(q)) return { t: `Deze ${groepNaam} komen hier in de zomer broeden:`, vogels: spreid(basis.filter(v => ZOMERGAST[v.id]), 9) };
     const plek = zoekPlek(q), tijd = zoekTijd(q), eet = /\b(eet|eten|lust|lusten|jaagt|jagen|vangen|vangt)\b/.test(q) && ETEN_WOORD.find(x => x[1].test(q));
     if (eet){ l = l.filter(v => (feit(v).eet || []).includes(eet[0])); delen.push('graag ' + SOORT_ETEN[eet[0]] + ' eten'); }
     if (plek){ l = l.filter(v => zitOpPlek(v, plek) !== 'nee'); delen.push(PLEKKEN[plek].in + ' voorkomen'); }
@@ -526,6 +548,11 @@ const vraagbaak = (function () {
     }
     const rec = record(q, vanHier(ALLE_VOGELS, q), 'vogels'); if (rec) return klaar(rec);
     if (/\bhoeveel\b/.test(q) && /\b(heb ik|zag ik|ik al|mijn)\b/.test(q)){
+      const jr = zoekJaar(q);
+      if (jr){
+        const s = jaarStand(leesWaarnemingen().filter(w => ALLE_VOGELS.some(v => v.id === w.vogel)), jr.jaar), n = s.soorten.length;
+        return { t: n ? `${hoofd(jr.in)} zag jij ${n} ${n === 1 ? 'soort' : 'soorten'}.${!s.nieuw ? '' : s.nieuw === n ? ' Allemaal nieuw voor je lijst!' : ` Daarvan ${s.nieuw === 1 ? 'was er 1' : `waren er ${s.nieuw}`} nieuw voor je lijst!`}` : `${hoofd(jr.in)} heb je nog geen vogels opgeschreven.`, knop: ['Naar Mijn vogels', 'mijn-vogels.html'] };
+      }
       const n = gezieneSoorten().size;
       return { t: n ? `Jij zag al ${n} ${n === 1 ? 'soort' : 'soorten'}! Je rang is: ${rang(n).naam}.` : 'Nog geen! Zet je eerste vogel bij "Mijn vogels".', knop: ['Naar Mijn vogels', 'mijn-vogels.html'] };
     }

@@ -944,3 +944,12 @@ footer a{color:#fff}
 }
 @media(min-width:1001px){#bijna-blok{grid-column:1/-1;grid-row:2;margin-top:0}}
 @media(max-width:1000px){#bijna-blok{margin-top:0}}
+
+/* Jaarlijst op Mijn vogels */
+.jaren{margin:6px 0 10px}
+.jaar-zin{font-size:18px;margin:6px 0}
+.jaar-soorten{margin:0 0 14px}
+.jaar-soorten summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+.jaar-soorten ol{columns:2 260px;margin:4px 0 0;padding-left:2.2em}
+.jaar-soorten li{break-inside:avoid;padding:3px 0}
+.jaar-soorten li button{font:inherit;font-weight:700;background:none;border:0;padding:6px 0;color:inherit;text-decoration:underline;cursor:pointer}

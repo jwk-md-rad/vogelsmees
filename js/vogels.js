@@ -19,6 +19,16 @@ function vogelSVG(v, label){
 const OPSLAG = 'vogelspot-waarnemingen';
 function leesWaarnemingen(){ try { return JSON.parse(localStorage.getItem(OPSLAG)) || []; } catch { return []; } }
 function bewaarWaarnemingen(lijst){ try { localStorage.setItem(OPSLAG, JSON.stringify(lijst)); } catch {} }
+// Wat zag je in één jaar? Per soort de eerste keer van dat jaar, en of hij toen nieuw voor je lijst was.
+function jaarStand(lijst, jaar){
+  const eerste = new Map(), ooit = new Map();
+  lijst.forEach(w => {
+    if (!ooit.has(w.vogel) || w.datum < ooit.get(w.vogel)) ooit.set(w.vogel, w.datum);
+    if (w.datum.startsWith(jaar) && (!eerste.has(w.vogel) || w.datum < eerste.get(w.vogel))) eerste.set(w.vogel, w.datum);
+  });
+  const soorten = [...eerste].map(([id, datum]) => ({ id, datum, nieuw: ooit.get(id) === datum })).sort((a, b) => a.datum.localeCompare(b.datum));
+  return { soorten, nieuw: soorten.filter(s => s.nieuw).length };
+}
 function gezieneSoorten(){ return new Set(leesWaarnemingen().map(w => w.vogel)); }
 
 // Geopend als app vanaf het beginscherm? Zo'n app heeft op de iPhone een eigen opslag, los van Safari.
