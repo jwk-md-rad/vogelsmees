@@ -425,7 +425,7 @@ function eigenTelling(lijst){
     soorten: () => soorten.length,
     vogel: id => gezien.has(id) ? 1 : 0,
     groep: g => soorten.filter(v => v.groep === g).length,
-    zeldzaam: () => soorten.filter(v => v.niveau || v.id === 'kolgans').length, // de kolgans stond tot 30 dec 2026 bij zeldzaam: zo raakt niemand iets kwijt
+    zeldzaam: () => soorten.filter(v => v.niveau || ['kolgans', 'waterral', 'matkop', 'kluut'].includes(v.id)).length, // die vier stonden tot 30 dec 2026 bij zeldzaam: zo raakt niemand iets kwijt
     uilen: () => soorten.filter(evIsUil).length,
     seizoen: s => new Set(lijst.filter(w => evSeizoen(w.datum) === s).map(w => w.vogel)).size,
     plekken: () => new Set(lijst.map(w => w.plek.trim().toLowerCase()).filter(Boolean)).size,

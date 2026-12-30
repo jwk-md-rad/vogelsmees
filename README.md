@@ -15,6 +15,10 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap, zodat het direct op GitHub Page
 - `fotos.html`
 
 ## Gedeelde bestanden
+- `js/zoeken.js` – zoeken op naam, met bijnamen en typfoutjes (ook voor de vraagbaak)
+- `js/kies-vogel.js` – het invulvak waarin je een vogel typt en kiest
+- `js/herken.js` – vogels herkennen aan grootte, kleur en gedrag, voor de vraagbaak
+- `jaarStand()` in `js/vogels.js` – de jaarlijst op Mijn vogels
 - `js/kaartjes.js` – het kaartje, de grote kaart, rangen en het feest bij een nieuwe soort
 - `js/decor.js` – het landschap in elk `.welkom`-blok (verandert met seizoen en tijd), praatvogel, bovenbalk
 - `img/iconen.svg` – alle icoontjes; `fonts/` – Bungee, Titan One en Nunito (SIL Open Font License)

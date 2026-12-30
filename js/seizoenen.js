@@ -70,9 +70,9 @@ const SEIZOENEN = [
       ['gele-kwikstaart','terug','Felgeel vogeltje dat tussen koeien naar vliegjes zoekt.'],
       ['lepelaar','terug','Zwaait met zijn lepelsnavel heen en weer door het ondiepe water.'],
       ['merel','nest','Is al met het eerste nestje bezig. Merels kunnen wel drie keer per jaar jongen krijgen.'],
-      ['hop','trek','Heel zeldzaam! Soms verdwaalt er een op weg naar het noorden. Hij kan zijn oranje kuif openzetten als een waaier.'],
+      ['hop','trek','Heel zeldzaam! Een paar broeden er weer in Nederland. Hij kan zijn oranje kuif openzetten als een waaier.'],
       ['cettis-zanger','extra','Zeldzaam en hij verstopt zich goed. Maar in april knalt zijn liedje ineens uit de struiken langs de sloot.'],
-      ['europese-kanarie','extra','Heel zeldzaam! Rond Venlo zingt het gele mannetje nu vanaf een boomtop, het klinkt als rinkelend glas.'],
+      ['gekraagde-roodstaart','terug','Net terug uit Afrika. Zoek in oud bos naar een trillend oranje staartje.'],
       ['tapuit','trek','Op weg naar het noorden. Zoek op dijken en kale akkers naar een vogeltje met een witte plek boven zijn staart dat steeds met zijn staart wipt.'],
       ['rouwkwikstaart','trek','Begin april trekt hij nog langs de kust. Zoek tussen de witte kwikstaarten naar eentje met een zwarte rug.']
     ]
@@ -187,7 +187,7 @@ const SEIZOENEN = [
       ['winterkoning','extra','Piepklein, maar zingt superhard. Kruipt als een muisje door de struiken.'],
       ['velduil','winter','Zeldzaam. Jaagt soms overdag laag boven ruige graslanden bij de kust.'],
       ['pestvogel','winter','Zeldzaam! Sommige winters komen er groepen uit het noorden om bessen te eten.'],
-      ['waterral','extra','Zeldzaam en hij verstopt zich in het riet. Maar als de sloten bevriezen, loopt hij soms ineens over het ijs.'],
+      ['waterral','extra','Hij verstopt zich in het riet. Maar als de sloten bevriezen, loopt hij soms ineens over het ijs.'],
       ['matkop','extra','Zwerft in de winter met groepjes andere mezen door het bos. Luister naar zijn zeurende "tsjè tsjè tsjè".']
     ]
   }
