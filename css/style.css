@@ -270,6 +270,9 @@ em .letter::after{background-image:linear-gradient(#fff27a,#ffd21a 47%,#ffb800 4
 
 /* ---- Zoeken en knoppen (3D) ---- */
 .zoek{display:flex;gap:10px;max-width:560px}
+/* Safari tekent een zoekvak anders in zijn eigen stijl, zonder onze rand */
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
 .zoek input{flex:1 1 200px;font:inherit;font-weight:700;font-size:18px;padding:13px 18px;border:4px solid var(--inkt);border-radius:99px;background:var(--kaart);color:var(--inkt)}
 .knop{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 17px/1.2 var(--tekst);color:var(--inkt);background:var(--geel);border:3px solid var(--inkt);border-radius:99px;padding:11px 22px;
   box-shadow:inset 0 -5px 0 var(--geel-donker),inset 0 3px 0 rgba(255,255,255,.55),0 5px 0 var(--inkt);cursor:pointer;text-decoration:none;transition:transform .18s var(--veer),box-shadow .12s;min-height:48px}
