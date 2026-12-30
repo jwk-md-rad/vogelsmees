@@ -17,6 +17,7 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap, zodat het direct op GitHub Page
 ## Gedeelde bestanden
 - `js/zoeken.js` – zoeken op naam, met bijnamen en typfoutjes (ook voor de vraagbaak)
 - `js/kies-vogel.js` – het invulvak waarin je een vogel typt en kiest
+- `js/uiterlijk.js` – hoe een vogel eruitziet, hoe een jonge eruitziet en op wie hij lijkt (`LIJKT_OP`), voor de grote kaart en de vraagbaak
 - `js/herken.js` – vogels herkennen aan grootte, kleur en gedrag, voor de vraagbaak
 - `jaarStand()` in `js/vogels.js` – de jaarlijst op Mijn vogels
 - `js/kaartjes.js` – het kaartje, de grote kaart, rangen en het feest bij een nieuwe soort

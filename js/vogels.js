@@ -11,7 +11,8 @@ const VOGELS = [
 ];
 
 function vogelSVG(v, label){
-  const k = v.kleur || {rug:'#5b7f9e',buik:'#ffffff',kop:'#3c4a63',wang:'#d6eafc',snavel:'#ff9f1c'};
+  // Geen eigen kleuren bekend? Dan een grijs silhouet, geen verkeerde vogel.
+  const k = v.kleur || {rug:'#8d99a8',buik:'#aab4c0',kop:'#8d99a8',wang:'#aab4c0',snavel:'#76818f'};
   return `<svg viewBox="0 0 100 100" role="img" aria-label="${label ?? v.naam}"><path d="M24 58 4 66l6 10 20-8z" fill="${k.rug}"/><ellipse cx="50" cy="60" rx="30" ry="23" fill="${k.rug}"/><ellipse cx="57" cy="66" rx="20" ry="16" fill="${k.buik}"/><ellipse cx="42" cy="58" rx="16" ry="10" fill="#000" opacity=".18"/><circle cx="70" cy="38" r="17" fill="${k.kop}"/><circle cx="73" cy="43" r="8" fill="${k.wang}"/><circle cx="76" cy="33" r="5.5" fill="#fff"/><circle cx="77.5" cy="33" r="3" fill="#111"/><path d="M85 35l13 4-13 5z" fill="${k.snavel}"/><path d="M46 81v9M56 81v9" stroke="#e0913a" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
 

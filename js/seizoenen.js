@@ -36,7 +36,7 @@ const SEIZOENEN = [
       ['blauwe-reiger','nest','Begint al met nestjes bouwen, hoog in de bomen, vaak met veel reigers bij elkaar.'],
       ['kievit','terug','De eerste kieviten zijn terug in de weilanden. Hoor je "kie-wiet"?'],
       ['kraanvogel','trek','Grote groepen vliegen trompetterend over, op weg naar het noorden.'],
-      ['ransuil','winter','Zit overdag met een groepje stil in een dichte boom, soms midden in een dorp.'],
+      ['ransuil','winter','Zit overdag met een groepje stil in een dichte boom, soms midden in een dorp. Blijf op een afstandje en fluister, want hij slaapt.'],
       ['putter','extra','Pikt zaadjes uit uitgebloeide distels en kaardebollen.'],
       ['patrijs','extra','De groepjes uit de winter worden nu paartjes. In de schemering roept het mannetje "kirr-ik" over de akker, als een krakend hekje.']
     ]
@@ -61,7 +61,7 @@ const SEIZOENEN = [
   { // april
     seizoen: 'lente',
     intro: 'In april komen de meeste zangvogels terug. Overal wordt gezongen, nestjes gebouwd en eieren gelegd.',
-    tip: 'Luister in het bos of aan de bosrand naar de koekoek. Wie hoort hem als eerste?',
+    tip: 'Luister in het bos of aan de bosrand naar de koekoek. Wie hoort hem als eerste? Speel buiten zelf geen vogelgeluid af, daar worden vogels bang van.',
     vogels: [
       ['boerenzwaluw','terug','Komt uit Afrika terug naar dezelfde schuur of stal als vorig jaar.'],
       ['koekoek','terug','Legt zijn ei in het nest van een andere vogel. Hij roept zijn eigen naam.'],
@@ -170,7 +170,7 @@ const SEIZOENEN = [
       ['kramsvogel','winter','Zit in groepen in bomen vol bessen, zoals meidoorn en lijsterbes.'],
       ['zeearend','extra','De grootste roofvogel van Nederland. In de winter zie je hem het makkelijkst.'],
       ['goudvink','extra','Het mannetje heeft een prachtige roze borst en een zwart petje.'],
-      ['ransuil','winter','Zoekt een slaapboom en komt daar elke dag terug.'],
+      ['ransuil','winter','Zoekt een slaapboom en komt daar elke dag terug. Vind je er een? Blijf op een afstandje, dan durft hij te blijven.'],
       ['blauwe-kiekendief','winter','Zweeft laag over grasland bij zee en akkers op zoek naar muizen. Let op de witte plek boven zijn staart!']
     ]
   },
