@@ -62,7 +62,7 @@ const vraagbaak = (function () {
 
   const afstand = letterAfstand; // uit js/zoeken.js
   // Gewone woorden die geen verkeerd getypte vogel zijn.
-  const GEWOON = new Set('vogel vogels waarom wanneer hoeveel hoelang welke andere eieren groot groter grootste klein kleiner kleinste winter zomer herfst lente voorjaar najaar water tuinen stad steden dorpen bomen boom zingen zingt vliegen vliegt slapen slaapt drinken komen komt leven leeft wonen woont zwemmen duiken snelste sneller zwaarste langste oudste mooiste nesten broeden broedt jongen kuikens kleur kleuren poten snavel staart vleugels verschil tussen nederland vandaag morgen buiten weiland trekken trekvogel zeldzaam familie geluid plaatje foto mannetje vrouwtje mannetjes vrouwtjes'.split(' '));
+  const GEWOON = new Set('vogel vogels waarom wanneer hoeveel hoelang welke andere eieren groot groter grootste klein kleiner kleinste winter zomer herfst lente voorjaar najaar water tuinen stad steden dorpen bomen boom zingen zingt vliegen vliegt slapen slaapt drinken komen komt leven leeft wonen woont zwemmen duiken snelste sneller zwaarste langste oudste mooiste nesten broeden broedt jongen kuikens kleur kleuren poten snavel staart vleugels verschil tussen nederland vandaag morgen buiten weiland trekken trekvogel zeldzaam familie geluid plaatje foto mannetje vrouwtje mannetjes vrouwtjes meren plassen vijvers sloten'.split(' '));
 
   function vindVogels(q){
     let rest = ' ' + q + ' ';
@@ -117,6 +117,7 @@ const vraagbaak = (function () {
   const kaleWaar = v => v.waar.replace(/\s*\((winter|zomer)\)/, '');
   function zitOpPlek(v, plek){
     if (plek === 'stad') return STAD[v.id] ? STAD[v.id][0] : (PLEKKEN.stad.data.test(v.waar) ? 'vaak' : 'nee');
+    if (/\boveral$/i.test(kaleWaar(v)) && plek !== 'zee') return 'vaak';
     return PLEKKEN[plek].data.test(kaleWaar(v)) ? 'vaak' : 'nee';
   }
 
@@ -444,24 +445,56 @@ const vraagbaak = (function () {
   }
 
   // ---- Antwoord geven ----
-  const VOORBEELDEN = ['Komt de ijsvogel in de stad voor?', 'Wat eet een buizerd?', 'Wie is groter, de roek of de kauw?', 'Hoeveel eieren legt een koolmees?', 'Welke vogels eten vis?', 'Hoe klinkt een bosuil?', 'Welke vogel zingt tie-tuu, tie-tuu?', 'Waarom zingen vogels?', 'Welke uilen zijn er?', 'Wat is de kleinste vogel?', 'Welke vogels zie ik in de winter?', 'Is de zeearend zeldzaam?', 'Wat is het verschil tussen de matkop en de glanskop?'];
+  const VOORBEELDEN = ['Ik zag een klein bruin vogeltje, welke is het?', 'Komt de ijsvogel in de stad voor?', 'Wat eet een buizerd?', 'Wie is groter, de roek of de kauw?', 'Hoeveel eieren legt een koolmees?', 'Welke vogels eten vis?', 'Hoe klinkt een bosuil?', 'Welke vogel zingt tie-tuu, tie-tuu?', 'Waarom zingen vogels?', 'Welke uilen zijn er?', 'Wat is de kleinste vogel?', 'Welke vogels zie ik in de winter?', 'Is de zeearend zeldzaam?', 'Wat is het verschil tussen de matkop en de glanskop?'];
   let vorige = null; // de laatste vogel, voor "en wat eet hij?"
 
+  // Kinderwoorden: een bek is een snavel, een jongetje is een mannetje.
+  const kindertaal = q => q.replace(/\bbekje\b/g, 'snaveltje').replace(/\bbek\b/g, 'snavel').replace(/\bzeemeeuw/g, 'meeuw').replace(/\b(een )?(jongen|jongetje) of (een )?(meisje|meid)\b/g, 'mannetje of vrouwtje').replace(/\bmeisjes?\b/g, 'vrouwtje').replace(/\bjongetjes?\b/g, 'mannetje');
+  const PLEKVRAAG = [['In de tuin', ' in de tuin'], ['In het bos', ' in het bos'], ['Bij het water', ' bij het water'], ['In een weiland', ' in het weiland'], ['Aan zee', ' aan zee']];
+  const KLEURVRAAG = ['bruin', 'zwart', 'grijs', 'geel', 'rood', 'blauw', 'groen', 'wit'];
+
+  // "Klein bruin vogeltje in de tuin": zoek op grootte, kleur en gedrag (js/herken.js).
+  function omschrijving(q, vraag){
+    const plek = zoekPlek(q), tijd = zoekTijd(q), maand = new Date().getMonth();
+    const r = herkenVogel(q, { plek, opPlek: v => zitOpPlek(v, plek) !== 'nee', nuWeg: v => { const m = tijd ? tijd.maanden : [maand]; if (ZOMERGAST[v.id]) return !m.some(x => ZOMERGAST[v.id].includes(x)); const w = WINTERGAST.includes(v.id) ? [9, 10, 11, 0, 1, 2] : maandenVan(v); return !!w && !m.some(x => w.includes(x)); } });
+    if (!r) return null;
+    const kaal = vraag.replace(/[\s?!.]+$/, '');
+    const vragen = !r.kleur ? KLEURVRAAG.map(k => [k.charAt(0).toUpperCase() + k.slice(1), kaal + ', ' + k]) : !plek ? PLEKVRAAG.map(([l, t]) => [l, kaal + t]) : [];
+    const een = r.vogels.length === 1;
+    return { t: `${r.precies ? een ? `Dat lijkt wel ${de(r.vogels[0])}!` : 'Het kan één van deze zijn. De beste gok staat vooraan.' : een ? `Precies zo ken ik hem niet, maar misschien is het ${de(r.vogels[0])}.` : 'Precies zo ken ik hem niet, maar misschien is het één van deze.'} Tik erop en kijk of hij het is.${vragen.length ? r.kleur ? ' Waar zag je hem?' : ' Welke kleur had hij het meest?' : ''}`, vogels: r.vogels, vragen };
+  }
+
+  // "Van Nederland": dan tellen gasten die hier bijna nooit komen niet mee.
+  const vanHier = (l, q) => /\b(nederland|nederlandse|hier|ons land)\b/.test(q) ? l.filter(v => !(v.niveau > 1)) : l;
+
   function antwoord(vraag){
-    const q = plat(vraag);
+    const q = kindertaal(plat(vraag));
     if (!q) return { t: 'Typ een vraag over vogels, dan zoek ik het voor je op!' };
     const zang = klankVraag(vraag);
     if (zang){ if (zang.over) vorige = zang.over; return zang; }
     const { vogels, groepen, rest, gegokt } = vindVogels(q);
+    // Weet je zelf niet welke vogel het was?
+    if (/\bweet( ik)? niet (meer )?(welke|wat voor|hoe)\b|\bwelke vogel (was|is) (dat|het|dit)$|^(weet ik niet|geen idee)$/.test(q) && (!vogels.length || gegokt) && !herkenVogel(q, { plek: null, opPlek: () => true, nuWeg: () => false }))
+      return { t: 'Dan zoeken we het samen uit! Hoe zag hij eruit? Typ bijvoorbeeld: "een klein bruin vogeltje met een rode borst". Of tik eerst op een grootte.', vragen: [['Klein, als een mus', 'Ik zag een klein vogeltje'], ['Zo groot als een merel of duif', 'Ik zag een vogel zo groot als een merel'], ['Groot, als een eend', 'Ik zag een grote vogel']] };
     const klaar = r => { if (r.vogels && r.vogels.length === 1) vorige = r.vogels[0]; return r; };
     const over = (v, soort) => { vorige = v; const r = OVER[soort || 'alles'](v, rest); return Object.assign({ vogels: [v], over: v, soort: soort || 'alles' }, r, gegokt ? { t: `Ik denk dat je ${de(v)} bedoelt. ${r.t}` } : {}); };
 
+    // "Zo groot als een merel": dat gaat niet over de merel zelf.
+    if (/\bzo groot als (een |de )?(merel|duif|spreeuw)\b/.test(q)){
+      const l = ['merel', 'spreeuw', 'zanglijster', 'houtduif', 'turkse-tortel', 'ekster', 'gaai', 'grote-bonte-specht', 'kauw'].map(id => ALLE_VOGELS.find(v => v.id === id));
+      return { t: 'Dan is hij middelgroot. Deze zie je het vaakst. Staat hij erbij?', vogels: l, vragen: KLEURVRAAG.map(k => [k.charAt(0).toUpperCase() + k.slice(1), `Ik zag een ${k === 'wit' ? 'witte' : k === 'rood' ? 'rode' : k === 'geel' ? 'gele' : k === 'grijs' ? 'grijze' : k + 'e'} vogel`]) };
+    }
     // Twee vogels: vergelijken.
     if (vogels.length > 1){ vorige = vogels[0]; return vergelijk(vogels[0], vogels[1], q); }
 
     // Vragen over alle vogels samen ("Waarom zingen vogels?") en gewoon praten.
     const alg = ALGEMEEN.find(a => a.re.test(q) && (!vogels.length || a.altijd));
     if (alg) return { t: alg.t, vogels: (alg.vogels || []).map(id => ALLE_VOGELS.find(v => v.id === id)).filter(Boolean) };
+
+    // Geen naam, wel een omschrijving.
+    if ((!vogels.length || gegokt) && !groepen.length && !/\b(eet|eten|legt|nest|waarom|hoeveel|zeldzaam|kleinste|grootste|zwaarste)\b/.test(q)){
+      const o = omschrijving(q, vraag); if (o) return klaar(o);
+    }
 
     if (vogels.length === 1){
       const v = vogels[0], soort = wat(rest);
@@ -484,14 +517,14 @@ const vraagbaak = (function () {
     const veel = /\b(welke|noem|alle|hoeveel soorten|wat voor|lijst|laat|soorten|zijn er)\b/.test(q);
     if (groepen.length){
       const g = groepen[0];
-      const rec = record(q, g.lijst, g.meer); if (rec) return klaar(rec);
+      const rec = record(q, vanHier(g.lijst, q), g.meer); if (rec) return klaar(rec);
       if (/\b(waarom|hoe komt|hoezo)\b/.test(q)) return zoekTekst(q) || { t: `Dat weet ik niet precies. Wel kan ik je van alles vertellen over deze ${g.meer}. Tik er maar een aan!`, vogels: spreid(g.lijst, 6), weetniet: true, kies: null };
       if (veel || g.meervoud && !wat(rest)) return klaar(lijst(g.lijst, rest, g.meer));
       const soort = wat(rest);
       const kies = spreid(g.lijst, 9);
       return { t: `Er zijn ${g.lijst.length} soorten ${g.meer} op deze site. Welke bedoel je?`, vogels: kies, kies: soort };
     }
-    const rec = record(q, ALLE_VOGELS, 'vogels'); if (rec) return klaar(rec);
+    const rec = record(q, vanHier(ALLE_VOGELS, q), 'vogels'); if (rec) return klaar(rec);
     if (/\bhoeveel\b/.test(q) && /\b(heb ik|zag ik|ik al|mijn)\b/.test(q)){
       const n = gezieneSoorten().size;
       return { t: n ? `Jij zag al ${n} ${n === 1 ? 'soort' : 'soorten'}! Je rang is: ${rang(n).naam}.` : 'Nog geen! Zet je eerste vogel bij "Mijn vogels".', knop: ['Naar Mijn vogels', 'mijn-vogels.html'] };
@@ -503,7 +536,7 @@ const vraagbaak = (function () {
 
     const l = lijst(ALLE_VOGELS, q, 'vogels'); if (l) return klaar(l);
     const t = zoekTekst(q); if (t) return klaar(t);
-    return { t: 'Hmm, dat weet ik niet. Ik weet veel over de vogels op deze site: waar ze wonen, wat ze eten, hoe groot ze zijn, hoe ze klinken en hoeveel eieren ze leggen. Zet de naam van een vogel in je vraag, dan zoek ik het op!', weetniet: true };
+    return { t: 'Hmm, dat weet ik niet. Zet de naam van een vogel in je vraag, of vertel hoe hij eruitzag. Probeer bijvoorbeeld:', weetniet: true, vragen: [['Wat eet een merel?'], ['Klein bruin vogeltje', 'Ik zag een klein bruin vogeltje'], ['Hoe slapen vogels?']] };
   }
 
   return { antwoord, VOORBEELDEN, vergeet(){ vorige = null; }, de, NAMEN };

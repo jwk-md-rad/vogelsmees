@@ -73,7 +73,7 @@ const SEIZOENEN = [
       ['hop','trek','Heel zeldzaam! Soms verdwaalt er een op weg naar het noorden. Hij kan zijn oranje kuif openzetten als een waaier.'],
       ['cettis-zanger','extra','Zeldzaam en hij verstopt zich goed. Maar in april knalt zijn liedje ineens uit de struiken langs de sloot.'],
       ['europese-kanarie','extra','Heel zeldzaam! Rond Venlo zingt het gele mannetje nu vanaf een boomtop, het klinkt als rinkelend glas.'],
-      ['tapuit','trek','Op weg naar het noorden. Zoek op dijken en kale akkers naar een vogeltje met een witte stuit dat steeds met zijn staart wipt.'],
+      ['tapuit','trek','Op weg naar het noorden. Zoek op dijken en kale akkers naar een vogeltje met een witte plek boven zijn staart dat steeds met zijn staart wipt.'],
       ['rouwkwikstaart','trek','Begin april trekt hij nog langs de kust. Zoek tussen de witte kwikstaarten naar eentje met een zwarte rug.']
     ]
   },
@@ -121,7 +121,7 @@ const SEIZOENEN = [
   },
   { // augustus
     seizoen: 'zomer',
-    intro: 'De grote reis begint. Veel vogels eten zich vol voor de lange tocht naar het zuiden. Op het wad zie je duizenden steltlopers.',
+    intro: 'De grote reis begint. Veel vogels eten zich vol voor de lange tocht naar het zuiden. Op het wad zie je duizenden vogels met lange poten.',
     tip: 'Kijk naar elektriciteitsdraden: zwaluwen zitten daar op een rij voordat ze vertrekken.',
     vogels: [
       ['bonte-strandloper','trek','Rust op het wad met duizenden tegelijk. Samen vliegen ze als een wolk.'],
@@ -171,7 +171,7 @@ const SEIZOENEN = [
       ['zeearend','extra','De grootste roofvogel van Nederland. In de winter zie je hem het makkelijkst.'],
       ['goudvink','extra','Het mannetje heeft een prachtige roze borst en een zwart petje.'],
       ['ransuil','winter','Zoekt een slaapboom en komt daar elke dag terug.'],
-      ['blauwe-kiekendief','winter','Zweeft laag over kwelders en akkers op zoek naar muizen. Let op zijn witte stuit!']
+      ['blauwe-kiekendief','winter','Zweeft laag over grasland bij zee en akkers op zoek naar muizen. Let op de witte plek boven zijn staart!']
     ]
   },
   { // december

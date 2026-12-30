@@ -929,3 +929,18 @@ footer a{color:#fff}
 .feest{max-height:calc(100dvh - 20px);overflow:hidden auto}
 .feest-tekst>.knop:last-child{position:sticky;bottom:0;z-index:2}
 @media(max-height:740px){.feest{padding-block:14px 18px}.feest .uitkomen{zoom:.72}.feest-tekst{margin-top:10px;padding-block:12px 14px}.feest h2{font-size:23px}.feest p{font-size:16px;margin:4px 0}}
+
+/* ---- Zoekhulp en eigen vogel (ronde 2) ---- */
+.zoek-hint{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:560px}
+.zoek-hint .chip .mini,.zoek-hint .chip svg{width:30px;height:30px;border-radius:50%;border-width:2px;margin-left:-8px;flex:none}
+.zoek-hint .leeg,.zoek-hint[hidden]{margin:0}.zoek-hint[hidden]{display:none}
+.zoek-hint p.leeg{background:#fff;color:var(--inkt);border:3px solid var(--inkt);border-radius:14px;padding:8px 14px;font-size:16px;text-shadow:none !important}
+.groepen[hidden]{display:none}
+#top-uitleg{margin:-6px 0 14px;font-weight:700}
+.weet-niet{margin:0 0 14px}
+#vogels,#kop{scroll-margin-top:16px}
+@media(max-width:760px){#vogels,#kop{scroll-margin-top:150px}
+  .welkom .hemellicht,.welkom.schemer .hemellicht{width:44px;height:44px;top:8px;right:3%}.welkom .hemel,.welkom.schemer .hemel{top:30px;right:calc(3% + 22px)}
+}
+@media(min-width:1001px){#bijna-blok{grid-column:1/-1;grid-row:2;margin-top:0}}
+@media(max-width:1000px){#bijna-blok{margin-top:0}}

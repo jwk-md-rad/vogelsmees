@@ -436,15 +436,15 @@ function eigenTelling(lijst){
 const evEen = id => { const n = ALLE_VOGELS.find(v => v.id === id).naam; return 'een ' + (n.startsWith('Ross') ? n : n.toLowerCase()); };
 function eigenDoelTekst(s){ return evDoelTekst(s.doel) + (s.ofVogel ? `, of ${evEen(s.ofVogel)}` : ''); }
 function evDoelTekst([wat, n, welke]){
-  if (wat === 'vogel') return `Zie ${evEen(welke)}`;
-  if (wat === 'groep') return `Zie ${n} verschillende ${EV_GROEP[welke]}`;
-  if (wat === 'zeldzaam') return n === 1 ? 'Zie een zeldzame vogel' : `Zie ${n} verschillende zeldzame vogels`;
-  if (wat === 'uilen') return n === 1 ? 'Zie een uil' : `Zie ${n} verschillende uilen`;
-  if (wat === 'seizoen') return `Zie ${n} verschillende vogels in de ${welke}`;
+  if (wat === 'vogel') return `Zoek ${evEen(welke)}`;
+  if (wat === 'groep') return `Zoek ${n} verschillende ${EV_GROEP[welke]}`;
+  if (wat === 'zeldzaam') return n === 1 ? 'Zoek een zeldzame vogel' : `Zoek ${n} verschillende zeldzame vogels`;
+  if (wat === 'uilen') return n === 1 ? 'Zoek een uil' : `Zoek ${n} verschillende uilen`;
+  if (wat === 'seizoen') return `Zoek ${n} verschillende vogels in de ${welke}`;
   if (wat === 'plekken') return `Kijk op ${n} verschillende plekken`;
   if (wat === 'rijtje') return `Maak rijtje ${welke} van je eitjes vol`;
   if (wat === 'dagen') return `Kijk op ${n} verschillende dagen`;
-  return n === 1 ? 'Zie je eerste vogel' : `Zie ${n} verschillende vogels`;
+  return n === 1 ? 'Zoek je eerste vogel' : `Zoek ${n} verschillende vogels`;
 }
 // Alle spullen met hoe ver je bent: { ...spul, stand, nodig, verdiend }.
 function eigenSpullen(lijst = leesWaarnemingen()){

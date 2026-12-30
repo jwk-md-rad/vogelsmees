@@ -58,3 +58,14 @@ const zoekVogels = (function () {
     return { vogels: sorteer(bijna), gegokt: bijna.length > 0 };
   };
 })();
+
+// Onder het zoekveld meteen laten zien wat er gevonden is (op de telefoon staan de kaartjes ver naar beneden).
+function zoekHint(veld, vogels, naar){
+  const form = veld.closest('form'); let el = form.nextElementSibling;
+  if (!el || !el.classList.contains('zoek-hint')){ el = document.createElement('div'); el.className = 'zoek-hint'; el.setAttribute('aria-live', 'polite'); form.insertAdjacentElement('afterend', el); }
+  el.hidden = !vogels; if (!vogels) return;
+  el.innerHTML = vogels.length ? vogels.slice(0, 3).map(v => `<button type="button" class="chip" data-open="${v.id}">${miniFoto(v)}${esc(v.naam)}</button>`).join('') + (vogels.length > 3 ? `<button type="button" class="chip" data-naar>Alle ${vogels.length} ↓</button>` : '')
+    : nietGevonden(veld.value);
+  el.onclick = e => { if (e.target.closest('[data-naar]')) naar.scrollIntoView({ behavior: 'smooth' }); };
+}
+function nietGevonden(tekst){ return `<p class="leeg">Die naam ken ik niet. <a href="vraag.html?q=${encodeURIComponent('Ik zag een ' + String(tekst).trim())}">Vraag het de koolmees!</a></p>`; }
