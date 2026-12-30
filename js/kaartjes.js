@@ -13,7 +13,7 @@ function rang(n){
 // ---- Foto's: klein waar het klein kan, groot op de grote kaart ----
 function fotoMaat(v, maat){ return v.foto.src.replace('/500px-', `/${maat}px-`); }
 function miniFoto(v, maat = 250){
-  return v.foto ? `<img class="mini" src="${fotoMaat(v, maat)}" data-vol="${v.foto.src}" data-soort="${v.id}" alt="" loading="lazy" decoding="async">` : vogelSVG(v, '');
+  return v.foto ? `<img class="mini" src="${fotoMaat(v, maat)}" data-vol="${v.foto.src}" data-soort="${v.id}" alt="" loading="lazy" decoding="async">` : vogelSVG(v, '').replace('<svg ', '<svg class="mini" ');
 }
 // Lukt een maat niet, dan de gewone foto. Lukt die ook niet, dan de getekende vogel.
 document.addEventListener('error', e => {
@@ -113,6 +113,13 @@ function laatKomen(el){
 
 // ---- De grote kaart ----
 function datumLang(d){ return new Date(d + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); }
+// "Zo herken je hem": uiterlijk, jonge vogel en de vogels waar hij op lijkt (js/uiterlijk.js).
+function herkenBlok(v){
+  if (typeof UITERLIJK === 'undefined') return '';
+  const op = lijktOp(v), delen = [UITERLIJK[v.id], JONG[v.id]].filter(Boolean);
+  if (!op.length && !delen.length) return '';
+  return `<div class="gk-herken"><b>Zo herken je hem</b>${delen.map(t => `<p>${esc(t)}</p>`).join('')}${op.length ? `<ul>${op.map(([a, t]) => `<li><button type="button" data-open="${a.id}">Lijkt op: ${esc(a.naam.toLowerCase())}</button> ${esc(t)}</li>`).join('')}</ul>` : ''}</div>`;
+}
 const groteKaart = (function () {
   let el = null, plek = 0, reeks = [];
   function maak(){
@@ -150,6 +157,7 @@ const groteKaart = (function () {
         <h2>${v.naam}</h2><i class="latijn">${esc(v.latijn || '')}</i>
         <div class="gk-tags"><span class="tag">${icoon(v.groep)} ${GROEPEN[v.groep]}</span>${f ? `<a class="tag" href="soorten.html?familie=${f.latijn}">Familie: ${esc(f.naam)}</a>` : ''}</div>
         <p>${v.weetje}</p>
+        ${herkenBlok(v)}
         ${weetje ? `<div class="gk-weetje"><b>Wist je dat?</b> ${esc(weetje)}</div>` : ''}
         <p class="waar">${icoon('kaart')}<span><b>Waar:</b> ${v.waar}</span></p>
         ${v.wanneer ? `<p class="waar">${icoon('kalender')}<span><b>Wanneer:</b> ${v.wanneer}</span></p>` : ''}

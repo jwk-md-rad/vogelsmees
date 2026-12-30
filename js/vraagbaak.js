@@ -47,7 +47,7 @@ const vraagbaak = (function () {
   const eindigt = (...e) => v => e.some(x => plat(v.naam).endsWith(x));
   const fam = (...l) => v => { const f = familieVan(v); return !!f && l.includes(f.latijn); };
   const GROEPSWOORDEN = [
-    ['uil', 'uilen', fam('Strigidae', 'Tytonidae')], ['mees', 'mezen', eindigt('mees')], ['eend', 'eenden', v => fam('Anatidae')(v) && !eindigt('gans', 'zwaan')(v)],
+    ['uil', 'uilen', fam('Strigidae', 'Tytonidae')], ['mees', 'mezen', fam('Paridae')], ['eend', 'eenden', v => fam('Anatidae')(v) && !eindigt('gans', 'zwaan')(v)],
     ['gans', 'ganzen', eindigt('gans')], ['zwaan', 'zwanen', eindigt('zwaan')], ['specht', 'spechten', fam('Picidae')], ['zwaluw', 'zwaluwen', fam('Hirundinidae')],
     ['meeuw', 'meeuwen', eindigt('meeuw')], ['reiger', 'reigers', fam('Ardeidae')], ['duif', 'duiven', fam('Columbidae')], ['kraaiachtige', 'kraaiachtigen', fam('Corvidae')],
     ['valk', 'valken', fam('Falconidae')], ['kiekendief', 'kiekendieven', eindigt('kiekendief')], ['lijster', 'lijsters', fam('Turdidae')], ['stern', 'sterns', v => eindigt('stern')(v) || v.id === 'visdief'],
@@ -159,7 +159,7 @@ const vraagbaak = (function () {
   }
 
   // ---- Antwoorden over één vogel ----
-  const SOORT_ETEN = { insecten: 'insecten', vis: 'vis', zaden: 'zaden', fruit: 'bessen', planten: 'planten', muizen: 'muizen', vogels: 'andere vogels', aas: 'dode dieren', schelpen: 'schelpdieren', wormen: 'wormen', kikkers: 'kikkers', slangen: 'slangen en hagedissen', noten: 'eikels', afval: 'etensresten van mensen' };
+  const SOORT_ETEN = { insecten: 'insecten', vis: 'vis', zaden: 'zaden', fruit: 'bessen', planten: 'planten', muizen: 'muizen', vogels: 'andere vogels', aas: 'dode dieren', schelpen: 'schelpdieren', wormen: 'wormen', kikkers: 'kikkers', kreeftjes: 'kleine kreeftjes', slangen: 'slangen en hagedissen', noten: 'eikels', afval: 'etensresten van mensen' };
   const NEST = {
     gat: 'in een gat, zoals een holle boom of een nestkast', nis: 'in een spleet of nisje, bijvoorbeeld tussen stenen of in een muur', hol: 'in een lange tunnel die hij in een steile zandwand graaft', konijn: 'in een gat in de grond, vaak een oud konijnenhol',
     grond: 'gewoon op de grond', laag: 'laag bij de grond, goed verstopt tussen de planten', open: 'als een kommetje in een struik of boom', takjes: 'van losse takjes in een boom', boom: 'van takken, hoog in een boom', oudnest: '',
@@ -172,6 +172,23 @@ const vraagbaak = (function () {
   const halfje = n => n % 1 ? `${Math.floor(n)} of ${Math.ceil(n)}` : n > 5 ? 'ongeveer ' + n : String(n);
   const eitjes = f => f.ei === 1 ? 'maar één ei' : `${halfje(f.ei)} eieren`;
   const weetNiet = (v, wat) => ({ t: `Goede vraag, maar ${wat} van ${de(v)} staat niet in mijn boekje. Dit weet ik wel: ${zin(v.weetje)}`, weetniet: true });
+
+  // Broedt hij in Nederland? Zonder bewijs in de lijsten zeggen we eerlijk dat we het niet weten.
+  function broedtHier(v){
+    const t = v.weetje + ' ' + (GEKKE_WEETJES[v.id] || ''), m = maandenVan(v);
+    if (v.id === 'bijeneter') return 'ja';
+    if (/broed(t|en|de|den)\b[^.!?]*(Nederland|Biesbosch)|(Nederland|Biesbosch)[^.!?]*(broed(t|en|end)\b|paartjes)|broedt hij in de Biesbosch/.test(t) && !/niemand meer/.test(t) && v.niveau !== 3 && v.niveau !== 4) return 'ja';
+    if (WINTERGAST.includes(v.id) || v.niveau > 2) return 'nee';
+    if (m && !m.includes(4) && !m.includes(5)) return 'nee';
+    if (!v.niveau && !v.meer && !v.zeldzaam) return 'ja';
+    return 'weetniet';
+  }
+  // Hoe klinkt hij, in gewone woorden? Voor "hoe hoor ik het verschil".
+  const KLINKT = {
+    'fitis': 'een zacht liedje dat naar beneden loopt en uitdooft', 'tjiftjaf': 'hij hakt steeds door: "tjif-tjaf-tjif-tjaf"', 'glanskop': 'een vrolijk "pietsjuu"', 'matkop': 'een lang, zeurend "tsjè tsjè tsjè"',
+    'kerkuil': 'een lange, hese krijs', 'bosuil': 'een trillend "hoe-hoeoeoe", of een scherp "kie-wiek"', 'ransuil': 'een laag en zacht "oe", steeds één keer', 'merel': 'rustig en laag, als een fluit', 'zanglijster': 'hij zegt elk stukje twee of drie keer', 'roodborst': 'hoge, parelende tonen die een beetje verdrietig klinken'
+  };
+  const klinkt = v => KLINKT[v.id] || (KLANKEN[v.id] ? `ongeveer zo: "${KLANKEN[v.id][0]}"` : '');
 
   const OVER = {
     waar(v, q){
@@ -199,6 +216,7 @@ const vraagbaak = (function () {
     },
     trek(v){
       if (v.id === 'kruisbek') return { t: 'De kruisbek zwerft rond. Hij vliegt naar plekken waar veel dennenappels en sparrenappels zijn.' };
+      if (v.id === 'kuifaalscholver') return { t: 'Na het broeden zwerft hij langs de kust. Daarom zie je hem bij ons vooral van september tot april.' };
       if (v.niveau > 2 && feit(v).trek === 'blijft') return { t: 'Meestal blijft hij in zijn eigen land. Heel af en toe zwerft er één naar Nederland.' };
       if (BLIJVERS[v.id]) return { t: `Ja, ${de(v)} is een trekvogel. ${OVER.wanneer(v, '').t}` };
       if (feit(v).trek) return { t: `${De(v)} ${{ blijft: 'is geen trekvogel. Hij blijft het hele jaar ongeveer op dezelfde plek.', deels: 'trekt soms wel en soms niet. Een deel vliegt in de winter weg, een ander deel blijft.', trekt: 'is een trekvogel. Hij vliegt elk jaar heen en weer.', ver: 'is een echte trekvogel. In onze winter zit hij heel ver weg, buiten Europa.' }[feit(v).trek]}${v.wanneer ? ' In Nederland zie je hem: ' + zin(kleineLetter(v.wanneer)) : ''}` };
@@ -211,8 +229,9 @@ const vraagbaak = (function () {
       if (!e) return weetNiet(v, 'het eten');
       return { t: e.length > 4 ? `${De(v)} is een alleseter. Op het menu staan ${opsomming(e.map(x => SOORT_ETEN[x]))}.` : `${De(v)} eet vooral ${opsomming(e.map(x => SOORT_ETEN[x]))}.` };
     },
-    nest(v){
-      const f = feit(v);
+    nest(v, q){
+      const f = feit(v), hier = /\bbroed\w*\b/.test(q || '') && /\b(nederland|hier|bij ons|ons land)\b/.test(q || '') ? broedtHier(v) : '';
+      if (hier) return hier === 'ja' ? { t: `Ja! ${OVER.nest(v, '').t}` } : hier === 'nee' ? { t: `Nee, bijna nooit. ${De(v)} broedt ergens anders. In Nederland zie je hem: ${zin(kleineLetter(v.wanneer || 'oktober tot maart'))}` } : { t: `Of ${de(v)} in Nederland broedt, staat niet in mijn boekje. ${OVER.waar(v, '').t}`, weetniet: true };
       if (v.id === 'kuifkoekoek') return { t: 'De kuifkoekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in het nest van een ekster of een andere kraaiachtige.' };
       if (v.id === 'koekoek') return { t: 'De koekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in de nesten van andere vogels, één per nest. Die zorgen dan voor het koekoeksjong.' };
       if (v.id === 'slechtvalk') return { t: `${De(v)} legt meestal ${eitjes(f)}. In Nederland broedt hij op hoge torens en gebouwen, vaak in een nestkast. Na ongeveer ${f.broed} dagen broeden komen de jongen uit het ei.` };
@@ -220,7 +239,7 @@ const vraagbaak = (function () {
       const uit = [];
       if (f.ei) uit.push(`${De(v)} legt meestal ${eitjes(f)}.`);
       if (f.nest) uit.push(f.nest === 'oudnest' ? 'Hij bouwt zelf geen nest, maar gebruikt vaak een oud nest van een andere vogel.' : `Het nest maakt hij ${NEST[f.nest]}.`);
-      if (f.broed) uit.push(`Na ongeveer ${f.broed} dagen broeden komen ${f.ei === 1 ? 'het jong' : 'de jongen'} uit het ei.`);
+      if (f.broed) uit.push(`Na ongeveer ${f.broed} dagen broeden ${f.ei === 1 ? 'komt het jong' : 'komen de jongen'} uit het ei.`);
       return { t: uit.join(' ') };
     },
     grootte(v){
@@ -239,7 +258,9 @@ const vraagbaak = (function () {
       if (typeof GELUIDEN === 'undefined' || !GELUIDEN[v.id]) return { t: `Van ${de(v)} heb ik nog geen geluid. ${zin(v.weetje)}` };
       return { t: `Zo klinkt ${de(v)}. Tik op de luidspreker!`, geluid: v };
     },
-    uiterlijk(v){ return { t: zin(UITERLIJK[v.id] || v.weetje) }; },
+    uiterlijk(v, q){
+      if (/\b(jong|jonge|kuiken|kuikens|baby\w*|jongen)\b/.test(q || '')) return { t: JONG[v.id] || `${zin(UITERLIJK[v.id] || v.weetje)} Zo ziet een volwassen vogel eruit. Hoe een jonge eruitziet, weet ik niet.` };
+      return { t: zin(UITERLIJK[v.id] || v.weetje) }; },
     familie(v){
       const f = familieVan(v);
       if (!f) return weetNiet(v, 'de familie');
@@ -283,6 +304,7 @@ const vraagbaak = (function () {
     ['weetje', /\b(weetje|weetjes|gek|grappig|grappigs|leuk|leuks|bijzonders)\b/]
   ];
   function wat(q){
+    if (/\b(eruit|uitziet|uitzien|winterkleed|zomerkleed)\b|\bziet?\b.*\ber\b.*\buit\b/.test(q)) return 'uiterlijk';
     if (/\bhoe lang\b/.test(q) && /\b(leeft|leven|wordt)\b/.test(q)) return 'oud';
     if (/\b(heen|naartoe|afrika|trekvogels?)\b/.test(q)) return 'trek';
     if (/\bhoe lang\b/.test(q) && /\bbroed/.test(q)) return 'nest';
@@ -299,6 +321,10 @@ const vraagbaak = (function () {
       const s = [a, b].find(v => v.id === 'slechtvalk');
       return s ? { t: 'De slechtvalk wint! In een duikvlucht haalt hij meer dan 300 kilometer per uur. Geen enkel ander dier is zo snel.', vogels: [a, b] } : { t: `Hoe snel ${de(a)} en ${de(b)} zijn, staat niet in mijn boekje. De allersnelste is de slechtvalk.`, vogels: [a, b], weetniet: true };
     }
+    if (/\b(hoor|horen|hoort|klinkt|klinken|geluid\w*|zang|zingt|zingen|roep|roept|liedje)\b/.test(q)){
+      const zeg = v => klinkt(v) ? `${De(v)}: ${zin(klinkt(v))}` : `Hoe ${de(v)} klinkt, heb ik niet opgeschreven.`;
+      return { t: `${zeg(a)}\n${zeg(b)}\nTik ze aan en luister zelf!`, vogels: [a, b], kies: 'geluid' };
+    }
     const f1 = familieVan(a), f2 = familieVan(b);
     if (f1 && f2 && (/\b(familie|verwant)\b/.test(q) || /^(is|zijn) (een |de |het )?\w+( \w+)? (ook )?(een |echte )/.test(q)))
       return { t: f1.latijn === f2.latijn ? `Ja, ${de(a)} en ${de(b)} zijn familie. Ze horen allebei bij de ${f1.naam}.` : `Nee. ${De(a)} hoort bij de familie van de ${f1.naam}, en ${de(b)} bij de ${f2.naam}.`, vogels: [a, b] };
@@ -311,6 +337,8 @@ const vraagbaak = (function () {
         return { t: `${De(g)} is ${zwaar ? 'zwaarder' : 'groter'}: ${maat(g)}. ${De(kl)} is ${maat(kl)}.`.replace(/is (ongeveer [\d,]+ (gram|kilo))/g, 'weegt $1'), vogels: [a, b] };
       }
     }
+    const paar = LIJKT_OP.find(x => x.includes(a.id) && x.includes(b.id));
+    if (paar) return { t: paar[2], vogels: [a, b] };
     // Wat is het verschil? Dan telt vooral hoe ze eruitzien. Lijken ze veel op elkaar, dan helpt hun liedje ook.
     const kijk = v => [UITERLIJK[v.id], v.weetje].filter(Boolean).map(zin).join(' ');
     const maat = v => feit(v).cm ? ` (${Math.round(feit(v).cm)} centimeter)` : '';
@@ -338,7 +366,7 @@ const vraagbaak = (function () {
     return null;
   }
 
-  const ETEN_WOORD = [['vis', /\b(vis|vissen|visjes)\b/], ['muizen', /\b(muis|muizen)\b/], ['insecten', /\b(insecten|vliegen|muggen|rupsen|spinnen|kevers|insect)\b/], ['zaden', /\b(zaden|zaadjes|zaad|pitten)\b/], ['fruit', /\b(bessen|fruit|appels|besjes)\b/], ['vogels', /\b(andere vogels|vogeltjes)\b/], ['aas', /\b(dode dieren|aas|botten)\b/], ['planten', /\b(gras|planten|waterplanten)\b/], ['schelpen', /\b(schelpen|schelpdieren|mossels|mosselen)\b/], ['wormen', /\b(wormen|worm|slakken|slakjes)\b/], ['kikkers', /\b(kikkers|kikker)\b/], ['slangen', /\b(slang|slangen|hagedis|hagedissen)\b/], ['noten', /\b(noten|eikels|nootjes)\b/]];
+  const ETEN_WOORD = [['vis', /\b(vis|vissen|visjes)\b/], ['muizen', /\b(muis|muizen)\b/], ['insecten', /\b(insecten|vliegen|muggen|rupsen|spinnen|kevers|insect)\b/], ['zaden', /\b(zaden|zaadjes|zaad|pitten)\b/], ['fruit', /\b(bessen|fruit|appels|besjes)\b/], ['vogels', /\b(andere vogels|vogeltjes)\b/], ['aas', /\b(dode dieren|aas|botten)\b/], ['planten', /\b(gras|planten|waterplanten)\b/], ['schelpen', /\b(schelpen|schelpdieren|mossels|mosselen)\b/], ['wormen', /\b(wormen|worm|slakken|slakjes)\b/], ['kikkers', /\b(kikkers|kikker)\b/], ['kreeftjes', /\b(kreeftjes|garnalen|garnaaltjes)\b/], ['slangen', /\b(slang|slangen|hagedis|hagedissen)\b/], ['noten', /\b(noten|eikels|nootjes)\b/]];
   const KLEUREN = { rood: 'rode|oranjerode|oranjerood|knalrode|roodbruine?|rood', blauw: 'blauwe?|lichtblauwe|felblauwe?', geel: 'gele|geel|oranjegele?|geelgroene?|knalgele?|goudgele|citroengele', groen: 'groene?|donkergroene', oranje: 'oranje|oranjegele?|knaloranje|oranjerode', roze: 'roze|rozerode|roze-oranje', zwart: 'zwarte?', wit: 'witte|wit|spierwitte?', bruin: 'bruine?|donkerbruine|chocoladebruine?', grijs: 'grijze|grijs|lichtgrijze?', paars: 'paarse?|paars-bruine' };
   const DEEL = { borst: 'borst|slabbetje|keeltje', buik: 'buik', kop: 'kop|gezichtje|petje|kapje|voorhoofd\\w*', snavel: 'snavel', poten: 'poten|pootjes', staart: 'staart', ogen: 'ogen|oog', vleugels: 'vleugels?|vleugelpunten' };
   function uiterlijkZoeken(q){
@@ -492,7 +520,9 @@ const vraagbaak = (function () {
   function antwoord(vraag){
     const q = kindertaal(plat(vraag));
     if (!q) return { t: 'Typ een vraag over vogels, dan zoek ik het voor je op!' };
-    const zang = klankVraag(vraag);
+    // "Hoe hoor ik het verschil tussen fitis en tjiftjaf?": dan zijn dat namen, geen klanken.
+    const tweeNamen = vindVogels(q).vogels.length > 1 && /\b(verschil|anders|of|en|dan)\b/.test(q);
+    const zang = tweeNamen ? null : klankVraag(vraag);
     if (zang){ if (zang.over) vorige = zang.over; return zang; }
     const { vogels, groepen, rest, gegokt } = vindVogels(q);
     // Weet je zelf niet welke vogel het was?
@@ -543,6 +573,11 @@ const vraagbaak = (function () {
       if (/\b(waarom|hoe komt|hoezo)\b/.test(q)) return zoekTekst(q) || { t: `Dat weet ik niet precies. Wel kan ik je van alles vertellen over deze ${g.meer}. Tik er maar een aan!`, vogels: spreid(g.lijst, 6), weetniet: true, kies: null };
       if (veel || g.meervoud && !wat(rest)) return klaar(lijst(g.lijst, rest, g.meer));
       const soort = wat(rest);
+      // "Ik zag een bruine meeuw": zoek binnen de groep verder op kleur.
+      const kleur = uiterlijkZoeken(q), dan = kleur ? g.lijst.filter(v => kleur.lijst.includes(v)) : [];
+      if (g.een === 'meeuw' && /\b(bruin|bruine|gevlekt|gevlekte)\b/.test(q)) return { t: 'Een bruin gevlekte meeuw is bijna altijd een jonge meeuw. Pas na een paar jaar wordt hij wit met grijs. Vaak is het een van deze.', vogels: ['zilvermeeuw', 'kleine-mantelmeeuw', 'stormmeeuw'].map(id => ALLE_VOGELS.find(v => v.id === id)) };
+      if (g.een === 'meeuw' && /\b(vlekje|stipje|stip|vlek)\b.*\b(oog|ogen|oor|kop)\b/.test(q)) return klaar({ t: 'Dat lijkt de kokmeeuw wel! In de winter is zijn bruine kop weg, en houdt hij alleen een donker stipje achter zijn oog over.', vogels: [ALLE_VOGELS.find(v => v.id === 'kokmeeuw')] });
+      if (dan.length && dan.length < 10) return klaar({ t: dan.length === 1 ? `Dat lijkt wel ${de(dan[0])}! Tik erop en kijk of hij het is.` : `Het kan één van deze ${g.meer} zijn. Tik erop en kijk of hij het is.`, vogels: dan });
       const kies = spreid(g.lijst, 9);
       return { t: `Er zijn ${g.lijst.length} soorten ${g.meer} op deze site. Welke bedoel je?`, vogels: kies, kies: soort };
     }
