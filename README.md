@@ -54,6 +54,7 @@ Zo'n app heeft op de iPhone een eigen opslag, los van Safari. Vogels gaan mee me
 ## Mijn eigen vogel
 
 - `js/eigen-vogel.js`: tekeningen (SVG), de lijst `SPULLEN` en wanneer je iets verdient (`doel`, zoals `['groep', 10, 'tuin']`).
+- Een verenpak kan in delen: `pak` is het lijf, `kop` en `veren` (vleugels en staart) zijn leeg als ze van hetzelfde pak komen. Loopt de tekening van een kop verder door dan de hals, geef dat pak dan `hals`.
 - Verdiende spullen worden altijd uitgerekend uit Mijn vogels. Bewaard wordt alleen wat de vogel aan heeft en zijn naam (`js/code.js`, veld `eigen`, op slot mee met de geheime code).
 
 ## Levende versiering
