@@ -21,7 +21,8 @@ const evStip = (punten, k, r = 5) => punten.map(([x, y]) => `<circle cx="${x}" c
 const EV_PAKKEN = {
   koolmees:  { lijf: '#ffd23f', vleugel: '#5b7f9e', staart: '#5b7f9e', snavel: '#ff9f1c', op: evKap('#22233a') + evWangen('#fff', 34, 28) + '<path d="M150 150V300" stroke="#22233a" stroke-width="24"/>', band: '#fff' },
   roodborst: { lijf: '#9a7652', vleugel: '#86643f', staart: '#86643f', snavel: '#4a4a55', op: evBuik('#fff3e2', 62, 60, 256) + evGezicht('#ff7b2e', 56, 74, 156) },
-  pimpelmees:{ lijf: '#ffe04a', vleugel: '#2b7bd6', staart: '#2b7bd6', snavel: '#4a4a55', op: '<path d="M50 20H250V152C215 172 85 172 50 152Z" fill="#fff"/>' + evPetje('#2b7bd6', 80) + evStreep('#22417a') + '<path d="M70 158C110 176 190 176 230 158" stroke="#22417a" stroke-width="11" fill="none"/>', band: '#fff' },
+  pimpelmees:{ hals: 14, lijf: '#ffe04a', vleugel: '#2b7bd6', staart: '#2b7bd6', snavel: '#4a4a55', op: '<path d="M50 20H250V152C215 172 85 172 50 152Z" fill="#fff"/>' + evPetje('#2b7bd6', 80) + evStreep('#22417a') + '<path d="M70 158C110 176 190 176 230 158" stroke="#22417a" stroke-width="11" fill="none"/>', band: '#fff' },
+  'zwarte-mees': { lijf: '#f0dcc0', vleugel: '#66758c', staart: '#59667b', snavel: '#33333f', op: evKap('#22233a') + '<path d="M138 20H162L158 66H142Z" fill="#fff"/>' + evWangen('#fff', 36, 30) + '<path d="M116 150C112 176 128 194 150 194S188 176 184 150Z" fill="#22233a"/>' + evBuik('#fbf0dd', 50, 40, 262), band: '#fff' },
   merel:     { lijf: '#3a3a4c', vleugel: '#2b2b3a', staart: '#2b2b3a', snavel: '#ffa500', op: evBuik('#48485c'), oogrand: '#ffb52e' },
   huismus:   { lijf: '#d8cdbb', vleugel: '#a8683a', staart: '#7a5236', snavel: '#4a4a55', op: evKap('#a8683a') + evPetje('#8d8f99', 78) + evWangen('#f1ebe0', 34, 26) + '<path d="M122 134C126 190 174 190 178 134Z" fill="#33333f"/>', band: '#fff' },
   vink:      { lijf: '#ea9478', vleugel: '#5d4a42', staart: '#4b4a55', snavel: '#8b93a5', op: evPetje('#7296bf', 92) + evBuik('#f7c3ad', 50, 50, 256), band: '#fff' },
@@ -36,7 +37,7 @@ const EV_PAKKEN = {
   gaai:      { lijf: '#dba58c', vleugel: '#33333f', staart: '#33333f', snavel: '#33333f', op: evStip([[116, 60], [134, 52], [152, 62], [170, 52], [186, 62]], '#6b4a3c', 4) + evGezicht('#fff', 26, 26, 158) + '<path d="M124 134C104 140 98 158 94 170M176 134C196 140 202 158 206 170" stroke="#33333f" stroke-width="13" fill="none"/>' + evBuik('#f3d3c2', 50, 46, 262), band: '#2f9bea' },
   'grote-bonte-specht': { lijf: '#fff6e8', vleugel: '#2b2b3a', staart: '#2b2b3a', snavel: '#5a5c6b', op: evPetje('#2b2b3a', 84) + '<path d="M50 150C90 150 108 146 128 136M250 150C210 150 192 146 172 136M84 148C84 176 96 190 112 194M216 148C216 176 204 190 188 194" stroke="#2b2b3a" stroke-width="13" fill="none"/><ellipse cx="150" cy="292" rx="66" ry="42" fill="#e0263a"/><path d="M118 40H182V60H118Z" fill="#e0263a"/>', band: '#fff', langeSnavel: true },
   goudhaan:  { lijf: '#b9c98a', vleugel: '#7d9b3c', staart: '#6a8433', snavel: '#33333f', op: evBuik('#eef0d2', 62, 70, 240) + '<path d="M116 20H184L176 92H124Z" fill="#2b2b3a"/><path d="M130 20H170L163 86H137Z" fill="#ffcc00"/><path d="M142 20H158L153 78H147Z" fill="#ff8a1c"/>' + '<circle cx="124" cy="108" r="26" fill="#f3f5dc"/><circle cx="176" cy="108" r="26" fill="#f3f5dc"/>', band: '#fff' },
-  'wilde-eend': { lijf: '#c9ccd6', vleugel: '#8f8a86', staart: '#fff', snavel: '#ffd23f', op: '<path d="M50 20H250V166C215 184 85 184 50 166Z" fill="#1f8a55"/><path d="M50 172C85 190 215 190 250 172" stroke="#fff" stroke-width="13" fill="none"/><path d="M50 182C85 200 215 200 250 182V214C200 236 100 236 50 214Z" fill="#7a4a32"/>', band: '#3b6fe0', eendSnavel: true },
+  'wilde-eend': { hals: 22, lijf: '#c9ccd6', vleugel: '#8f8a86', staart: '#fff', snavel: '#ffd23f', op: '<path d="M50 20H250V166C215 184 85 184 50 166Z" fill="#1f8a55"/><path d="M50 172C85 190 215 190 250 172" stroke="#fff" stroke-width="13" fill="none"/><path d="M50 182C85 200 215 200 250 182V214C200 236 100 236 50 214Z" fill="#7a4a32"/>', band: '#3b6fe0', eendSnavel: true },
   fuut:      { lijf: '#fff', vleugel: '#7a5a45', staart: '#7a5a45', snavel: '#ff9db0', op: evPetje('#33333f', 78) + '<path d="M76 104C74 150 96 172 124 166 104 150 100 128 104 104ZM224 104C226 150 204 172 176 166 196 150 200 128 196 104Z" fill="#d9722e" stroke="#33333f" stroke-width="5"/>' + '<path d="M50 200C80 220 92 250 90 300H50ZM250 200C220 220 208 250 210 300H250Z" fill="#c78a5a"/>', kuif: '<path d="M112 50 88 14 134 38ZM188 50 212 14 166 38Z" fill="#33333f"/>', band: '#fff', oogrand: '#e0263a' },
   meerkoet:  { lijf: '#3a3a48', vleugel: '#2e2e3b', staart: '#2e2e3b', snavel: '#fff', op: evBuik('#4a4a5b') + '<path d="M150 132C132 118 132 66 150 62 168 66 168 118 150 132Z" fill="#fff"/>', oogrand: '#e0263a', poot: '#9fb08a' },
   'blauwe-reiger': { lijf: '#dfe6f0', vleugel: '#7f93b3', staart: '#6a7d9e', snavel: '#ffb52e', op: evKap('#fff') + '<path d="M50 112C96 104 116 80 128 30L50 20ZM250 112C204 104 184 80 172 30L250 20Z" fill="#33333f"/><path d="M132 176V262M150 184V276M168 176V262" stroke="#33333f" stroke-width="7" stroke-dasharray="13 11"/>', kuif: '<path d="M184 48C212 40 228 24 256 30 238 42 226 60 200 62ZM182 44C204 28 214 10 238 6 228 22 222 40 200 52Z" fill="#33333f"/>', langeSnavel: true },
@@ -45,13 +46,13 @@ const EV_PAKKEN = {
   kievit:    { lijf: '#fff', vleugel: '#1f7a63', staart: '#33333f', snavel: '#33333f', op: evPetje('#22423f', 86) + '<path d="M50 158C100 146 124 142 150 142S200 146 250 158V206C215 226 85 226 50 206Z" fill="#22323f"/><path d="M94 124C100 134 106 138 116 140M206 124C200 134 194 138 184 140" stroke="#22323f" stroke-width="8" fill="none"/><ellipse cx="150" cy="292" rx="46" ry="20" fill="#e59a5a"/>', kuif: '<path d="M138 46C140 14 162-18 206-26 186-8 176 14 172 46Z" fill="#22423f"/>', band: '#b06fd0', poot: '#d9727a' },
   scholekster: { lijf: '#fff', vleugel: '#2b2b3a', staart: '#2b2b3a', snavel: '#ff6a1c', op: '<path d="M50 20H250V188C205 214 95 214 50 188Z" fill="#2b2b3a"/>', band: '#fff', langeSnavel: true, oogrand: '#e0263a', poot: '#ff9db0' },
   zilvermeeuw: { lijf: '#fff', vleugel: '#b4c1d3', staart: '#fff', snavel: '#ffcc00', op: evBuik('#f1f5fa', 60, 60, 250), naSnavel: '<circle cx="150" cy="139" r="4" fill="#e0263a" stroke="none"/>', oogrand: '#ffb52e', band: '#fff', poot: '#ff9db0' },
-  halsbandparkiet: { lijf: '#8fdc4a', vleugel: '#4fb03a', staart: '#3fa0c0', snavel: '#e0263a', op: evBuik('#b6ee78') + '<path d="M66 152C104 180 196 180 234 152" stroke="#33333f" stroke-width="12" fill="none"/><path d="M66 164C104 192 196 192 234 164" stroke="#ff8fb0" stroke-width="10" fill="none"/>', krom: true, langeStaart: true, oogrand: '#e0263a' },
+  halsbandparkiet: { hals: 20, lijf: '#8fdc4a', vleugel: '#4fb03a', staart: '#3fa0c0', snavel: '#e0263a', op: evBuik('#b6ee78') + '<path d="M66 152C104 180 196 180 234 152" stroke="#33333f" stroke-width="12" fill="none"/><path d="M66 164C104 192 196 192 234 164" stroke="#ff8fb0" stroke-width="10" fill="none"/>', krom: true, langeStaart: true, oogrand: '#e0263a' },
   buizerd:   { lijf: '#8a5f3f', vleugel: '#6f4a30', staart: '#a57a55', snavel: '#ffcc00', op: '<path d="M62 196C104 176 196 176 238 196V236C196 214 104 214 62 236Z" fill="#fbeedb"/>' + evStip([[104, 252], [128, 262], [150, 250], [172, 262], [196, 252], [138, 278], [162, 278]], '#fbeedb', 5), krom: true, band: '#c79a70', poot: '#ffcc00' },
   slechtvalk: { lijf: '#fff', vleugel: '#5b6f8f', staart: '#5b6f8f', snavel: '#7f8ca3', op: evPetje('#3a4a66', 98) + '<path d="M96 90H122L116 158C104 160 96 146 96 130ZM204 90H178L184 158C196 160 204 146 204 130Z" fill="#3a4a66"/><path d="M84 206H216M74 226H226M74 246H226M86 266H214" stroke="#5b6f8f" stroke-width="7" stroke-dasharray="15 9"/>', krom: true, oogrand: '#ffcc00', poot: '#ffcc00' },
   bosuil:    { lijf: '#a5764e', vleugel: '#85592f', staart: '#85592f', snavel: '#ffdf8a', op: '<circle cx="118" cy="110" r="40" fill="#e9cfa8"/><circle cx="182" cy="110" r="40" fill="#e9cfa8"/><path d="M150 40 134 84 150 122 166 84Z" fill="#85592f"/>' + evBuik('#ecd6b4', 58, 64, 238) + '<path d="M118 200V222M150 194V218M182 200V222M134 232V256M166 232V256M112 244V262M188 244V262" stroke="#85592f" stroke-width="7"/>', donkerOog: true, krom: true, band: '#e9cfa8' },
   sneeuwuil: { lijf: '#fff', vleugel: '#f1f5fa', staart: '#f1f5fa', snavel: '#4a4a55', op: evStip([[110, 66], [132, 56], [168, 56], [190, 66], [104, 186], [130, 194], [170, 194], [196, 186], [116, 214], [150, 210], [184, 214], [100, 236], [132, 238], [168, 238], [200, 236], [118, 260], [150, 260], [182, 260]], '#7d8798', 4), krom: true, oogrand: '#ffcc00', band: '#aab4c4', poot: '#8b98ad' },
   hop:       { lijf: '#f0a878', vleugel: '#33333f', staart: '#33333f', snavel: '#5a5c6b', op: evBuik('#ffe3cf', 52, 40, 268), kuif: [-54, 54, -36, 36, -18, 18, 0].map(h => `<g transform="rotate(${h} 150 76)"><path d="M140 60C132 30 134-4 150-20 166-4 168 30 160 60Z" fill="#f0a878"/><path d="M137 8C139-6 144-14 150-20 156-14 161-6 163 8 154 13 146 13 137 8Z" fill="#33333f"/></g>`).join(''), band: '#fff', langeSnavel: true },
-  bijeneter: { lijf: '#2fb8b0', vleugel: '#c2572e', staart: '#2f8f6a', snavel: '#33333f', op: evKap('#ffd23f') + evPetje('#b5522c', 82) + evStreep('#33333f', 22) + '<path d="M58 166C104 190 196 190 242 166" stroke="#33333f" stroke-width="10" fill="none"/>', band: '#ffd23f', langeSnavel: true, langeStaart: true, oogrand: '#e0263a' },
+  bijeneter: { hals: 18, lijf: '#2fb8b0', vleugel: '#c2572e', staart: '#2f8f6a', snavel: '#33333f', op: evKap('#ffd23f') + evPetje('#b5522c', 82) + evStreep('#33333f', 22) + '<path d="M58 166C104 190 196 190 242 166" stroke="#33333f" stroke-width="10" fill="none"/>', band: '#ffd23f', langeSnavel: true, langeStaart: true, oogrand: '#e0263a' },
   // Zeldzame vogels
   zeearend:  { lijf: '#80583a', vleugel: '#5f4029', staart: '#fff', snavel: '#ffcc00', op: '<path d="M50 20H250V150L232 166 216 152 198 172 180 156 164 176 150 160 136 176 120 156 102 172 84 152 68 166 50 150Z" fill="#c9a478"/><path d="M112 204 122 218 132 204M168 204 178 218 188 204M138 230 150 244 162 230M100 238 110 252 120 238M180 238 190 252 200 238" stroke="#5f4029" stroke-width="7" fill="none"/>', groteSnavel: true, oogrand: '#ffcc00', poot: '#ffcc00' },
   kraanvogel:{ lijf: '#c3ccd9', vleugel: '#95a2b5', staart: '#5b6577', snavel: '#8d8a6d', op: '<path d="M50 20H250V170C205 192 95 192 50 170Z" fill="#33333f"/><path d="M50 92C92 92 100 112 104 140 106 160 92 176 50 184ZM250 92C208 92 200 112 196 140 194 160 208 176 250 184Z" fill="#fff"/><path d="M112 62C118 30 182 30 188 62 172 72 128 72 112 62Z" fill="#e0263a"/>', langeSnavel: true, oogrand: '#e0263a', band: '#5b6577', poot: '#4a4a55' },
@@ -65,12 +66,12 @@ const EV_PAKKEN = {
   scharrelaar: { lijf: '#4fc9e0', vleugel: '#2a55c9', staart: '#2a7fd0', snavel: '#33333f', op: evBuik('#7fe0ee') + '<path d="M78 104H222" stroke="#33333f" stroke-width="12"/><path d="M50 158C76 164 92 190 88 300H50ZM250 158C224 164 208 190 212 300H250Z" fill="#c9743c"/>', band: '#8ff0ff' },
   lammergier:{ lijf: '#eda75e', vleugel: '#4a4a58', staart: '#4a4a58', snavel: '#8b93a5', op: evKap('#fff0d9') + '<path d="M84 88C104 74 196 74 216 88L200 122C186 134 172 130 166 122H134C128 130 114 134 100 122Z" fill="#2b2b3a"/>', naSnavel: '<path d="M138 152 142 178 148 158 150 186 154 158 160 178 162 152C156 160 144 160 138 152Z" fill="#2b2b3a" stroke-width="3"/>', krom: true, oogrand: '#f0263a', band: '#8b93a5' },
   'rode-rotslijster': { lijf: '#f2793a', vleugel: '#5b4a44', staart: '#d9602a', snavel: '#33333f', op: '<path d="M50 20H250V156C215 184 85 184 50 156Z" fill="#5f8fd0"/>' + evBuik('#ff9a5c', 52, 48, 252), band: '#fff' },
-  'ross-meeuw': { lijf: '#ffd0da', vleugel: '#b9c6d8', staart: '#fff', snavel: '#33333f', op: evBuik('#ffe3e9') + '<path d="M66 150C104 180 196 180 234 150" stroke="#2b2b3a" stroke-width="8" fill="none"/>', oogrand: '#e0263a', band: '#fff', poot: '#f0372e' },
+  'ross-meeuw': { hals: 8, lijf: '#ffd0da', vleugel: '#b9c6d8', staart: '#fff', snavel: '#33333f', op: evBuik('#ffe3e9') + '<path d="M66 150C104 180 196 180 234 150" stroke="#2b2b3a" stroke-width="8" fill="none"/>', oogrand: '#e0263a', band: '#fff', poot: '#f0372e' },
   koningseider: { lijf: '#2b2b3a', vleugel: '#2b2b3a', staart: '#2b2b3a', snavel: '#f0372e', op: '<path d="M50 20H250V210C210 226 90 226 50 210Z" fill="#ffe0cc"/><path d="M50 20H250V108C230 96 214 84 200 80H100C86 84 70 96 50 108Z" fill="#9cc4ee"/><ellipse cx="94" cy="138" rx="24" ry="18" fill="#a9e0b0"/><ellipse cx="206" cy="138" rx="24" ry="18" fill="#a9e0b0"/><path d="M126 124C112 84 128 58 150 74 172 58 188 84 174 124Z" fill="#ff9a1c" stroke="#2b2b3a" stroke-width="6"/>', eendSnavel: true, band: '#fff', poot: '#ff9f1c' },
   'roze-pelikaan': { lijf: '#fff', vleugel: '#ffe3e6', staart: '#fff', snavel: '#ffc933', op: evBuik('#ffeef0') + '<ellipse cx="124" cy="110" rx="25" ry="23" fill="#ffc0b8"/><ellipse cx="176" cy="110" rx="25" ry="23" fill="#ffc0b8"/>', kuif: '<path d="M140 46C126 36 116 22 112 4 128 12 140 24 150 42ZM154 44C150 26 154 8 166-6 172 14 170 30 164 48Z" fill="#fff"/>', zak: true, band: '#33333f', poot: '#ff9db0' },
   haakbek:   { lijf: '#e04a72', vleugel: '#5f5a68', staart: '#5f5a68', snavel: '#4a4a55', op: evBuik('#c3bcc6', 46, 40, 266) + evStip([[112, 64], [136, 54], [164, 54], [188, 64], [104, 172], [134, 184], [166, 184], [196, 172], [118, 204], [150, 208], [182, 204]], '#f58aa5', 6), krom: true, band: '#fff' },
   rotskruiper: { lijf: '#a9b2bf', vleugel: '#e0203f', staart: '#33333f', snavel: '#33333f', op: evBuik('#7f8998') + '<path d="M126 116C96 146 100 196 150 218 200 196 204 146 174 116Z" fill="#2b2b3a"/>', langeSnavel: true, band: '#fff' },
-  roodkeelnachtegaal: { lijf: '#b08d68', vleugel: '#8f6f4d', staart: '#8f6f4d', snavel: '#33333f', op: evBuik('#ecdcc4') + '<path d="M96 84 138 92M204 84 162 92" stroke="#fff" stroke-width="9"/><path d="M126 122C100 146 106 188 150 206 194 188 200 146 174 122Z" fill="#f0142f"/><path d="M118 128C96 144 94 162 98 172M182 128C204 144 206 162 202 172" stroke="#fff" stroke-width="9" fill="none"/>' },
+  roodkeelnachtegaal: { hals: 22, lijf: '#b08d68', vleugel: '#8f6f4d', staart: '#8f6f4d', snavel: '#33333f', op: evBuik('#ecdcc4') + '<path d="M96 84 138 92M204 84 162 92" stroke="#fff" stroke-width="9"/><path d="M126 122C100 146 106 188 150 206 194 188 200 146 174 122Z" fill="#f0142f"/><path d="M118 128C96 144 94 162 98 172M182 128C204 144 206 162 202 172" stroke="#fff" stroke-width="9" fill="none"/>' },
   sterren:   { lijf: '#27307a', vleugel: '#4a3fb0', staart: '#4a3fb0', snavel: '#ffcc00', op: evBuik('#3b46a0') + '<path d="M170 176A24 24 0 1 0 184 218 19 19 0 0 1 170 176Z" fill="#fff6c9"/>' + [[108, 66], [190, 62], [110, 196], [206, 236], [128, 254], [172, 262]].map(([x, y]) => `<path d="M${x} ${y - 11}l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe45c"/>`).join('') + evStip([[150, 58], [92, 150], [208, 152], [96, 226], [150, 236], [194, 194]], '#fff', 3), band: '#ffe45c' },
   snoep:     { lijf: '#ff9dc4', vleugel: '#7fd8ff', staart: '#7fd8ff', snavel: '#ffcc00', op: [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${-40 + i * 60} 300 ${60 + i * 60} 20H${86 + i * 60}L${-14 + i * 60} 300Z" fill="#fff"/>`).join('') + evGezicht('#ffd0e3', 58, 44, 118), band: '#fff' },
   goud:      { lijf: '#ffcf33', vleugel: '#f0a800', staart: '#f0a800', snavel: '#ff8a1c', op: evBuik('#ffe88a') + '<path d="M84 78C100 48 128 44 146 46M96 92C100 82 106 74 112 70" stroke="#fffbe0" stroke-width="9" fill="none" stroke-linecap="round"/>' + [[112, 208], [186, 224], [148, 262], [196, 176], [100, 170]].map(([x, y]) => `<path d="M${x} ${y - 13}l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/>`).join(''), band: '#fff3b0' },
@@ -90,35 +91,46 @@ function evSnavel(p){
 }
 
 let evNr = 0;
-// De vogel zelf. aan = { pak, hoofd, ogen, nek, vleugel } met ids uit SPULLEN.
+// Je vogel bestaat uit drie delen: kop (met kuif, ogen en snavel), lijf (met poten) en veren (vleugels en staart).
+// aan.pak is het lijf. Zonder aan.kop of aan.veren komen die van hetzelfde verenpak.
+const EV_DELEN = { alles: 'Hele vogel', kop: 'Kop', lijf: 'Lijf', veren: 'Vleugels en staart' };
+const evDelen = v => ({ kop: v.kop || v.pak, lijf: v.pak, veren: v.veren || v.pak });
+function evWissel(v, deel, id){
+  const d = deel === 'alles' ? { kop: id, lijf: id, veren: id } : Object.assign(evDelen(v), { [deel]: id });
+  return { pak: d.lijf, kop: d.kop === d.lijf ? '' : d.kop, veren: d.veren === d.lijf ? '' : d.veren };
+}
+// Tot hier loopt de kop. Zakt de tekening van een kop verder door, dan heeft dat pak een `hals` (zoveel lager).
+const evHals = (n = 0) => `M0 -60H300V${150 + n}H250C215 ${172 + n} 85 ${172 + n} 50 ${150 + n}H0Z`;
+
+// De vogel zelf. aan = { pak, kop, veren, hoofd, ogen, nek, vleugel } met ids uit SPULLEN.
 function eigenVogelSVG(aan = {}, extra = ''){
-  const p = EV_PAKKEN[aan.pak] || EV_PAKKEN.koolmees, clip = 'ev' + (++evNr);
+  const lijf = EV_PAKKEN[aan.pak] || EV_PAKKEN.koolmees, p = EV_PAKKEN[aan.kop] || lijf, veren = EV_PAKKEN[aan.veren] || lijf, clip = 'ev' + (++evNr);
   const deel = s => { const x = SPULLEN.find(i => i.soort === s && i.id === aan[s]); return x || {}; };
   const hoofd = deel('hoofd'), ogen = deel('ogen'), nek = deel('nek'), vleugel = deel('vleugel');
   const oog = x => p.donkerOog
     ? `<circle cx="${x}" cy="108" r="13" fill="${EV_INKT}"/><circle cx="${x + 4}" cy="103" r="4.500" fill="#fff"/>`
     : `<circle cx="${x}" cy="108" r="17" fill="${p.oogwit || '#fff'}" stroke="${p.oogrand || EV_INKT}" stroke-width="${p.oogrand ? 6 : 4}"/><circle cx="${x + (x < 150 ? 3 : -3)}" cy="109" r="10" fill="${EV_INKT}"/><circle cx="${x + (x < 150 ? 7 : 1)}" cy="104" r="3.800" fill="#fff"/>`;
-  const staart = p.langeStaart ? 'M92 238L6 292L22 318L124 280Z' : 'M88 236L28 268L42 298L120 276Z';
-  return `<svg class="eigen-vogel ${extra}" viewBox="-20 -52 372 372" aria-hidden="true"><defs><clipPath id="${clip}"><path d="${EV_LIJF}"/></clipPath></defs>
+  const staart = veren.langeStaart ? 'M92 238L6 292L22 318L124 280Z' : 'M88 236L28 268L42 298L120 276Z';
+  return `<svg class="eigen-vogel ${extra}" viewBox="-20 -52 372 372" aria-hidden="true"><defs><clipPath id="${clip}"><path d="${EV_LIJF}"/></clipPath>${p === lijf ? '' : `<clipPath id="${clip}k"><path d="${evHals(p.hals)}"/></clipPath>`}</defs>
   <g stroke="${EV_INKT}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-    <g class="ev-staart"><path d="${staart}" fill="${p.staart}"/></g>
+    <g class="ev-staart"><path d="${staart}" fill="${veren.staart}"/></g>
     ${nek.achter || ''}
-    <path d="M126 280V304M108 306H140M174 280V304M160 306H192" stroke="${p.poot || '#ff9f1c'}" stroke-width="9"/>
+    <path d="M126 280V304M108 306H140M174 280V304M160 306H192" stroke="${lijf.poot || '#ff9f1c'}" stroke-width="9"/>
     <g class="ev-lijf">
       ${hoofd.teken ? '' : p.kuif || ''}
-      <path d="${EV_LIJF}" fill="${p.lijf}"/>
-      <g clip-path="url(#${clip})" stroke="none">${p.op}<path d="M250 120C236 250 190 292 90 292H250Z" fill="#1a1b2e" opacity=".1"/></g>
+      <path d="${EV_LIJF}" fill="${lijf.lijf}"/>
+      <g clip-path="url(#${clip})" stroke="none">${lijf.op}${p === lijf ? '' : `<g clip-path="url(#${clip}k)"><path d="${EV_LIJF}" fill="${p.lijf}"/>${p.op}</g>`}<path d="M250 120C236 250 190 292 90 292H250Z" fill="#1a1b2e" opacity=".1"/></g>
       <path d="${EV_LIJF}" fill="none"/>
       ${hoofd.teken || p.kuif ? '' : `<path d="M150 40C146 26 134 20 126 20M152 40C152 24 160 14 170 12" fill="none"/>`}
       <g class="ev-ogen" stroke="none">${oog(124)}${oog(176)}</g>
       ${evSnavel(p)}${p.naSnavel || ''}
       ${ogen.teken || ''}
       ${nek.teken || ''}
-      <path class="ev-links" d="M72 164C44 184 36 226 46 256C74 250 96 222 94 184Z" fill="${p.vleugel}"/>
-      ${p.band ? `<path d="M55 208C68 210 80 208 90 202" stroke="${p.band}" stroke-width="8" fill="none"/>` : ''}
+      <path class="ev-links" d="M72 164C44 184 36 226 46 256C74 250 96 222 94 184Z" fill="${veren.vleugel}"/>
+      ${veren.band ? `<path d="M55 208C68 210 80 208 90 202" stroke="${veren.band}" stroke-width="8" fill="none"/>` : ''}
       ${hoofd.teken || ''}
-      <g class="ev-zwaai"><path d="M212 172C240 160 262 138 276 108C296 140 288 198 230 214Z" fill="${p.vleugel}"/>
-        ${p.band ? `<path d="M240 164C248 172 258 180 268 182" stroke="${p.band}" stroke-width="8" fill="none"/>` : ''}
+      <g class="ev-zwaai"><path d="M212 172C240 160 262 138 276 108C296 140 288 198 230 214Z" fill="${veren.vleugel}"/>
+        ${veren.band ? `<path d="M240 164C248 172 258 180 268 182" stroke="${veren.band}" stroke-width="8" fill="none"/>` : ''}
         ${vleugel.teken || ''}</g>
     </g>
   </g></svg>`;
@@ -197,7 +209,7 @@ const EV_SOORTEN = { pak: 'Verenpak', hoofd: 'Hoofd', ogen: 'Ogen', nek: 'Nek', 
 const EV_STER = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++){ const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .46 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * q).toFixed(1) + ' ' + (y + Math.sin(a) * q).toFixed(1); } return d + 'z'; };
 const SPULLEN = [
   { soort: 'pak', id: 'koolmees', naam: 'Koolmees' },
-  ...['roodborst', 'pimpelmees', 'merel', 'huismus', 'vink', 'ekster', 'putter', 'goudvink', 'staartmees', 'spreeuw', 'gaai', 'grote-bonte-specht', 'groene-specht', 'goudhaan',
+  ...['roodborst', 'pimpelmees', 'zwarte-mees', 'merel', 'huismus', 'vink', 'ekster', 'putter', 'goudvink', 'staartmees', 'spreeuw', 'gaai', 'grote-bonte-specht', 'groene-specht', 'goudhaan',
     'ijsvogel', 'wilde-eend', 'fuut', 'meerkoet', 'blauwe-reiger', 'lepelaar', 'ooievaar', 'kievit', 'scholekster', 'zilvermeeuw', 'halsbandparkiet',
     'buizerd', 'slechtvalk', 'bosuil', 'kerkuil', 'sneeuwuil', 'hop', 'bijeneter',
     // zeldzaam: krijgen vanzelf een glimmend vakje met ruitjes
