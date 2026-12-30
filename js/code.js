@@ -43,7 +43,7 @@ function vergeetMij(code){ const alles = leesMijAlles(); delete alles[code]; sch
 // ---- Mijn eigen vogel: net als Over mij per code, en op slot mee ----
 // { tijd, naam, pak, hoofd, ogen, nek, vleugel, plek }: alleen wat hij aan heeft. Wat je verdiend hebt volgt uit je lijst.
 const EIGEN_OPSLAG = 'vogelspot-eigen-vogel';
-const EIGEN_DELEN = ['pak', 'hoofd', 'ogen', 'nek', 'vleugel', 'plek'];
+const EIGEN_DELEN = ['pak', 'kop', 'veren', 'hoofd', 'ogen', 'nek', 'vleugel', 'plek'];
 function leesEigenAlles(){ try { return JSON.parse(localStorage.getItem(EIGEN_OPSLAG)) || {}; } catch { return {}; } }
 function schrijfEigenAlles(alles){ try { localStorage.setItem(EIGEN_OPSLAG, JSON.stringify(alles)); } catch {} }
 function netteEigen(p){
