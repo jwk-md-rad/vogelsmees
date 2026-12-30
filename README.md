@@ -41,6 +41,7 @@ Plekken gaan afgerond op ongeveer 100 meter mee. De Over mij-pagina gaat ook op 
 (plak die in de Firebase-console bij Firestore > Regels).
 
 ## App op het beginscherm
+Het icoon is een 3D-plaatje uit `tools/maak-icoon.js` (Playwright nodig).
 `manifest.webmanifest` en de `apple-`regels in de kop van elke pagina maken er een app van (nieuwe pagina: die regels meenemen).
 Zo'n app heeft op de iPhone een eigen opslag, los van Safari. Vogels gaan mee met de geheime code. `inApp()` in `js/vogels.js` zegt of de site als app open is.
 
