@@ -962,3 +962,16 @@ footer a{color:#fff}
 .jaar-soorten ol{columns:2 260px;margin:4px 0 0;padding-left:2.2em}
 .jaar-soorten li{break-inside:avoid;padding:3px 0}
 .jaar-soorten li button{font:inherit;font-weight:700;background:none;border:0;padding:6px 0;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* Feest voor een zeldzame vogel */
+.feest-zeldzaam{background:#2b1b57}
+.feest-zeldzaam.niveau-3,.feest-zeldzaam.niveau-4{background:#1a1b2e}
+.feest-ruiten{font-size:44px;line-height:1;color:#ffb300;-webkit-text-stroke:3px var(--inkt);paint-order:stroke fill;letter-spacing:4px}
+.feest-ruiten i{display:inline-block;font-style:normal;animation:ruit-plop .5s var(--veer) backwards}
+.feest-ruiten i:nth-child(1){animation-delay:1.7s}.feest-ruiten i:nth-child(2){animation-delay:1.95s}.feest-ruiten i:nth-child(3){animation-delay:2.2s}.feest-ruiten i:nth-child(4){animation-delay:2.45s}
+@keyframes ruit-plop{from{transform:scale(0) rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){.feest-ruiten i{animation:none}}
+a.ev-kans{color:inherit;text-decoration:none}
+a.ev-kans:hover b{text-decoration:underline}
+/* Telefoon op zijn kant: het menu schuift gewoon mee weg */
+@media(max-width:760px) and (max-height:480px){.menu{position:static}.feest-tekst>.knop:last-child{position:static}}
