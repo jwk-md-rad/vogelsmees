@@ -364,6 +364,11 @@ main>h2::after,.blok:not(.nu-te-zien):not(.tip)>h2::after{content:"";position:ab
 /* zeldzaam: glimmende folie */
 .label-zeldzaam{align-self:flex-start;font-weight:900;font-size:14px;padding:3px 12px;border:3px solid var(--inkt);border-radius:99px;background:#fff;color:var(--inkt)}
 .ruitjes{letter-spacing:1px}
+/* alle andere vogels: hoe meer vogeltjes, hoe zeldzamer */
+.label-vogeltjes{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;padding:2px 11px;border:2px solid var(--inkt);border-radius:99px;background:#fff;color:var(--inkt)}
+.vogeltjes{display:inline-flex;gap:3px;vertical-align:-2px;color:var(--blauw)}
+.vogeltjes svg{width:18px;height:15px;fill:currentColor}
+.uitleg-vogeltjes{font-weight:700}
 .zeldzaam{--folie:linear-gradient(115deg,#ffe88a,#ffc400 28%,#fff7cf 45%,#ffb300 62%,#ffe88a)}
 .zeldzaam.niveau-2{--folie:linear-gradient(115deg,#ffb27a,#ff7a2e 28%,#ffe9d2 45%,#ff5a3c 62%,#ffc078)}
 .zeldzaam.niveau-3{--folie:linear-gradient(115deg,#ff8ad4,#8ab6ff 22%,#8affe0 40%,#fff6a0 56%,#ff9ab8 74%,#b79aff)}
