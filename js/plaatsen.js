@@ -99,7 +99,7 @@ const zoekPlaats = (function () {
 
   return {
     laad(){
-      if (!bezig) bezig = fetch('js/plaatsen.json?v=66').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(bouw).catch(() => { bezig = null; });
+      if (!bezig) bezig = fetch('js/plaatsen.json?v=67').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(bouw).catch(() => { bezig = null; });
       return bezig;
     },
     klaar: () => !!index, zoek, bijna, _bouw: bouw
