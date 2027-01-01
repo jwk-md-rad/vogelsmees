@@ -119,8 +119,9 @@ function datumLang(d){ return new Date(d + 'T12:00').toLocaleDateString('nl-NL',
 function herkenBlok(v){
   if (typeof UITERLIJK === 'undefined') return '';
   const op = lijktOp(v), delen = [UITERLIJK[v.id], JONG[v.id]].filter(Boolean);
-  if (!op.length && !delen.length) return '';
-  return `<div class="gk-herken"><b>Zo herken je hem</b>${delen.map(t => `<p>${esc(t)}</p>`).join('')}${op.length ? `<ul>${op.map(([a, t]) => `<li><button type="button" data-open="${a.id}">Lijkt op: ${esc(a.naam.toLowerCase())}</button> ${esc(t)}</li>`).join('')}</ul>` : ''}</div>`;
+  const mv = v.paar && v.paar.verschil ? `<p><strong>Mannetje of vrouwtje?</strong> ${esc(v.paar.verschil)}</p>` : '';
+  if (!op.length && !delen.length && !mv) return '';
+  return `<div class="gk-herken"><b>Zo herken je hem</b>${delen.map(t => `<p>${esc(t)}</p>`).join('')}${mv}${op.length ? `<ul>${op.map(([a, t]) => `<li><button type="button" data-open="${a.id}">Lijkt op: ${esc(a.naam.toLowerCase())}</button> ${esc(t)}</li>`).join('')}</ul>` : ''}</div>`;
 }
 function groteFoto(v, foto, soort, wie){
   return `<img src="${foto.src.replace('/500px-', '/960px-')}" data-vol="${foto.src}" ${soort} alt="${esc(v.naam)}${wie}" style="background-image:url('${foto.src.replace(/'/g, '%27')}')">`;
