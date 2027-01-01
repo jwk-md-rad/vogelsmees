@@ -62,9 +62,10 @@
 <script src="js/decor.js?v=67"></script>
 <script src="js/leven.js?v=67"></script>
 <script>
+function fotoRegel(v, wie){ return `<li>${miniFoto(v)}<span><b>${esc(v.naam)}${wie}</b><br>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</span></li>`; }
 document.getElementById('lijst').innerHTML = ALLE_VOGELS.filter(v => v.foto)
   .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
-  .map(v => `<li>${miniFoto(v)}<span><b>${esc(v.naam)}</b><br>Foto: ${v.foto.bron ? `<a href="${v.foto.bron}" target="_blank" rel="noopener">${esc(v.foto.door)}</a>` : esc(v.foto.door)}, ${esc(v.foto.licentie)}</span></li>`).join('');
+  .map(v => v.paar ? [[v.foto, v.paar.hoofd], [v.paar.foto, v.paar.ander]].map(([f, wie]) => fotoRegel({ ...v, foto: f }, ` (${wie})`)).join('') : fotoRegel(v, '')).join('');
 document.getElementById('geluidlijst').innerHTML = ALLE_VOGELS.filter(v => GELUIDEN[v.id])
   .sort((a, b) => a.naam.localeCompare(b.naam, 'nl'))
   .map(v => { const g = GELUIDEN[v.id]; return `<li><span class="plaatje geluid-mini">${geluidKnop(v)}</span><span><b>${esc(v.naam)}</b><br>Geluid: <a href="${g.bron}" target="_blank" rel="noopener">${esc(g.door)}</a>, ${esc(g.licentie)}</span></li>`; }).join('');

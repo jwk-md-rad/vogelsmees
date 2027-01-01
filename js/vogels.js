@@ -76,6 +76,7 @@ function metGeluid(v, knop){
 
 // Foto als die er is, anders de getekende vogel.
 function plaatje(v){
-  if (v.foto) return `<figure class="plaatje foto"><img src="${v.foto.src}" data-soort="${v.id}" alt="${esc(v.naam)}" loading="lazy" decoding="async"></figure>`;
+  const p = v.paar; // mannetje en vrouwtje zien er anders uit (js/man-vrouw.js): de ander staat klein in de hoek
+  if (v.foto) return `<figure class="plaatje foto${p ? ' paar' : ''}"><img src="${v.foto.src}" data-soort="${v.id}" alt="${esc(v.naam)}${p ? ', ' + p.hoofd : ''}" loading="lazy" decoding="async">${p ? `<span class="sekse">${p.hoofd}</span><span class="ander"><img src="${p.foto.src.replace('/500px-', '/250px-')}" data-vol="${p.foto.src}" data-ander alt="${esc(v.naam)}, ${p.ander}" loading="lazy" decoding="async"><span class="sekse">${p.ander}</span></span>` : ''}</figure>`;
   return `<div class="plaatje">${vogelSVG(v)}</div>`;
 }
