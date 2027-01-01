@@ -18,9 +18,11 @@ function miniFoto(v, maat = 250){
 // Lukt een maat niet, dan de gewone foto. Lukt die ook niet, dan de getekende vogel.
 document.addEventListener('error', e => {
   const img = e.target;
-  if (!img || img.tagName !== 'IMG' || !img.dataset.soort) return;
+  if (!img || img.tagName !== 'IMG' || !(img.dataset.soort || 'ander' in img.dataset)) return;
   const vol = img.dataset.vol;
   if (vol && img.src !== vol){ img.removeAttribute('data-vol'); img.src = vol; return; }
+  // De tweede foto (mannetje of vrouwtje) laten we dan gewoon weg.
+  if ('ander' in img.dataset){ const vak = img.closest('.ander'); if (vak) vak.remove(); return; }
   const v = ALLE_VOGELS.find(x => x.id === img.dataset.soort); if (!v) return;
   const bak = document.createElement('div'); bak.innerHTML = vogelSVG(v, img.alt);
   bak.firstChild.classList.add('nood'); img.replaceWith(bak.firstChild);
@@ -120,6 +122,9 @@ function herkenBlok(v){
   if (!op.length && !delen.length) return '';
   return `<div class="gk-herken"><b>Zo herken je hem</b>${delen.map(t => `<p>${esc(t)}</p>`).join('')}${op.length ? `<ul>${op.map(([a, t]) => `<li><button type="button" data-open="${a.id}">Lijkt op: ${esc(a.naam.toLowerCase())}</button> ${esc(t)}</li>`).join('')}</ul>` : ''}</div>`;
 }
+function groteFoto(v, foto, soort, wie){
+  return `<img src="${foto.src.replace('/500px-', '/960px-')}" data-vol="${foto.src}" ${soort} alt="${esc(v.naam)}${wie}" style="background-image:url('${foto.src.replace(/'/g, '%27')}')">`;
+}
 const groteKaart = (function () {
   let el = null, plek = 0, reeks = [];
   function maak(){
@@ -151,7 +156,8 @@ const groteKaart = (function () {
     const weetje = typeof GEKKE_WEETJES !== 'undefined' ? GEKKE_WEETJES[v.id] : '';
     const g = typeof geluidKnop === 'function' ? geluidKnop(v) : '';
     el.innerHTML = `<div class="gk groep-${v.groep}${v.niveau ? ' zeldzaam niveau-' + v.niveau : ''} ${kant > 0 ? 'van-rechts' : kant < 0 ? 'van-links' : ''}">
-      <div class="grote-foto">${v.foto ? `<img src="${fotoMaat(v, 960)}" data-vol="${v.foto.src}" data-soort="${v.id}" alt="${esc(v.naam)}" style="background-image:url('${v.foto.src.replace(/'/g, '%27')}')">` : vogelSVG(v)}</div>
+      ${v.paar ? `<div class="grote-fotos"><div class="grote-foto">${groteFoto(v, v.foto, `data-soort="${v.id}"`, ', ' + v.paar.hoofd)}<span class="sekse">${v.paar.hoofd}</span></div><div class="grote-foto ander">${groteFoto(v, v.paar.foto, 'data-ander', ', ' + v.paar.ander)}<span class="sekse">${v.paar.ander}</span></div></div>`
+        : `<div class="grote-foto">${v.foto ? groteFoto(v, v.foto, `data-soort="${v.id}"`, '') : vogelSVG(v)}</div>`}
       <div class="gk-tekst">
         ${dagLint(v)}${zeldzaamLabel(v)}
         <h2>${v.naam}</h2><i class="latijn">${esc(v.latijn || '')}</i>
