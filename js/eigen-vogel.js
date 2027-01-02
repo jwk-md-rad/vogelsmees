@@ -445,7 +445,7 @@ function eigenTelling(lijst){
     rijtje: nr => eiRijtje(nr).filter(v => gezien.has(v.id)).length
   };
 }
-const evEen = id => { const n = ALLE_VOGELS.find(v => v.id === id).naam; return 'een ' + (n.startsWith('Ross') ? n : n.toLowerCase()); };
+const evEen = id => 'een ' + kleineNaam(ALLE_VOGELS.find(v => v.id === id));
 function eigenDoelTekst(s){ return evDoelTekst(s.doel) + (s.ofVogel ? `, of ${evEen(s.ofVogel)}` : ''); }
 function evDoelTekst([wat, n, welke]){
   if (wat === 'vogel') return `Zoek ${evEen(welke)}`;

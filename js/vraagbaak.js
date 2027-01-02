@@ -12,10 +12,7 @@ const vraagbaak = (function () {
   const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);
   const getal = n => String(n).replace('.', ',');
   const feit = v => FEITEN[v.id] || {};
-  const HET = /(hoen|paapje|smelleken|bokje|woudaapje|nonnetje)$/;
-  // "Cetti's zanger" en "Turkse tortel" houden hun hoofdletter.
-  const klein = v => /^(Cetti|Temminck|Turkse|Canadese|Europese)/.test(v.naam) ? v.naam : v.naam.replace(/^(IJ|.)/, x => x.toLowerCase());
-  const de = v => (HET.test(v.naam.toLowerCase()) ? 'het ' : 'de ') + klein(v);
+  const HET = HET_VOGEL, klein = kleineNaam, de = deVogel; // uit vogels.js
   const De = v => hoofd(de(v));
   const zin = t => /[.!?]$/.test(t) ? t : t + '.';
   // Plaatsnamen houden hun hoofdletter, de rest wordt klein omdat het midden in een zin komt.
@@ -173,8 +170,15 @@ const vraagbaak = (function () {
   const eitjes = f => f.ei === 1 ? 'maar één ei' : `${halfje(f.ei)} eieren`;
   const weetNiet = (v, wat) => ({ t: `Goede vraag, maar ${wat} van ${de(v)} staat niet in mijn boekje. Dit weet ik wel: ${zin(v.weetje)}`, weetniet: true });
 
-  // Broedt hij in Nederland? Zonder bewijs in de lijsten zeggen we eerlijk dat we het niet weten.
+  // Broedt hij in Nederland? Eerst twee lijstjes met zekere gevallen, dan de teksten. Zonder bewijs in de lijsten zeggen we eerlijk dat we het niet weten.
+  const BROEDT_WEL = new Set(('roerdomp purperreiger cettis-zanger steltkluut wielewaal grauwe-klauwier kwartelkoning patrijs oehoe woudaapje korhoen zomertortel grasmus tapuit kneu geelgors zomertaling krooneend eider mandarijneend ' +
+    'roodhalsfuut geoorde-fuut grote-mantelmeeuw grote-stern noordse-stern dwergstern kwak koereiger porseleinhoen bontbekplevier kleine-plevier strandplevier houtsnip watersnip havik wespendief grauwe-kiekendief boomvalk kwartel holenduif ' +
+    'nachtzwaluw zwarte-specht kleine-bonte-specht middelste-bonte-specht boomleeuwerik oeverzwaluw boompieper grote-gele-kwikstaart nachtegaal paapje bonte-vliegenvanger spotvogel bosrietzanger rietzanger grote-karekiet sprinkhaanzanger snor braamsluiper ' +
+    'tuinfluiter fluiter kuifmees baardman raaf kruisbek orpheusspotvogel waterral matkop kluut indische-gans zwarte-zwaan').split(' '));
+  const BROEDT_NIET = new Set('rotgans kanoet drieteenstrandloper zilverplevier morinelplevier steenloper rosse-grutto regenwulp zwarte-ruiter groenpootruiter bosruiter temmincks-strandloper grauwe-franjepoot reuzenstern slangenarend roodpootvalk bankivahoen'.split(' '));
   function broedtHier(v){
+    if (BROEDT_WEL.has(v.id)) return 'ja';
+    if (BROEDT_NIET.has(v.id)) return 'nee';
     const t = v.weetje + ' ' + (GEKKE_WEETJES[v.id] || ''), m = maandenVan(v);
     if (v.id === 'bijeneter') return 'ja';
     if (/broed(t|en|de|den)\b[^.!?]*(Nederland|Biesbosch)|(Nederland|Biesbosch)[^.!?]*(broed(t|en|end)\b|paartjes)|broedt hij in de Biesbosch/.test(t) && !/niemand meer/.test(t) && v.niveau !== 3 && v.niveau !== 4) return 'ja';
@@ -231,7 +235,7 @@ const vraagbaak = (function () {
     },
     nest(v, q){
       const f = feit(v), hier = /\bbroed\w*\b/.test(q || '') && /\b(nederland|hier|bij ons|ons land)\b/.test(q || '') ? broedtHier(v) : '';
-      if (hier) return hier === 'ja' ? { t: `Ja! ${OVER.nest(v, '').t}` } : hier === 'nee' ? { t: `Nee, bijna nooit. ${De(v)} broedt ergens anders. In Nederland zie je hem: ${zin(kleineLetter(v.wanneer || 'oktober tot maart'))}` } : { t: `Of ${de(v)} in Nederland broedt, staat niet in mijn boekje. ${OVER.waar(v, '').t}`, weetniet: true };
+      if (hier) return hier === 'ja' ? { t: `Ja! ${OVER.nest(v, '').t}` } : hier === 'nee' ? v.id === 'bankivahoen' ? { t: 'Nee, niet in het wild. Het bankivahoen broedt in de bossen van Zuidoost-Azië. Maar zijn familie, de gewone kip, legt hier elke dag eieren!' } : { t: `Nee, bijna nooit. ${De(v)} broedt ergens anders. In Nederland zie je hem: ${zin(kleineLetter(v.wanneer || 'oktober tot maart'))}` } : { t: `Of ${de(v)} in Nederland broedt, staat niet in mijn boekje. ${OVER.waar(v, '').t}`, weetniet: true };
       if (v.id === 'kuifkoekoek') return { t: 'De kuifkoekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in het nest van een ekster of een andere kraaiachtige.' };
       if (v.id === 'koekoek') return { t: 'De koekoek bouwt geen nest. Het vrouwtje legt haar eieren stiekem in de nesten van andere vogels, één per nest. Die zorgen dan voor het koekoeksjong.' };
       if (v.id === 'slechtvalk') return { t: `${De(v)} legt meestal ${eitjes(f)}. In Nederland broedt hij op hoge torens en gebouwen, vaak in een nestkast. Na ongeveer ${f.broed} dagen broeden komen de jongen uit het ei.` };
@@ -268,8 +272,9 @@ const vraagbaak = (function () {
     },
     zeldzaam(v){
       if (v.niveau) return { t: `Ja! ${De(v)} is ${NIVEAUS[v.niveau].toLowerCase()} in Nederland. Hier heb je de meeste kans: ${zin(kleineLetter(v.waar))}` };
-      if (v.meer) return { t: `${De(v)} staat niet bij de zeldzame vogels. Maar je moet wel op de goede plek zoeken: ${zin(kleineLetter(v.waar))}` };
-      return { t: `Nee, ${de(v)} staat in de Top 100. Dat zijn de vogels die je het makkelijkst kunt zien. Zoek hier: ${zin(kleineLetter(v.waar))}` };
+      const hoe = v.vogeltjes ? VOGELTJES_NAMEN[v.vogeltjes].toLowerCase() : 'niet zeldzaam';
+      if (v.meer) return { t: `${De(v)} is ${hoe} in Nederland. Je moet wel op de goede plek zoeken: ${zin(kleineLetter(v.waar))}` };
+      return { t: `${De(v)} is ${hoe} in Nederland en staat in de Top 100. Zoek hier: ${zin(kleineLetter(v.waar))}` };
     },
     gezien(v, q){
       const jr = zoekJaar(q || ''), k = leesWaarnemingen().filter(w => w.vogel === v.id && (!jr || w.datum.startsWith(jr.jaar))).sort((a, b) => b.datum.localeCompare(a.datum));
@@ -295,7 +300,7 @@ const vraagbaak = (function () {
     ['oud', /\b(oud|ouder|oudste|leeftijd|jaar oud|hoe lang leeft|leeft hij|levensduur)\b/],
     ['trek', /\b(trekvogel|trekvogels|trekt|trekken|wegvliegen|afrika|heen|naartoe|op reis|vliegen naar|overwintert?|overwinteren|blijft)\b/],
     ['grootte', /\b(groot|grootte|klein|zwaar|weegt|wegen|gewicht|lang is|hoe lang|centimeter|gram|kilo|afmeting)\b/],
-    ['zeldzaam', /\b(zeldzaam|zeldzame|bijzonder|vaak voor|hoeveel zijn|uitgestorven|veel voor|kans)\b/],
+    ['zeldzaam', /\b(zeldzaam|zeldzame|hoe gewoon|bijzonder|vaak voor|hoeveel zijn|uitgestorven|veel voor|kans)\b/],
     ['latijn', /\b(latijn|latijnse|wetenschappelijke)\b/],
     ['familie', /\b(familie|verwant|soort van|hoort bij)\b/],
     ['wanneer', /\b(wanneer|maand|seizoen|jaargetijde|tijd van het jaar|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|winters?|zomers?|herfst|lente|voorjaar|najaar|nu|vandaag)\b/],
@@ -398,7 +403,9 @@ const vraagbaak = (function () {
       const t = l.filter(v => tips.has(v.id)); l = t.length ? t : l.filter(v => { const m = maandenVan(v); return m && m.length < 12 && tijd.maanden.some(x => m.includes(x)); });
       delen.push(tijd.in + ' extra leuk zijn om te zoeken');
     }
-    if (/\b(zeldzaam|zeldzame)\b/.test(q)){ const n = /\bmega\b/.test(q) ? 4 : /\bsuper\b/.test(q) ? 3 : 0; l = l.filter(v => n ? v.niveau === n : v.niveau); delen.push((n ? NIVEAUS[n].toLowerCase() : 'zeldzaam') + ' zijn'); }
+    const hoeGewoon = /\bbijna zeldza/.test(q) ? 4 : /\bminder gewo/.test(q) ? 3 : /\bheel gewo/.test(q) ? 1 : /\b(zijn|is|de|alle|welke) gewo(on|ne)\b/.test(q) ? 2 : 0;
+    if (hoeGewoon){ l = l.filter(v => v.vogeltjes === hoeGewoon); delen.push(VOGELTJES_NAMEN[hoeGewoon].toLowerCase() + ' zijn'); }
+    else if (/\b(zeldzaam|zeldzame)\b/.test(q)){ const n = /\bmega\b/.test(q) ? 4 : /\bsuper\b/.test(q) ? 3 : 0; l = l.filter(v => n ? v.niveau === n : v.niveau); delen.push((n ? NIVEAUS[n].toLowerCase() : 'zeldzaam') + ' zijn'); }
     if (reis){ l = l.filter(v => !WINTERGAST.includes(v.id) && (/\bafrika\b/.test(q) ? feit(v).trek === 'ver' : ['trekt', 'ver'].includes(feit(v).trek))); delen.push(/\bafrika\b/.test(q) ? 'in onze winter buiten Europa zitten, heel vaak in Afrika' : 'elk jaar op reis gaan'); }
     if (/\b(nog niet|mis ik|niet gezien)\b/.test(q)){ const g = gezieneSoorten(); l = l.filter(v => !g.has(v.id)); delen.push('jij nog niet zag'); }
     else if (/\b(heb ik|ik al|zag ik)\b/.test(q)){ const g = gezieneSoorten(); l = l.filter(v => g.has(v.id)); delen.push('jij al zag'); }

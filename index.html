@@ -163,7 +163,7 @@ if (localStorage.getItem('vogelspot-code')){ document.getElementById('reclame-co
 
   // Vogel van de dag (gekozen in kaartjes.js, daar krijgt zijn kaartje ook het lint).
   const v = vogelVanDeDag();
-  document.getElementById('vandaag').innerHTML = `<button type="button" class="vandaag-foto" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(v.naam.toLowerCase())}">${plaatje(v)}</button>
+  document.getElementById('vandaag').innerHTML = `<button type="button" class="vandaag-foto" data-open="${v.id}" aria-label="Bekijk de grote kaart van ${esc(deVogel(v))}">${plaatje(v)}</button>
     <div class="vandaag-tekst"><span class="lint">Vogel van de dag</span><h2>${v.naam}</h2><p>${esc(GEKKE_WEETJES[v.id] || v.weetje)}</p>
     <div class="knoppen"><button type="button" class="knop klein" data-open="${v.id}">Bekijk de kaart</button>${geluidKnop(v)}</div></div>`;
 })();

@@ -134,7 +134,7 @@
     const v = ALLE_VOGELS.find(x => x.id === ws[0].vogel);
     bezigMet = ids;
     kaart.closePopup();
-    $('melding-tekst').textContent = ws.length === 1 ? `Tik op de kaart waar je de ${v.naam.toLowerCase()} zag.` : `Tik op de kaart waar ${ws[0].plek} is. Dan staan alle ${ws.length} vogels er in één keer.`;
+    $('melding-tekst').textContent = ws.length === 1 ? `Tik op de kaart waar je ${deVogel(v)} zag.` : `Tik op de kaart waar ${ws[0].plek} is. Dan staan alle ${ws.length} vogels er in één keer.`;
     $('melding').hidden = false;
     $('kaart').classList.add('kies');
     $('kaart').scrollIntoView({ behavior: 'smooth', block: 'center' });

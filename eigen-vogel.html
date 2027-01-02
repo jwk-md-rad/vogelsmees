@@ -160,7 +160,7 @@
     if (s && !s.verdiend){
       if (s.doel[0] === 'vogel'){ groteKaart(s.doel[2]); return; } // laat zien welke vogel je moet zoeken
       if (s.doel[0] === 'rijtje'){
-        const had = new Set(leesWaarnemingen().map(w => w.vogel)), nog = eiRijtje(s.doel[2]).filter(v => !had.has(v.id)).map(v => esc(v.naam.toLowerCase()));
+        const had = new Set(leesWaarnemingen().map(w => w.vogel)), nog = eiRijtje(s.doel[2]).filter(v => !had.has(v.id)).map(v => esc(kleineNaam(v)));
         briefje(`<b>${esc(s.naam)}</b> krijg je voor <a href="mijn-vogels.html#rijtje-${s.doel[2]}">rijtje ${s.doel[2]} van je eitjes</a>. Zoek nog: ${nog.join(', ')}.`); return;
       }
       briefje(`<b>${esc(s.naam)}</b> zit nog op slot. ${esc(eigenDoelTekst(s))}, dan is dit van jou!${s.stand ? ` Je hebt er al ${s.stand}.` : ''}${['groep', 'zeldzaam', 'uilen', 'soorten', 'seizoen'].includes(s.doel[0]) ? ` <a href="${zoekLink(s.doel)}">Kijk welke je nog kunt zoeken</a>.` : ''}`, 7000); return;

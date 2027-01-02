@@ -76,7 +76,7 @@ const GEKKE_WEETJES = {
   'rietgors': 'Zijn eitjes zien eruit alsof iemand er met een dun pennetje kriebels op heeft getekend.',
   'kleine-karekiet': 'Een koekoek legt vaak een ei in zijn nest. Het kleine karekietje voert dan een koekoeksjong dat veel groter wordt dan hijzelf.',
   'blauwborst': 'Onze blauwborsten hebben een witte stip in hun blauwe slabbetje. Blauwborsten uit het hoge noorden hebben een rode stip!',
-  'boerenzwaluw': 'Een boerenzwaluw kan per jaar wel 11.660 kilometer trekken, helemaal naar het zuiden van Afrika en terug.',
+  'boerenzwaluw': 'Boerenzwaluwen vliegen in de herfst bijna 10.000 kilometer, helemaal naar het zuiden van Afrika. In de lente vliegen ze dat hele stuk weer terug!',
   'huiszwaluw': 'Mannetje en vrouwtje bouwen samen hun nest van modderbolletjes. Elk bolletje brengen ze in hun snavel.',
   'gierzwaluw': 'Een gierzwaluw kan 10 maanden achter elkaar in de lucht blijven, zonder één keer te landen. Hij eet, drinkt en slaapt zelfs in de lucht.',
   // Weiland en akker

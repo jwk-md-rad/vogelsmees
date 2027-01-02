@@ -45,7 +45,7 @@ function vogelKaartje(v, gezien, opties = {}){
   const label = opties.label || zeldzaamLabel(v);
   return `<article class="sticker groep-${v.groep}${v.niveau ? ' zeldzaam niveau-' + v.niveau : ''}${zag ? ' gezien' : ''}" id="v-${v.id}">
     ${zag ? '<span class="stempel">GEZIEN</span>' : ''}
-    <button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(v.naam.toLowerCase())}">${plaatje(v)}</button>
+    <button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van ${esc(deVogel(v))}">${plaatje(v)}</button>
     <div class="sticker-tekst">
       ${dagLint(v)}${label}
       <div class="kop-rij"><h3>${v.naam}</h3><span class="groep-stip">${icoon(v.groep)}${GROEPEN[v.groep]}</span></div>

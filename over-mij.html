@@ -74,9 +74,8 @@
   const melding = t => { $('melding').textContent = t; };
 
   function favoriet(v){
-    const n = v.naam.toLowerCase();
     return `<div><h2>Mijn lievelingsvogel</h2>
-      <article class="sticker groep-${v.groep || 'tuin'}"><span class="stempel">FAVORIET</span><button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van de ${esc(n)}">${plaatje(v)}</button><div class="sticker-tekst"><h3>${esc(v.naam)}</h3><p>${esc(v.weetje || '')}</p><p class="waar">${esc(v.waar || '')}</p>${metGeluid(v, `<a class="knop" href="mijn-vogels.html?vogel=${v.id}">Ik zag deze vogel!</a>`)}</div></article></div>`;
+      <article class="sticker groep-${v.groep || 'tuin'}"><span class="stempel">FAVORIET</span><button type="button" class="open-kaart" data-open="${v.id}" aria-label="Bekijk de grote kaart van ${esc(deVogel(v))}">${plaatje(v)}</button><div class="sticker-tekst"><h3>${esc(v.naam)}</h3><p>${esc(v.weetje || '')}</p><p class="waar">${esc(v.waar || '')}</p>${metGeluid(v, `<a class="knop" href="mijn-vogels.html?vogel=${v.id}">Ik zag deze vogel!</a>`)}</div></article></div>`;
   }
 
   function toonMees(eigen){

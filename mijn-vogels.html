@@ -295,7 +295,7 @@ window.addEventListener('error', function (e) {
     leegFormulier(); teken();
     document.dispatchEvent(new Event('vogel-opgeslagen'));
     const erbij = eigenErbij(oud, lijst);
-    if (eerst.has(v.id) || verbeterd){ const n = lijst.filter(w => w.vogel === v.id).length, ditJaar = vandaag().slice(0, 4), eersteDitJaar = !verbeterd && nieuw.datum.startsWith(ditJaar) && !oud.some(w => w.vogel === v.id && w.datum.startsWith(ditJaar)); briefje(`${verbeterd ? 'Verbeterd!' : `Opgeslagen! Dit is de ${n}e keer dat je de <b>${esc(v.naam.toLowerCase())}</b> zag.`}${eersteDitJaar ? ` Nieuw voor je jaarlijst van ${ditJaar}: <b>nummer ${jaarStand(lijst, ditJaar).soorten.length}</b>!` : ''}${erbij.length ? ` Verdiend voor je <a href="eigen-vogel.html">eigen vogel</a>: <b>${erbij.map(s => esc(s.naam)).join(', ')}</b>!` : ''}`); if (verbeterd){ $('datum').value = vandaag(); naarRegel(verbeterd); } }
+    if (eerst.has(v.id) || verbeterd){ const n = lijst.filter(w => w.vogel === v.id).length, ditJaar = vandaag().slice(0, 4), eersteDitJaar = !verbeterd && nieuw.datum.startsWith(ditJaar) && !oud.some(w => w.vogel === v.id && w.datum.startsWith(ditJaar)); briefje(`${verbeterd ? 'Verbeterd!' : `Opgeslagen! Dit is de ${n}e keer dat je <b>${esc(deVogel(v))}</b> zag.`}${eersteDitJaar ? ` Nieuw voor je jaarlijst van ${ditJaar}: <b>nummer ${jaarStand(lijst, ditJaar).soorten.length}</b>!` : ''}${erbij.length ? ` Verdiend voor je <a href="eigen-vogel.html">eigen vogel</a>: <b>${erbij.map(s => esc(s.naam)).join(', ')}</b>!` : ''}`); if (verbeterd){ $('datum').value = vandaag(); naarRegel(verbeterd); } }
     else feest(v, eerst.size + 1, rang(eerst.size), rang(eerst.size + 1), eigenVerdiendHTML(erbij));
   });
   $('lijst').addEventListener('click', e => {

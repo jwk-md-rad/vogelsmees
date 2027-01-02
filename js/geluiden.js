@@ -300,7 +300,7 @@ const GELUIDEN = {
 // Ronde luisterknop op de foto. Eén geluid tegelijk; na 30 seconden stopt hij vanzelf.
 function geluidKnop(v){
   if (!GELUIDEN[v.id]) return '';
-  return `<button type="button" class="luister" data-geluid="${v.id}" aria-label="Luister naar de ${esc(v.naam.toLowerCase())}" aria-pressed="false">`
+  return `<button type="button" class="luister" data-geluid="${v.id}" aria-label="Luister naar ${esc(deVogel(v))}" aria-pressed="false">`
     + `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"/>`
     + `<path class="golf g1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="golf g2" d="M18.5 7a7 7 0 0 1 0 10"/></svg></button>`;
 }
