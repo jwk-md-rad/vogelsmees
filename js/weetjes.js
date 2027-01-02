@@ -132,6 +132,7 @@ const GEKKE_WEETJES = {
   'steltkluut': 'Zijn Latijnse naam "Himantopus" komt uit het Grieks en betekent "riempoot". In 2022 kregen steltkluten zelfs in het noorden van Engeland jongen.',
   'casarca': 'De casarca is familie van de bergeend. Samen heten ze halfganzen: niet helemaal eend en niet helemaal gans.',
   'zwarte-zwaan': 'Vroeger dachten mensen in Europa dat alle zwanen wit waren. Tot de Nederlandse kapitein Willem de Vlamingh in 1697 zwarte zwanen zag in Australië!',
+  'bankivahoen': 'Hanen kraaien op volgorde! De baas van de groep mag \'s ochtends als eerste. Daarna kraait nummer twee, dan nummer drie, en zo verder.',
   'indische-gans': 'In Azië vliegen Indische ganzen over de Himalaya, de hoogste bergen van de wereld! Onderzoekers zagen er een op meer dan 7 kilometer hoogte.',
   'reuzenstern': 'Een jonge reuzenstern krijgt nog maandenlang vis van zijn ouders. Zelfs tijdens de lange reis naar Afrika!',
   'roodhalsgans': 'In Siberië broedt de roodhalsgans graag vlak bij het nest van een slechtvalk. Die jaagt de poolvossen weg!',

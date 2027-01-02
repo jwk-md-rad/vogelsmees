@@ -30,7 +30,7 @@ const FAMILIES = {
   Meropidae: {naam: 'bijeneters', geslachten: ['Merops']},
   Upupidae: {naam: 'hoppen', geslachten: ['Upupa']},
   Picidae: {naam: 'spechten', geslachten: ['Dendrocopos', 'Dendrocoptes', 'Dryobates', 'Dryocopus', 'Jynx', 'Picus']},
-  Phasianidae: {naam: 'fazanten en hoenders', geslachten: ['Coturnix', 'Lyrurus', 'Perdix', 'Phasianus']},
+  Phasianidae: {naam: 'fazanten en hoenders', geslachten: ['Coturnix', 'Gallus', 'Lyrurus', 'Perdix', 'Phasianus']},
   Corvidae: {naam: 'kraaien', geslachten: ['Coloeus', 'Corvus', 'Garrulus', 'Nucifraga', 'Pica']},
   Laniidae: {naam: 'klauwieren', geslachten: ['Lanius']},
   Oriolidae: {naam: 'wielewalen', geslachten: ['Oriolus']},

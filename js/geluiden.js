@@ -293,7 +293,8 @@ const GELUIDEN = {
   "grote-burgemeester": {"src": "geluiden/grote-burgemeester.mp3", "door": "Mats Rellmar (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1173210"},
   "casarca": {"src": "geluiden/casarca.mp3", "door": "Pere Josa (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1135368"},
   "zwarte-zwaan": {"src": "geluiden/zwarte-zwaan.mp3", "door": "Timo S. Schnabel (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1137165"},
-  "indische-gans": {"src": "geluiden/indische-gans.mp3", "door": "David Darrell-Lambert (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/960229"}
+  "indische-gans": {"src": "geluiden/indische-gans.mp3", "door": "David Darrell-Lambert (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/960229"},
+  "bankivahoen": {"src": "geluiden/bankivahoen.mp3", "door": "Michael John O Mahony (xeno-canto)", "licentie": "CC BY-NC-SA 4.0", "bron": "https://xeno-canto.org/1048462"}
 };
 
 // Ronde luisterknop op de foto. Eén geluid tegelijk; na 30 seconden stopt hij vanzelf.
