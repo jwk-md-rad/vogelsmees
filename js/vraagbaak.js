@@ -266,10 +266,10 @@ const vraagbaak = (function () {
       if (!f) return weetNiet(v, 'de familie');
       return { t: `${De(v)} hoort bij de familie van de ${f.naam}.${f.let ? ' ' + f.let : ''}`, knop: ['Bekijk de familie', 'soorten.html?familie=' + f.latijn] };
     },
-    zeldzaam(v){
-      if (v.niveau) return { t: `Ja! ${De(v)} is ${NIVEAUS[v.niveau].toLowerCase()} in Nederland. Hier heb je de meeste kans: ${zin(kleineLetter(v.waar))}` };
-      if (v.meer) return { t: `${De(v)} staat niet bij de zeldzame vogels. Maar je moet wel op de goede plek zoeken: ${zin(kleineLetter(v.waar))}` };
-      return { t: `Nee, ${de(v)} staat in de Top 100. Dat zijn de vogels die je het makkelijkst kunt zien. Zoek hier: ${zin(kleineLetter(v.waar))}` };
+    zeldzaam(v, q){
+      if (v.niveau) return { t: `${/gewoon$/.test(q || '') ? 'Nee!' : 'Ja!'} ${De(v)} is ${NIVEAUS[v.niveau].toLowerCase()} in Nederland. Hier heb je de meeste kans: ${zin(kleineLetter(v.waar))}` };
+      if (v.meer) return { t: `${De(v)} is ${hoeGewoon(v).toLowerCase()}. Je moet wel op de goede plek zoeken: ${zin(kleineLetter(v.waar))}` };
+      return { t: `${/gewoon$/.test(q || '') && v.vogeltjes < 3 ? 'Ja' : 'Nee'}, ${de(v)} is ${hoeGewoon(v).toLowerCase()} en staat in de Top 100. Dat zijn de vogels die je het makkelijkst kunt zien. Zoek hier: ${zin(kleineLetter(v.waar))}` };
     },
     gezien(v, q){
       const jr = zoekJaar(q || ''), k = leesWaarnemingen().filter(w => w.vogel === v.id && (!jr || w.datum.startsWith(jr.jaar))).sort((a, b) => b.datum.localeCompare(a.datum));
@@ -295,7 +295,7 @@ const vraagbaak = (function () {
     ['oud', /\b(oud|ouder|oudste|leeftijd|jaar oud|hoe lang leeft|leeft hij|levensduur)\b/],
     ['trek', /\b(trekvogel|trekvogels|trekt|trekken|wegvliegen|afrika|heen|naartoe|op reis|vliegen naar|overwintert?|overwinteren|blijft)\b/],
     ['grootte', /\b(groot|grootte|klein|zwaar|weegt|wegen|gewicht|lang is|hoe lang|centimeter|gram|kilo|afmeting)\b/],
-    ['zeldzaam', /\b(zeldzaam|zeldzame|bijzonder|vaak voor|hoeveel zijn|uitgestorven|veel voor|kans)\b/],
+    ['zeldzaam', /\b(gewoon$|zeldzaam|zeldzame|bijzonder|vaak voor|hoeveel zijn|uitgestorven|veel voor|kans)\b/],
     ['latijn', /\b(latijn|latijnse|wetenschappelijke)\b/],
     ['familie', /\b(familie|verwant|soort van|hoort bij)\b/],
     ['wanneer', /\b(wanneer|maand|seizoen|jaargetijde|tijd van het jaar|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|winters?|zomers?|herfst|lente|voorjaar|najaar|nu|vandaag)\b/],
@@ -398,7 +398,10 @@ const vraagbaak = (function () {
       const t = l.filter(v => tips.has(v.id)); l = t.length ? t : l.filter(v => { const m = maandenVan(v); return m && m.length < 12 && tijd.maanden.some(x => m.includes(x)); });
       delen.push(tijd.in + ' extra leuk zijn om te zoeken');
     }
-    if (/\b(zeldzaam|zeldzame)\b/.test(q)){ const n = /\bmega\b/.test(q) ? 4 : /\bsuper\b/.test(q) ? 3 : 0; l = l.filter(v => n ? v.niveau === n : v.niveau); delen.push((n ? NIVEAUS[n].toLowerCase() : 'zeldzaam') + ' zijn'); }
+    // "Welke vogels zijn bijna zeldzaam?" gaat over het labeltje met de vogeltjes (js/hoe-vaak.js).
+    const gewoon = /\bbijna (zeldzaam|zeldzame)\b/.test(q) ? 4 : /\bminder (gewoon|gewone)\b/.test(q) ? 3 : /\b(heel|hele|erg) (gewoon|gewone)\b/.test(q) ? 1 : /\bgewone\b|\b(zijn|is) gewoon$/.test(q) ? 2 : 0;
+    if (gewoon){ l = l.filter(v => v.vogeltjes === gewoon); delen.push(VOGELTJES_NAMEN[gewoon].toLowerCase() + ' zijn'); }
+    else if (/\b(zeldzaam|zeldzame)\b/.test(q)){ const n = /\bmega\b/.test(q) ? 4 : /\bsuper\b/.test(q) ? 3 : 0; l = l.filter(v => n ? v.niveau === n : v.niveau); delen.push((n ? NIVEAUS[n].toLowerCase() : 'zeldzaam') + ' zijn'); }
     if (reis){ l = l.filter(v => !WINTERGAST.includes(v.id) && (/\bafrika\b/.test(q) ? feit(v).trek === 'ver' : ['trekt', 'ver'].includes(feit(v).trek))); delen.push(/\bafrika\b/.test(q) ? 'in onze winter buiten Europa zitten, heel vaak in Afrika' : 'elk jaar op reis gaan'); }
     if (/\b(nog niet|mis ik|niet gezien)\b/.test(q)){ const g = gezieneSoorten(); l = l.filter(v => !g.has(v.id)); delen.push('jij nog niet zag'); }
     else if (/\b(heb ik|ik al|zag ik)\b/.test(q)){ const g = gezieneSoorten(); l = l.filter(v => g.has(v.id)); delen.push('jij al zag'); }

@@ -15,7 +15,7 @@ function kiesVogel(vak, opties){
     const tekst = gekozen ? '' : veld.value.trim();
     let kop = '';
     if (tekst){
-      const r = zoekVogels(tekst); getoond = r.vogels.slice(0, 8);
+      const r = zoekVogels(tekst); getoond = r.label ? r.vogels : r.vogels.slice(0, 8);
       kop = !getoond.length ? `Die naam ken ik niet. <a href="vraag.html?q=${encodeURIComponent('Ik zag een ' + tekst)}">Vraag het de koolmees!</a>` : r.gegokt ? 'Bedoel je…' : '';
     } else {
       getoond = opties.laatste().map(id => ALLE_VOGELS.find(v => v.id === id)).filter(Boolean).slice(0, 6);
