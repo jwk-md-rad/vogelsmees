@@ -656,6 +656,7 @@ footer a{color:#fff}
 .familie-kies select{flex:1 1 200px;max-width:320px;border:0}
 .welkom+.groepen{margin-top:32px}
 .gewoon-kies{align-items:center}
+.tip+.gewoon-kies,.top-knoppen+.gewoon-kies{margin-top:26px}
 .gewoon-kies b{font-weight:800}
 .chip[aria-pressed="true"] .vogeltjes{color:var(--geel)}
 @media(max-width:760px){.gewoon-kies b{flex-basis:100%}.gewoon-kies .vogeltjes svg{width:15px;height:13px}}

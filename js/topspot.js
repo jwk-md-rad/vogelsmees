@@ -21,32 +21,37 @@
   const afstand = p => kaart.distance([p.lat, p.lng], ik) / 1000;
   const route = p => `https://www.openstreetmap.org/directions?to=${p.lat}%2C${p.lng}`;
   const gezienNu = () => new Set(leesWaarnemingen().map(w => w.vogel));
-  const nieuwOp = (p, gezien) => p.soorten.filter(i => { const v = eigen(gegevens.soorten[i]); return v && !gezien.has(v.id); }).length;
+  const nieuwOp = (p, gezien) => p.toon.filter(i => { const v = eigen(gegevens.soorten[i]); return v && !gezien.has(v.id); }).length;
 
   function topPin(p, nr){
-    return L.divIcon({ className: 'pin top-pin' + (nr <= 3 ? ' top-3' : ''), html: `<div class="pin-rondje">${nr}<b class="pin-aantal">${p.soorten.length}</b></div>`, iconSize: [52, 62], iconAnchor: [26, 60], popupAnchor: [0, -56] });
+    return L.divIcon({ className: 'pin top-pin' + (nr <= 3 ? ' top-3' : ''), html: `<div class="pin-rondje">${nr}<b class="pin-aantal">${p.toon.length}</b></div>`, iconSize: [52, 62], iconAnchor: [26, 60], popupAnchor: [0, -56] });
   }
   function routeLink(p){ return `<a href="${route(p)}" target="_blank" rel="noopener">Route naar ongeveer hier</a>`; }
 
+  // Gekozen bij "Hoe gewoon?": dan tellen alleen die vogels, en staat de plek met de meeste daarvan bovenaan.
+  const gewoon = gewoonKnoppen($('gewoon'), () => { if (gegevens) teken(); });
+
   function teken(){
+    const mag = gegevens.soorten.map(s => gewoon.past(eigen(s))), wat = gewoon.nu ? GEWOON_KOP[gewoon.nu].toLowerCase() : '';
+    gegevens.plekken.forEach(p => { p.toon = p.soorten.filter(i => mag[i]); });
     const gezien = gezienNu(), naam = MAANDEN[maand - 1];
-    lijst = gegevens.plekken.filter(p => !ik || afstand(p) <= DICHTBIJ_KM).slice(0, TOON);
+    lijst = gegevens.plekken.filter(p => p.toon.length && (!ik || afstand(p) <= DICHTBIJ_KM)).sort((a, b) => b.toon.length - a.toon.length).slice(0, TOON);
     laag.clearLayers();
     pinnen = lijst.map((p, i) => L.marker([p.lat, p.lng], { icon: topPin(p, i + 1), title: p.naam, zIndexOffset: (TOON - i) * 100, riseOnHover: true })
-      .bindPopup(`<div class="pop"><b>${esc(p.naam)}</b><span>${p.soorten.length} soorten in ${naam}</span>${routeLink(p)}</div>`, { minWidth: 200 })
+      .bindPopup(`<div class="pop"><b>${esc(p.naam)}</b><span>${p.toon.length} ${p.toon.length === 1 ? 'soort' : 'soorten'} in ${naam}</span>${routeLink(p)}</div>`, { minWidth: 200 })
       .addTo(laag));
 
-    $('intro').textContent = gegevens.plekken.length ? `Waar kun je in ${naam} het best gaan vogelen? Op deze plekken zagen vogelaars in eerdere jaren de meeste soorten.` : '';
+    $('intro').textContent = gegevens.plekken.length ? `Waar kun je in ${naam} het best gaan vogelen? Op deze plekken zagen vogelaars in eerdere jaren de meeste ${wat || 'soorten'}.` : '';
     $('top-blok').hidden = !lijst.length;
-    $('top-kop').textContent = ik ? `Dichtbij in ${naam}` : `Top ${lijst.length} in ${naam}`;
+    $('top-kop').textContent = (ik ? `Dichtbij in ${naam}` : `Top ${lijst.length} in ${naam}`) + (wat ? `: ${wat}` : '');
     $('top-lijst').innerHTML = lijst.map((p, i) => {
       const nieuw = nieuwOp(p, gezien);
       const extra = [ik ? `${Math.round(afstand(p))} km hiervandaan` : '', nieuw ? `${nieuw} die jij nog niet zag` : ''].filter(Boolean).join(' · ');
-      return `<li><button type="button" class="top-rij" data-plek="${i}"><span class="top-nr">${i + 1}</span><span class="top-naam"><b>${esc(p.naam)}</b>${extra}</span><span class="top-aantal"><strong>${p.soorten.length}</strong>soorten</span></button>
+      return `<li><button type="button" class="top-rij" data-plek="${i}"><span class="top-nr">${i + 1}</span><span class="top-naam"><b>${esc(p.naam)}</b>${extra}</span><span class="top-aantal"><strong>${p.toon.length}</strong>${p.toon.length === 1 ? 'soort' : 'soorten'}</span></button>
         <details data-vogels="${i}"><summary>Welke vogels?</summary><div class="top-soorten"></div>${routeLink(p)}</details></li>`;
     }).join('');
 
-    $('top-melding').textContent = ik && !lijst.length ? `Binnen ${DICHTBIJ_KM} km staat geen topspot. Kijk bij Heel Nederland.` : '';
+    $('top-melding').textContent = ik && !lijst.length ? `Binnen ${DICHTBIJ_KM} km staat geen topspot${wat ? ` met ${wat}` : ''}. Kijk bij Heel Nederland.` : '';
     if (lijst.length) kaart.fitBounds(L.latLngBounds(lijst.map(p => [p.lat, p.lng]).concat(ik ? [ik] : [])), { paddingTopLeft: [28, 64], paddingBottomRight: [28, 12], maxZoom: 12 });
     else if (ik) kaart.setView(ik, 10);
   }
@@ -54,7 +59,7 @@
   // De vogels van een plek pas tekenen als je het lijstje openklapt. Vogels die jij nog niet zag staan vooraan.
   function tekenVogels(d){
     const gezien = gezienNu(), bak = d.querySelector('.top-soorten');
-    const vogels = lijst[d.dataset.vogels].soorten.map(i => ({ s: gegevens.soorten[i], v: eigen(gegevens.soorten[i]) }));
+    const vogels = lijst[d.dataset.vogels].toon.map(i => ({ s: gegevens.soorten[i], v: eigen(gegevens.soorten[i]) }));
     const rij = x => x.v ? (gezien.has(x.v.id) ? 1 : 0) : 2;
     bak.innerHTML = vogels.map((x, i) => ({ ...x, i })).sort((a, b) => rij(a) - rij(b) || a.i - b.i).map(({ s, v }) =>
       v ? `<button type="button" data-open="${v.id}"${gezien.has(v.id) ? '' : ' class="nieuw"'}>${miniFoto(v)}${esc(v.naam)}</button>` : `<span>${esc(s[0])}</span>`).join('');
