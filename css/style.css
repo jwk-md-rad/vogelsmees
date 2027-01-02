@@ -100,6 +100,7 @@ main>h1{font-size:clamp(30px,5vw,48px)}
 .welkom>div:not(.decor){position:relative;z-index:2}
 .welkom>div:not(.decor):not(.mees){align-self:start;padding-bottom:236px;pointer-events:none}
 .welkom>div:not(.decor):not(.mees)>*{pointer-events:auto}
+.welkom>div:not(.decor):not(.mees)>h1{pointer-events:none}.letters .letter{pointer-events:auto}
 .welkom h1{font-size:clamp(34px,4vw,60px);line-height:1.02;color:#fff;-webkit-text-stroke:11px var(--inkt);paint-order:stroke fill;text-shadow:0 6px 0 var(--inkt);padding-left:4px;overflow-wrap:break-word;position:relative}
 .welkom h1 em{font-style:normal;color:var(--geel)}
 /* glanzende stickerletters */

@@ -80,3 +80,8 @@ function plaatje(v){
   if (v.foto) return `<figure class="plaatje foto${p ? ' paar' : ''}"><img src="${v.foto.src}" data-soort="${v.id}" alt="${esc(v.naam)}${p ? ', ' + p.hoofd : ''}" loading="lazy" decoding="async">${p ? `<span class="sekse">${p.hoofd}</span><span class="ander"><img src="${p.foto.src.replace('/500px-', '/250px-')}" data-vol="${p.foto.src}" data-ander alt="${esc(v.naam)}, ${p.ander}" loading="lazy" decoding="async"><span class="sekse">${p.ander}</span></span>` : ''}</figure>`;
   return `<div class="plaatje">${vogelSVG(v)}</div>`;
 }
+
+// Een vogelnaam midden in een zin: "de merel", "het bokje". Turkse tortel en Cetti's zanger houden hun hoofdletter.
+const HET_VOGEL = /(hoen|paapje|smelleken|bokje|woudaapje|nonnetje)$/;
+const kleineNaam = v => /^(Cetti|Temminck|Ross'|Turkse|Canadese|Europese|Indische|Pontische)/.test(v.naam) ? v.naam : v.naam.replace(/^(IJ|.)/, x => x.toLowerCase());
+const deVogel = v => (HET_VOGEL.test(v.naam.toLowerCase()) ? 'het ' : 'de ') + kleineNaam(v);
