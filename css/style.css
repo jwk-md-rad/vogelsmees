@@ -655,6 +655,10 @@ footer a{color:#fff}
 .welkom .familie-kies{width:fit-content;background:#fff;color:var(--inkt);border:4px solid var(--inkt);border-radius:22px;padding:6px 8px 6px 16px}
 .familie-kies select{flex:1 1 200px;max-width:320px;border:0}
 .welkom+.groepen{margin-top:32px}
+.gewoon-kies{align-items:center}
+.gewoon-kies b{font-weight:800}
+.chip[aria-pressed="true"] .vogeltjes{color:var(--geel)}
+@media(max-width:760px){.gewoon-kies b{flex-basis:100%}.gewoon-kies .vogeltjes svg{width:15px;height:13px}}
 .zoek-teller{margin:-8px 0 16px;font-weight:700}
 
 /* ---- Seizoenstips en zeldzaam ---- */
