@@ -18,7 +18,24 @@ function zeldzaamLabel(v){
   if (!v.vogeltjes) return '';
   return `<span class="label-vogeltjes"><span class="vogeltjes" aria-hidden="true">${vogeltjesRij(v.vogeltjes)}</span> ${VOGELTJES_NAMEN[v.vogeltjes]}</span>`;
 }
+// De naam van het labeltje: "Heel gewoon" t/m "Mega zeldzaam".
+function hoeGewoon(v){ return v.niveau ? NIVEAUS[v.niveau] : VOGELTJES_NAMEN[v.vogeltjes] || ''; }
 function vogeltjesRij(n){ return '<svg viewBox="0 0 24 20"><path d="M1 11.500c1.500 5.500 6.500 7.500 11 6 4.300-1.500 6-5 6-9.500l5-1.800-4.700-1.700C17.300 2.200 15.500 1 13.500 1.200c-2.700.3-4 2.300-4.500 4.600C8.300 9 5 10.500 1 11.500z"/><circle cx="14.300" cy="5.300" r="1.200" fill="#fff"/></svg>'.repeat(n); }
 // Sorteren van makkelijk naar moeilijk: 1 t/m 4 vogeltjes, dan 1 t/m 4 ruitjes.
 function hoeMoeilijk(v){ return v.niveau ? 4 + v.niveau : v.vogeltjes || 4; }
 document.querySelectorAll('.uitleg-vogeltjes').forEach(p => { p.innerHTML = `<span class="vogeltjes" aria-hidden="true">${vogeltjesRij(4)}</span> Hoe meer vogeltjes, hoe zeldzamer!`; });
+
+// De knoppen "Hoe gewoon?", op elke pagina waar je vogels kunt kiezen. Nog een keer op dezelfde knop tikken zet hem weer uit.
+// const gewoon = gewoonKnoppen(el, () => teken()); gewoon.nu is 0 (alles) of 1 t/m 4, gewoon.past(v) zegt of een vogel mag blijven.
+const GEWOON_KOP = {1: 'Heel gewone vogels', 2: 'Gewone vogels', 3: 'Minder gewone vogels', 4: 'Bijna zeldzame vogels'};
+function gewoonKnoppen(el, bij){
+  let nu = 0;
+  el.classList.add('groepen', 'gewoon-kies');
+  el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Hoe gewoon?');
+  el.innerHTML = '<b>Hoe gewoon?</b>' + Object.keys(GEWOON_KOP).map(n =>
+    `<button type="button" class="chip" data-gewoon="${n}" aria-pressed="false"><span class="vogeltjes" aria-hidden="true">${vogeltjesRij(+n)}</span>${VOGELTJES_NAMEN[n]}</button>`).join('');
+  const knoppen = [...el.querySelectorAll('.chip')];
+  function zet(n){ nu = GEWOON_KOP[n] ? +n : 0; knoppen.forEach(k => k.setAttribute('aria-pressed', +k.dataset.gewoon === nu)); }
+  el.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b){ zet(+b.dataset.gewoon === nu ? 0 : +b.dataset.gewoon); bij(nu); } });
+  return { get nu(){ return nu; }, zet, past: v => !nu || !!v && v.vogeltjes === nu };
+}

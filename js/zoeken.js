@@ -56,7 +56,7 @@ const zoekVogels = (function () {
     const q = vast(tekst);
     if (!q) return { vogels: lijst.slice(), gegokt: false };
     const label = metLabel(q, lijst);
-    if (label) return { vogels: label, gegokt: false };
+    if (label) return { vogels: label, gegokt: false, label: true };
     const sorteer = l => l.sort((a, b) => a.s - b.s || a.i - b.i).map(x => x.v);
     const goed = lijst.map((v, i) => ({ v, i, s: past(kaart(v), q) })).filter(x => x.s < 9);
     if (goed.length) return { vogels: sorteer(goed), gegokt: false };
