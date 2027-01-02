@@ -46,10 +46,17 @@ const zoekVogels = (function () {
     if (q.length > 3 && (k.latijn.indexOf(q) === 0 || k.latijnW.some(w => w.indexOf(q) === 0))) return 5;
     return 9;
   }
+  // "bijna zeldzaam" of "heel gewoon" getypt? Dan alle vogels met dat labeltje.
+  function metLabel(q, lijst){
+    const zoekIn = (namen, veld) => { const n = Object.keys(namen).find(k => vast(namen[k]) === q); return n ? lijst.filter(v => v[veld] === +n) : null; };
+    return (typeof VOGELTJES_NAMEN === 'object' && zoekIn(VOGELTJES_NAMEN, 'vogeltjes')) || (typeof NIVEAUS === 'object' && zoekIn(NIVEAUS, 'niveau')) || null;
+  }
   // Geeft de gevonden vogels, de beste eerst. `gegokt` staat aan als er een typfoutje in zat.
   return function (tekst, lijst = ALLE_VOGELS){
     const q = vast(tekst);
     if (!q) return { vogels: lijst.slice(), gegokt: false };
+    const label = metLabel(q, lijst);
+    if (label) return { vogels: label, gegokt: false };
     const sorteer = l => l.sort((a, b) => a.s - b.s || a.i - b.i).map(x => x.v);
     const goed = lijst.map((v, i) => ({ v, i, s: past(kaart(v), q) })).filter(x => x.s < 9);
     if (goed.length) return { vogels: sorteer(goed), gegokt: false };
