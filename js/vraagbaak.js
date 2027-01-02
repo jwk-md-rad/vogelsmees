@@ -191,6 +191,17 @@ const vraagbaak = (function () {
   };
   const klinkt = v => KLINKT[v.id] || (KLANKEN[v.id] ? `ongeveer zo: "${KLANKEN[v.id][0]}"` : '');
 
+  // Niet gemeten? Dan kijken we naar zijn familie, en anders naar de zangvogels. Van minstens twee gemeten soorten.
+  const ZANGERS = 'Paridae Aegithalidae Laniidae Oriolidae Bombycillidae Alaudidae Motacillidae Acrocephalidae Cettiidae Phylloscopidae Sylviidae Regulidae Sittidae Certhiidae Sturnidae Turdidae Muscicapidae Prunellidae Passeridae Fringillidae Locustellidae Panuridae Cisticolidae Remizidae Calcariidae Emberizidae Hirundinidae'.split(' ');
+  function schatSnel(v){
+    const f = familieVan(v); if (!f) return null;
+    const maak = (l, wie) => l.length < 2 ? null : { wie, van: Math.min(...l.map(x => KMU[x.id])), tot: Math.max(...l.map(x => KMU[x.id])) };
+    const gemeten = ALLE_VOGELS.filter(x => KMU[x.id]), fam = x => (familieVan(x) || {}).latijn, geslacht = x => x.latijn.split(' ')[0];
+    return maak(gemeten.filter(x => geslacht(x) === geslacht(v)), 'vogels die veel op hem lijken')
+      || maak(gemeten.filter(x => fam(x) === f.latijn), `andere ${f.naam}`)
+      || (ZANGERS.includes(f.latijn) ? maak(gemeten.filter(x => ZANGERS.includes(fam(x))), 'kleine zangvogels') : null);
+  }
+
   const OVER = {
     waar(v, q){
       const plek = zoekPlek(q);
@@ -293,7 +304,17 @@ const vraagbaak = (function () {
       const g = s[1] >= 150, m = x => g ? getal((x / 100).toFixed(1).replace(/\.0$/, '')) : String(x), een = m(s[0]) === m(s[1]);
       return { t: `Met open vleugels is ${de(v)} ${een ? 'ongeveer ' + m(s[0]) : m(s[0]) + ' tot ' + m(s[1])} ${g ? 'meter' : 'centimeter'} breed, van punt tot punt. Dat heet de spanwijdte.` };
     },
-    snel(v){ return SNELHEID[v.id] ? { t: SNELHEID[v.id] } : { t: `Hoe snel ${de(v)} gaat, staat niet in mijn boekje. Kleine zangvogels vliegen vaak 30 tot 50 kilometer per uur, grote vogels meestal wat sneller.`, weetniet: true }; },
+    snel(v){
+      const k = KMU[v.id], extra = SNELHEID[v.id] ? ' ' + SNELHEID[v.id] : '';
+      if (k){
+        const leuk = extra || (k >= 55 ? ' Een auto mag in de stad maar 50!' : k >= 46 ? ' Dat is ongeveer zo snel als een auto in de stad.' : ' Zo hard kun jij niet fietsen!');
+        return { t: `${De(v)} vliegt ongeveer ${k} kilometer per uur als hij gewoon rechtdoor vliegt.${leuk}${WEINIG_GEMETEN.has(v.id) ? ' Hij is maar een paar keer gemeten, dus het kan best iets anders zijn.' : ''}` };
+      }
+      if (extra) return { t: extra.trim() };
+      const s = schatSnel(v);
+      if (s) return { t: `${De(v)} staat niet in mijn lijst met gemeten vogels. Bij ${s.wie} is het ${s.van === s.tot ? 'ongeveer ' + s.van : `${s.van} tot ${s.tot}`} kilometer per uur, dus bij hem waarschijnlijk ook ongeveer.` };
+      return { t: `Hoe snel ${de(v)} vliegt, heb ik nergens gemeten gevonden. Dat ga ik dus niet raden!`, weetniet: true };
+    },
     duikt(v){
       if (DUIKT[v.id]) return { t: 'Duiken kan hij goed! ' + DUIKT[v.id] };
       return { t: `Hoe diep ${de(v)} duikt, staat niet in mijn boekje. Echte duikers zijn de zeekoet, de aalscholver en de fuut.`, weetniet: true };
@@ -338,7 +359,7 @@ const vraagbaak = (function () {
     if (/\b(hoe (heet|heten|noem)|naam)\b.*\b(mannetjes?|vrouwtjes?|man|vrouw)\b/.test(q)) return 'paarnaam';
     if (/\bwaarom\b.*\b(heet|heten|noem\w*|naam)\b|\b(waar komt|uitleg|betekent|vandaan)\b.*\bnaam\b|\bhoe komt\b.*\baan\b.*\bnaam\b/.test(q)) return 'naam';
     if (/\b(spanwijdte|vleugelwijdte|vleugelspan\w*)\b|\b(groot|grote|breed|brede|lang|lange)\b.*\bvleugels\b|\bvleugels\b.*\b(groot|breed|lang)\b/.test(q)) return 'span';
-    if (/\b(snel|hard|snelheid)\b/.test(q) && /\b(vlieg\w*|hoe|kan|duik\w*|snelheid)\b/.test(q) && !/\b(eet|eten|hoor|zing\w*|klinkt|roep\w*|klopt|tikt)\b/.test(q)) return 'snel';
+    if (/\b(snel|hard|snelheid|topsnelheid|vliegsnelheid|kilometers? per uur|km per uur|km\/?u)\b/.test(q) && /\b(vlieg\w*|hoe|hoeveel|kan|duik\w*|\w*snelheid)\b/.test(q) && !/\b(eet|eten|hoor|zing\w*|klinkt|roep\w*|klopt|tikt|zwem\w*|ren\w*|loopt|lopen|groei\w*)\b/.test(q)) return 'snel';
     if (/\b(duiken|duikt|duik|hoe diep)\b/.test(q) && !/\bnest/.test(q)) return 'duikt';
     if (/\b(zwemmen|zwemt)\b/.test(q) && /^(kan|kunnen|zwem\w*|hoe)\b|\b(kan|kunnen|goed)\b/.test(q)) return 'zwemmen';
     if (/\b(uitvliegen|vliegen .*uit)\b|\b(hoe lang|wanneer)\b.*\b(jonge?|jongen|kuikens?|blijven|blijft)\b.*\bnest\b|\bwanneer\b.*\buit het nest\b/.test(q)) return 'uitvliegen';
@@ -356,9 +377,14 @@ const vraagbaak = (function () {
   function vergelijk(a, b, q){
     const fa = feit(a), fb = feit(b);
     if (/\b(eet|eten|lust|jaagt|vangt)\b/.test(q)) return { t: `${OVER.eten(a).t} ${OVER.eten(b).t}`, vogels: [a, b] };
-    if (/\b(snel|sneller|snelst)\b/.test(q)){
-      const s = [a, b].find(v => v.id === 'slechtvalk');
-      return s ? { t: 'De slechtvalk wint! In een duikvlucht haalt hij meer dan 300 kilometer per uur. Geen enkel ander dier is zo snel.', vogels: [a, b] } : { t: `Hoe snel ${de(a)} en ${de(b)} zijn, staat niet in mijn boekje. De allersnelste is de slechtvalk.`, vogels: [a, b], weetniet: true };
+    if (/\b(snel|sneller|snelst|snelste|harder|langzamer)\b/.test(q)){
+      const valk = [a, b].find(v => v.id === 'slechtvalk');
+      if (valk) return { t: `De slechtvalk wint! In een duikvlucht haalt hij meer dan 300 kilometer per uur. Geen enkel ander dier is zo snel.${KMU[a.id] && KMU[b.id] ? ` Gewoon rechtdoor vliegt ${de(a)} ongeveer ${KMU[a.id]} en ${de(b)} ongeveer ${KMU[b.id]} kilometer per uur.` : ''}`, vogels: [a, b] };
+      if (!KMU[a.id] || !KMU[b.id]){ const x = OVER.snel(a), y = OVER.snel(b); return { t: `${x.t}\n${y.t}`, vogels: [a, b], weetniet: !!(x.weetniet && y.weetniet) }; }
+      const [g, l] = KMU[a.id] >= KMU[b.id] ? [a, b] : [b, a], zelf = [a, b].find(v => v.id === 'gierzwaluw');
+      const sprint = zelf ? ` ${SNELHEID.gierzwaluw.replace('Maar hij', 'Maar de gierzwaluw')}` : '';
+      if (KMU[g.id] - KMU[l.id] <= 3) return { t: `Ze zijn ongeveer even snel. ${De(g)} vliegt ongeveer ${KMU[g.id]} kilometer per uur en ${de(l)} ongeveer ${KMU[l.id]}.${sprint}`, vogels: [a, b] };
+      return { t: `${De(g)} is sneller. Hij vliegt ongeveer ${KMU[g.id]} kilometer per uur als hij gewoon rechtdoor vliegt, en ${de(l)} ongeveer ${KMU[l.id]}.${sprint}`, vogels: [a, b] };
     }
     if (/\b(hoor|horen|hoort|klinkt|klinken|geluid\w*|zang|zingt|zingen|roep|roept|liedje)\b/.test(q)){
       const zeg = v => klinkt(v) ? `${De(v)}: ${zin(klinkt(v))}` : `Hoe ${de(v)} klinkt, heb ik niet opgeschreven.`;
@@ -398,7 +424,13 @@ const vraagbaak = (function () {
     if (deel && deel[3] === 'snavel' && /^l|^g/.test(deel[1])) return { t: 'Bij ons heeft de wulp een van de langste: wel 15 centimeter! Alleen de snavel van een pelikaan, ooievaar of lepelaar is langer.', vogels: ['wulp', 'ooievaar', 'lepelaar'].map(id => ALLE_VOGELS.find(v => v.id === id)) };
     if (deel && /^po/.test(deel[3]) && /^l/.test(deel[1])) return { t: 'Voor zijn lijf heeft de steltkluut bij ons de langste poten. Alleen een flamingo wint nog van hem.', vogels: ['steltkluut'].map(id => ALLE_VOGELS.find(v => v.id === id)) };
     if (deel) return { t: `Wie de ${deel[1]} ${deel[3]} heeft, staat niet in mijn boekje.`, weetniet: true };
-    if (/\bsnelste\b/.test(q) && lijst.some(v => v.id === 'slechtvalk')) return { t: 'Dat is de slechtvalk! In een duikvlucht haalt hij meer dan 300 kilometer per uur. Geen enkel ander dier is zo snel.', vogels: [lijst.find(v => v.id === 'slechtvalk')] };
+    if (/\b(snelste|snelst|langzaamste|langzaamst|traagste|hardst)\b/.test(q)){
+      const traag = /\b(langzaam|traag)/.test(q), valk = !traag && lijst.find(v => v.id === 'slechtvalk');
+      const l = lijst.filter(v => KMU[v.id] && !WEINIG_GEMETEN.has(v.id)).sort((x, y) => (traag ? 1 : -1) * (KMU[x.id] - KMU[y.id]));
+      if (valk) return { t: `Dat is de slechtvalk! In een duikvlucht haalt hij meer dan 300 kilometer per uur. Geen enkel ander dier is zo snel.${l[0] && l[0] !== valk ? ` Gewoon rechtdoor wint ${de(l[0])}, met ongeveer ${KMU[l[0].id]} kilometer per uur.` : ''}`, vogels: [valk].concat(l.filter(v => v !== valk).slice(0, 2)) };
+      if (l.length > 1) return { t: `Van alle ${naam} die goed gemeten zijn, is dat ${de(l[0])}: ongeveer ${KMU[l[0].id]} kilometer per uur. ${De(l[1])} ${KMU[l[0].id] === KMU[l[1].id] ? 'vliegt even snel.' : `komt daarna, met ongeveer ${KMU[l[1].id]}.`}`, vogels: l.slice(0, 3) };
+      return { t: `Dat weet ik niet, want ${naam} staan bijna niet in mijn lijst met gemeten vogels.`, weetniet: true };
+    }
     if (/\b(meeste) (eieren|jongen|eitjes)\b/.test(q)) return r(ei, v => `${de(v)}: meestal ${eitjes(feit(v))}!`);
     if (/\b(zwaarste|zwaarst)\b/.test(q)) return r(top('gram', -1), v => `${de(v)}, met ${gewicht(feit(v).gram)}.`);
     if (/\b(lichtste)\b/.test(q)) return r(top('gram', 1), v => `${de(v)}, met maar ${gewicht(feit(v).gram)}.`);
@@ -551,7 +583,7 @@ const vraagbaak = (function () {
   }
 
   // ---- Antwoord geven ----
-  const VOORBEELDEN = ['Ik zag een klein bruin vogeltje, welke is het?', 'Komt de ijsvogel in de stad voor?', 'Wat eet een buizerd?', 'Wie is groter, de roek of de kauw?', 'Hoeveel eieren legt een koolmees?', 'Welke vogels eten vis?', 'Hoe klinkt een bosuil?', 'Welke vogel zingt tie-tuu, tie-tuu?', 'Waarom zingen vogels?', 'Welke uilen zijn er?', 'Wat is de kleinste vogel?', 'Welke vogels zie ik in de winter?', 'Is de zeearend zeldzaam?', 'Wat is het verschil tussen de matkop en de glanskop?',
+  const VOORBEELDEN = ['Ik zag een klein bruin vogeltje, welke is het?', 'Komt de ijsvogel in de stad voor?', 'Wat eet een buizerd?', 'Wie is groter, de roek of de kauw?', 'Hoe snel vliegt een wilde eend?', 'Wie is sneller, de spreeuw of de houtduif?', 'Hoeveel eieren legt een koolmees?', 'Welke vogels eten vis?', 'Hoe klinkt een bosuil?', 'Welke vogel zingt tie-tuu, tie-tuu?', 'Waarom zingen vogels?', 'Welke uilen zijn er?', 'Wat is de kleinste vogel?', 'Welke vogels zie ik in de winter?', 'Is de zeearend zeldzaam?', 'Wat is het verschil tussen de matkop en de glanskop?',
     'Waarom heet de kievit zo?', 'Hoe heet een merel in het Engels?', 'Hoe breed zijn de vleugels van een zeearend?', 'Hoe diep duikt een aalscholver?'].concat(MEER_ALGEMEEN.filter((a, i) => i % 3 === 0).map(a => a.v));
   let vorige = null; // de laatste vogel, voor "en wat eet hij?"
 
@@ -594,7 +626,7 @@ const vraagbaak = (function () {
       return { t: 'Dan is hij middelgroot. Deze zie je het vaakst. Staat hij erbij?', vogels: l, vragen: KLEURVRAAG.map(k => [k.charAt(0).toUpperCase() + k.slice(1), `Ik zag een ${k === 'wit' ? 'witte' : k === 'rood' ? 'rode' : k === 'geel' ? 'gele' : k === 'grijs' ? 'grijze' : k + 'e'} vogel`]) };
     }
     // Vragen over één vogel die hij precies weet, gaan voor een algemeen antwoord.
-    const eigen = vogels.length === 1 && !gegokt && ({ engels: ENGELS, naam: NAAM_UITLEG, span: SPANWIJDTE, snel: SNELHEID, duikt: DUIKT, uitvliegen: UITVLIEGEN, eikleur: EI_KLEUR, paarnaam: ENGELS }[wat(rest)] || {})[vogels[0].id];
+    const eigen = vogels.length === 1 && !gegokt && ({ engels: ENGELS, naam: NAAM_UITLEG, span: SPANWIJDTE, snel: Object.assign({}, KMU, SNELHEID), duikt: DUIKT, uitvliegen: UITVLIEGEN, eikleur: EI_KLEUR, paarnaam: ENGELS }[wat(rest)] || {})[vogels[0].id];
     // Twee vogels: vergelijken.
     const tweeling = MEER_ALGEMEEN.find(a => a.twee && a.re.test(q));
     if (vogels.length > 1 && !tweeling){ vorige = vogels[0]; return vergelijk(vogels[0], vogels[1], q); }
