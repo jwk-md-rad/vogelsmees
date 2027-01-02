@@ -88,6 +88,7 @@ const UITERLIJK = {
   'veldleeuwerik': 'Hij is bruin gestreept en heeft een klein kuifje.',
   'witte-kwikstaart': 'Hij is zwart, wit en grijs en heeft een lange staart die steeds op en neer wipt.',
   'roodborsttapuit': 'Het mannetje heeft een zwarte kop, een witte vlek in zijn hals en een oranje borst. Het vrouwtje is bruiner.',
+  'bankivahoen': 'Het mannetje lijkt op een boerenhaan: een rode kam, een oranje met gouden nek en een zwartgroene staart met lange, kromme veren. Het vrouwtje is kleiner en bruin, met een goudgeel gestreepte nek en bijna geen kam.',
   'fazant': 'Het mannetje heeft een groene kop met een rood gezicht, een koperkleurig lijf en een lange staart. Het vrouwtje is lichtbruin.',
   'buizerd': 'Hij is bruin, maar de een is veel lichter dan de ander. In de vlucht zie je brede vleugels en een korte, ronde staart.',
   'torenvalk': 'Hij heeft een roodbruine rug met zwarte vlekjes. Het mannetje heeft een grijze kop en staart.',

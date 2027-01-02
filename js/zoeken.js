@@ -9,7 +9,7 @@ const BIJNAMEN = {
   'putter': ['distelvink'], 'visdief': ['visdiefje'], 'europese-kanarie': ['kanarie'], 'halsbandparkiet': ['parkiet', 'papegaai'], 'meerkoet': ['koet'],
   'roodborst': ['roodborstje'], 'kleine-karekiet': ['karekiet'], 'cettis-zanger': ['cetti'], 'kokmeeuw': ['kapmeeuw'], 'knobbelzwaan': ['witte zwaan'],
   'wilde-eend': ['woerd'], 'kraanvogel': ['kraan'], 'ooievaar': ['eiber'], 'roze-pelikaan': ['pelikaan'], 'zwarte-roodstaart': ['roodstaart'], 'torenvalk': ['biddende valk'],
-  'patrijs': ['patrijzen'], 'roek': ['roeken']
+  'patrijs': ['patrijzen'], 'bankivahoen': ['kip', 'haan', 'kamhoen', 'rode kamhoen', 'oerkip', 'bankivahoenders', 'kippen'], 'roek': ['roeken']
 };
 
 // Hoeveel letters zijn er anders?

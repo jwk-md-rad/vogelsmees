@@ -89,7 +89,8 @@ const HERKEN = {
   'slechtvalk': 'grijs; kop zwart + roof snelvliegen strepen', 'bruine-kiekendief': 'bruin; kop geel beige + roof', 'havik': 'grijs bruin; ogen geel oranje + roof strepen', 'zeearend': 'bruin; snavel geel; staart wit + roof',
   'bosuil': 'bruin; ogen zwart + uil nacht', 'kerkuil': 'wit oranje; kop wit; ogen zwart + uil nacht krijst', 'ransuil': 'bruin; ogen oranje + uil nacht kuif', 'steenuil': 'bruin; ogen geel + uil stippen nacht',
   'zwarte-specht': 'zwart; kop rood + klopt stam', 'kleine-bonte-specht': 'zwart wit rood; kop rood; rug zwart wit + klopt stam strepen', 'middelste-bonte-specht': 'zwart wit rood; kop rood; buik roze + klopt stam',
-  'raaf': 'zwart; snavel zwart', 'bonte-kraai': 'grijs zwart; kop zwart; vleugels zwart', 'holenduif': 'grijs; nek groen', 'bonte-vliegenvanger': 'zwart wit; buik wit', 'mandarijneend': 'oranje paars groen wit; snavel rood + zwemt'
+  'raaf': 'zwart; snavel zwart', 'bonte-kraai': 'grijs zwart; kop zwart; vleugels zwart', 'holenduif': 'grijs; nek groen', 'bonte-vliegenvanger': 'zwart wit; buik wit', 'mandarijneend': 'oranje paars groen wit; snavel rood + zwemt',
+  'bankivahoen': 'oranje rood zwart bruin; kop rood; nek oranje geel; staart zwart groen + langestaart grond groep hard'
 };
 
 const herkenVogel = (function () {
